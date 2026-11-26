@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LightweightDTD — Phát hiện chữ giả mạo trong ảnh tài liệu</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warn: #d97706;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .title-block p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .dot.ok { background: var(--success); }
+    .dot.err { background: var(--danger); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .upload-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 860px) {
+      .upload-layout { grid-template-columns: 1fr; }
+    }
+
+    .dropzone {
+      border: 2px dashed #cbd5e1;
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 185px;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .dropzone svg {
+      width: 38px;
+      height: 38px;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .dropzone strong {
+      font-size: 0.98rem;
+      display: block;
+    }
+
+    .dropzone span {
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 4px;
+    }
+
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .control-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .threshold-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--primary);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 6px 0 0;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      flex: 1;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    .btn-secondary:hover:not(:disabled) { background: #cbd5e1; }
+
+    .samples-bar {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .samples-header {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .samples-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sample-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px 5px 5px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .sample-chip:hover { border-color: var(--primary); background: #eff6ff; }
+    .sample-chip img {
+      width: 28px;
+      height: 28px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    .error-banner {
+      display: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .loading-bar {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid #93c5fd;
+      border-top-color: #1d4ed8;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .results-section { display: none; }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 780px) {
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .metric-box .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .metric-box .value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .visuals-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 1024px) {
+      .visuals-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .visuals-grid { grid-template-columns: 1fr; }
+    }
+
+    .visual-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .visual-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      background: #0f172a;
+      cursor: zoom-in;
+      display: block;
+    }
+
+    .visual-footer {
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .visual-footer span {
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    .mini-link {
+      font-size: 0.76rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .mini-link:hover { text-decoration: underline; }
+
+    .heatmap-legend {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .legend-bar {
+      flex: 1;
+      max-width: 240px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #000004, #65156e, #d44842, #fac127, #fcffa4);
+      border: 1px solid var(--border);
+    }
+
+    .cls-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .cls-header h2 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .top3-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .tag-top { background: #dbeafe; color: #1e40af; }
+    .tag-active { background: var(--danger-soft); color: #b91c1c; border: 1px solid #fecaca; }
+
+    .cls-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cls-row {
+      display: grid;
+      grid-template-columns: 1.5fr 2fr 80px;
+      gap: 12px;
+      align-items: center;
+    }
+    @media (max-width: 680px) {
+      .cls-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+
+    .cls-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .cls-name code {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .bar-track {
+      position: relative;
+      height: 12px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .bar-fill.active { background: var(--danger); }
+
+    .cls-score {
+      text-align: right;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.82);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .modal.open { display: flex; }
+    .modal img {
+      max-width: 92vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      background: #0f172a;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-block">
+        <h1>Phát hiện chữ giả mạo trong ảnh tài liệu</h1>
+        <p>Mô hình đa nhiệm <code>LightweightDTD</code> (EfficientNet-B0 + BlockDCT 8×8 + LiteMID)</p>
+      </div>
+      <div class="status-pills">
+        <div class="pill"><span class="dot" id="healthDot"></span><span id="healthText">Đang kiểm tra model...</span></div>
+        <div class="pill" id="devicePill">Device: —</div>
+        <div class="pill">Input: 588×588</div>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="upload-layout">
+        <div class="dropzone" id="dropzone" tabindex="0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <strong id="dropTitle">Kéo thả ảnh vào đây, bấm để chọn file, hoặc Ctrl+V dán ảnh</strong>
+          <span>Hỗ trợ JPG, PNG, WEBP, BMP — Tự động resize về 588×588 khớp tập train</span>
+          <input type="file" id="fileInput" accept="image/*" hidden />
+        </div>
+
+        <div class="controls-panel">
+          <div class="control-group">
+            <label for="thresholdSlider">
+              <span>Ngưỡng phân đoạn &amp; phân loại (Threshold)</span>
+              <span class="threshold-val" id="thresholdVal">0.50</span>
+            </label>
+            <input type="range" id="thresholdSlider" min="0.05" max="0.95" step="0.05" value="0.50" />
+            <p class="hint">Ngưỡng thấp bắt nhạy hơn (dễ báo nhầm hơn); ngưỡng cao chỉ giữ vùng chắc chắn nhất.</p>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-primary" id="runBtn" disabled>Phân tích ảnh</button>
+            <button class="btn-secondary" id="chooseBtn">Chọn ảnh khác</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="samples-bar" id="samplesBar" style="display:none;">
+        <div class="samples-header">Hoặc bấm chọn nhanh ảnh mẫu từ tập test (<code>datasets/Minh-TFR</code>):</div>
+        <div class="samples-list" id="samplesList"></div>
+      </div>
+    </div>
+
+    <div class="error-banner" id="errorBanner"></div>
+    <div class="loading-bar" id="loadingBar">
+      <div class="spinner"></div>
+      <span>Đang chạy mô hình phân tích điểm ảnh và dấu vết giả mạo...</span>
+    </div>
+
+    <section class="results-section" id="resultsSection">
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <div class="label">Diện tích nghi vấn</div>
+          <div class="value" id="metricArea">0%</div>
+        </div>
+        <div class="metric-box">
+          <div class="label">Số pixel nghi vấn</div>
+          <div class="value" id="metricPixels">0</div>
+        </div>
+        <div class="metric-box">
+          <div class="label">Kích thước ảnh (Gốc → Model)</div>
+          <div class="value" id="metricSize">—</div>
+        </div>
+        <div class="metric-box">
+          <div class="label">Thời gian suy luận</div>
+          <div class="value" id="metricTime">0 ms</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="visuals-grid">
+          <div class="visual-card">
+            <img id="imgInput" alt="Ảnh đầu vào 588x588" />
+            <div class="visual-footer">
+              <span>1. Ảnh đầu vào (588×588)</span>
+            </div>
+          </div>
+          <div class="visual-card">
+            <img id="imgOverlay" alt="Overlay vùng nghi vấn" />
+            <div class="visual-footer">
+              <span>2. Vùng nghi vấn (Overlay)</span>
+              <a class="mini-link" id="dlOverlay" download="overlay.png">Tải về</a>
+            </div>
+          </div>
+          <div class="visual-card">
+            <img id="imgHeatmap" alt="Bản đồ nhiệt xác suất" />
+            <div class="visual-footer">
+              <span>3. Bản đồ nhiệt xác suất</span>
+              <a class="mini-link" id="dlHeatmap" download="heatmap.png">Tải về</a>
+            </div>
+          </div>
+          <div class="visual-card">
+            <img id="imgMask" alt="Mặt nạ nhị phân" />
+            <div class="visual-footer">
+              <span>4. Mặt nạ nhị phân (Mask)</span>
+              <a class="mini-link" id="dlMask" download="mask.png">Tải về</a>
+            </div>
+          </div>
+        </div>
+        <div class="heatmap-legend">
+          <span>Xác suất chỉnh sửa: 0%</span>
+          <div class="legend-bar"></div>
+          <span>100% (Bấm vào ảnh bất kỳ để phóng to)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cls-header">
+          <h2>Phân loại 6 dạng dấu vết làm giả (Multi-label)</h2>
+          <div class="top3-tags" id="top3Tags"></div>
+        </div>
+        <div class="cls-list" id="clsList"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal" id="zoomModal">
+    <img id="zoomImg" alt="Phóng to ảnh kết quả" />
+  </div>
+
+  <script>
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+    const chooseBtn = document.getElementById("chooseBtn");
+    const runBtn = document.getElementById("runBtn");
+    const thresholdSlider = document.getElementById("thresholdSlider");
+    const thresholdVal = document.getElementById("thresholdVal");
+    const dropTitle = document.getElementById("dropTitle");
+    const errorBanner = document.getElementById("errorBanner");
+    const loadingBar = document.getElementById("loadingBar");
+    const resultsSection = document.getElementById("resultsSection");
+    const zoomModal = document.getElementById("zoomModal");
+    const zoomImg = document.getElementById("zoomImg");
+
+    let currentFile = null;
+    let isRunning = false;
+
+    function showError(msg) {
+      errorBanner.textContent = msg;
+      errorBanner.style.display = "block";
+    }
+
+    function clearError() {
+      errorBanner.style.display = "none";
+      errorBanner.textContent = "";
+    }
+
+    async function loadHealth() {
+      try {
+        const res = await fetch("/api/health");
+        if (!res.ok) throw new Error("Health check failed");
+        const data = await res.json();
+        document.getElementById("healthDot").classList.add("ok");
+        const dice = data.checkpoint_meta?.best_val_dice;
+        const diceText = dice ? ` • Val Dice ${dice.toFixed(4)}` : "";
+        document.getElementById("healthText").textContent = `${data.checkpoint}${diceText}`;
+        document.getElementById("devicePill").textContent = `Device: ${data.device.toUpperCase()}`;
+      } catch (e) {
+        document.getElementById("healthDot").classList.add("err");
+        document.getElementById("healthText").textContent = "Model chưa sẵn sàng";
+      }
+    }
+
+    async function loadSamples() {
+      try {
+        const res = await fetch("/api/samples");
+        const data = await res.json();
+        if (!data.samples || data.samples.length === 0) return;
+        const bar = document.getElementById("samplesBar");
+        const list = document.getElementById("samplesList");
+        bar.style.display = "block";
+        data.samples.forEach((s) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sample-chip";
+          btn.innerHTML = `<img src="${s.url}" alt="${s.name}" /><span>${s.name}</span>`;
+          btn.addEventListener("click", async () => {
+            try {
+              const imgRes = await fetch(s.url);
+              const blob = await imgRes.blob();
+              const file = new File([blob], s.name, { type: blob.type || "image/jpeg" });
+              setFileAndRun(file);
+            } catch (err) {
+              showError("Không tải được ảnh mẫu.");
+            }
+          });
+          list.appendChild(btn);
+        });
+      } catch (_) {}
+    }
+
+    function setFileAndRun(file) {
+      currentFile = file;
+      dropTitle.textContent = `Đã chọn: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+      runBtn.disabled = false;
+      runPrediction();
+    }
+
+    async function runPrediction() {
+      if (!currentFile || isRunning) return;
+      clearError();
+      isRunning = true;
+      runBtn.disabled = true;
+      loadingBar.style.display = "flex";
+
+      try {
+        const form = new FormData();
+        form.append("file", currentFile);
+        form.append("threshold", thresholdSlider.value);
+
+        const res = await fetch("/api/predict", { method: "POST", body: form });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.detail || "Lỗi suy luận trên server.");
+        }
+        renderResults(data);
+      } catch (err) {
+        showError(err.message || "Có lỗi xảy ra khi phân tích ảnh.");
+      } finally {
+        isRunning = false;
+        runBtn.disabled = !currentFile;
+        loadingBar.style.display = "none";
+      }
+    }
+
+    function renderResults(data) {
+      resultsSection.style.display = "block";
+      const m = data.metrics;
+      document.getElementById("metricArea").textContent = `${m.tampered_area_pct.toFixed(2)}%`;
+      document.getElementById("metricPixels").textContent =
+        `${m.tampered_pixels.toLocaleString()} / ${m.total_pixels.toLocaleString()}`;
+      document.getElementById("metricSize").textContent =
+        `${m.original_size[0]}×${m.original_size[1]} → ${m.processed_size[0]}×${m.processed_size[1]}`;
+      document.getElementById("metricTime").textContent = `${m.inference_ms} ms`;
+
+      document.getElementById("imgInput").src = data.images.resized_input;
+      document.getElementById("imgOverlay").src = data.images.overlay;
+      document.getElementById("imgHeatmap").src = data.images.heatmap;
+      document.getElementById("imgMask").src = data.images.binary_mask;
+
+      document.getElementById("dlOverlay").href = data.images.overlay;
+      document.getElementById("dlHeatmap").href = data.images.heatmap;
+      document.getElementById("dlMask").href = data.images.binary_mask;
+
+      const top3Tags = document.getElementById("top3Tags");
+      top3Tags.innerHTML = "";
+      data.classification.top3_classes.forEach((cls, idx) => {
+        const span = document.createElement("span");
+        span.className = "tag tag-top";
+        span.textContent = `#${idx + 1} ${cls.name} (${cls.confidence_pct.toFixed(1)}%)`;
+        top3Tags.appendChild(span);
+      });
+
+      const clsList = document.getElementById("clsList");
+      clsList.innerHTML = "";
+      data.classification.all_classes.forEach((cls) => {
+        const row = document.createElement("div");
+        row.className = "cls-row";
+        const activeTag = cls.is_active ? ` <span class="tag tag-active">Vượt ngưỡng</span>` : "";
+        row.innerHTML = `
+          <div class="cls-name">${cls.label_vi}${activeTag}<code>${cls.name}</code></div>
+          <div class="bar-track">
+            <div class="bar-fill ${cls.is_active ? "active" : ""}" style="width:${Math.min(cls.confidence_pct, 100)}%"></div>
+          </div>
+          <div class="cls-score">${cls.confidence_pct.toFixed(2)}%</div>
+        `;
+        clsList.appendChild(row);
+      });
+    }
+
+    dropzone.addEventListener("click", () => fileInput.click());
+    chooseBtn.addEventListener("click", () => fileInput.click());
+    runBtn.addEventListener("click", runPrediction);
+
+    fileInput.addEventListener("change", (e) => {
+      if (e.target.files && e.target.files[0]) {
+        setFileAndRun(e.target.files[0]);
+      }
+    });
+
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.classList.add("dragover");
+    });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        setFileAndRun(e.dataTransfer.files[0]);
+      }
+    });
+
+    document.addEventListener("paste", (e) => {
+      const items = e.clipboardData?.items || [];
+      for (const item of items) {
+        if (item.type.startsWith("image/")) {
+          const blob = item.getAsFile();
+          if (blob) {
+            const file = new File([blob], "pasted_image.png", { type: blob.type });
+            setFileAndRun(file);
+            break;
+          }
+        }
+      }
+    });
+
+    thresholdSlider.addEventListener("input", () => {
+      thresholdVal.textContent = Number(thresholdSlider.value).toFixed(2);
+    });
+    thresholdSlider.addEventListener("change", () => {
+      if (currentFile) runPrediction();
+    });
+
+    document.querySelectorAll(".visual-card img").forEach((img) => {
+      img.addEventListener("click", () => {
+        if (!img.src) return;
+        zoomImg.src = img.src;
+        zoomModal.classList.add("open");
+      });
+    });
+    zoomModal.addEventListener("click", () => zoomModal.classList.remove("open"));
+
+    loadHealth();
+    loadSamples();
+  </script>
+</body>
+</html>
