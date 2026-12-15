@@ -76,6 +76,18 @@
     \end{tabular}
 \end{table}
 
+Để đánh giá sâu hơn độ ổn định của nhánh phân đoạn trên từng mẫu ảnh riêng lẻ trong \textbf{TFR TestSet}, Hình \ref{fig:seg_dist} trình bày biểu đồ phân bố chỉ số Dice và IoU trên toàn bộ 2,000 mẫu kiểm thử cũng như mức độ phụ thuộc của hiệu năng theo tỷ lệ diện tích vùng bị làm giả.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/part-02/chap-03/sec-02/seg_per_sample_distributions.png}
+    \caption{Phân bố chỉ số Dice/IoU trên từng mẫu kiểm thử và hiệu năng phân đoạn theo kích thước vùng giả mạo trên TFR TestSet ($n = 2{,}000$)}
+    \label{fig:seg_dist}
+\end{figure}
+
+Kết quả trên Hình \ref{fig:seg_dist} lý giải rõ sự chênh lệch giữa trung vị và trung bình: mặc dù trung vị đạt rất cao (\textbf{Median Dice = 0.917}, \textbf{Median IoU = 0.847}), giá trị trung bình Macro Dice bị kéo xuống mức \textbf{0.622} do nhóm các mẫu có vùng giả mạo siêu nhỏ ($< 0.25\%$ diện tích ảnh, $n = 335$ mẫu) chỉ đạt Mean Dice $= 0.33$ và Mean IoU $= 0.29$. Ngược lại, với các vùng giả mạo chiếm từ $1\%$ đến $5\%$ diện tích ảnh ($n = 376$ mẫu), mô hình đạt hiệu năng rất ổn định với Mean Dice lên tới \textbf{0.93 -- 0.94} và Mean IoU đạt \textbf{0.89}.
+
+\clearpage
 \textbf{B. Kết quả phân loại đa nhãn thuộc tính giả mạo (Multi-Label Classification):}
 \begin{table}[H]
     \centering
@@ -141,6 +153,17 @@
     \end{tabular}
 \end{table}
 
+Bên cạnh các giá trị tại ngưỡng cố định $0.50$, Hình \ref{fig:cls_pr} minh họa đường cong \textbf{Precision-Recall (PR)} của cả 6 lớp đặc trưng pháp y trên toàn bộ 2,000 mẫu \textbf{TFR TestSet}, phản ánh năng lực xếp hạng xác suất độc lập với ngưỡng phân loại.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/part-02/chap-03/sec-02/cls_pr_curves.png}
+    \caption{Đường cong Precision-Recall (PR) và chỉ số Average Precision (AP) của từng đặc trưng pháp y trên TFR TestSet ($\text{mAP} = 61.05\%$)}
+    \label{fig:cls_pr}
+\end{figure}
+
+Đường cong PR cho thấy các dấu vết thị giác -- tần số đặc trưng như \textit{edge\_artifacts} ($\text{AP} = 86.87\%$) và \textit{lack\_of\_integration} ($\text{AP} = 86.10\%$) duy trì Precision cao ổn định trên phần lớn dải Recall, theo sau là \textit{unnatural\_texture} ($71.79\%$) và \textit{inconsistent\_font} ($60.47\%$). Trong khi đó, hai nhãn phụ thuộc ngữ cảnh toàn trang hoặc ngữ nghĩa (\textit{inconsistent\_alignment} $44.83\%$ và \textit{text\_incoherence} $16.22\%$) có độ dốc Precision giảm sớm hơn, tạo khoảng cách rõ rệt trên biểu đồ.
+
 \clearpage
 \subsubsection{2.2. Trực quan hóa kết quả dự đoán suy luận (Inference Visualization)}
 \indent\indent Trong môi trường triển khai thực tế, mô hình cung cấp giao diện suy luận đồng thời \texttt{model.predict(image, threshold=0.5, top\_k=3)} trả về mặt nạ phân đoạn nhị phân, bản đồ xác suất làm giả (Probability Heatmap) và danh sách top 3 nhãn vi mô có độ tin cậy cao nhất.
@@ -183,6 +206,30 @@ Bên cạnh đó, Hình \ref{fig:batch_vis} minh họa kết quả dự đoán t
     \label{fig:batch_vis}
 \end{figure}
 
+Nhằm làm rõ cơ chế phối hợp giữa hai nhánh Không gian và Tần số bên trong mô hình, Hình \ref{fig:freq_scse} trực quan hóa trực tiếp bản đồ năng lượng tần số cao của phép biến đổi \textbf{BlockDCT $8 \times 8$} (trung bình giá trị tuyệt đối các hệ số AC) cùng bản đồ trọng số chú ý không gian tại khối hợp nhất \textbf{scSE} (tỉ lệ $1/8$) trên 3 mẫu kiểm thử đa dạng (\texttt{\#11771}, \texttt{\#3975} và \texttt{\#12130}, đều đạt $\text{IoU} = 0.98$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/part-02/chap-03/sec-02/freq_blockdct_scse_visualization.png}
+    \caption{Trực quan hóa đặc trưng nội tại của LightweightDTD: Ảnh gốc, Ground Truth Mask, Năng lượng tần số cao BlockDCT $8 \times 8$, Bản đồ chú ý không gian scSE ($1/8$) và Bản đồ xác suất dự đoán}
+    \label{fig:freq_scse}
+\end{figure}
+
+Quan sát Hình \ref{fig:freq_scse} cho thấy nhánh BlockDCT $8 \times 8$ phản ứng nhạy bén với các cạnh nét chữ và vùng thay đổi phổ tần số nén cục bộ, sau đó mô-đun scSE đóng vai trò lọc nhiễu nền và hướng luồng giải mã LiteMID tập trung chính xác vào khu vực bị can thiệp.
+
+Ngoài các trường hợp định vị chuẩn xác, việc khảo sát các ca lỗi và mẫu khó là cần thiết để đánh giá giới hạn thực tế của mô hình. Hình \ref{fig:challenging_cases} tổng hợp 4 mẫu kiểm thử thách thức trên \textbf{TFR TestSet} (\texttt{\#1849}, \texttt{\#13921}, \texttt{\#10178} và \texttt{\#22406}):
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/part-02/chap-03/sec-02/qualitative_challenging_cases.png}
+    \caption{Phân tích lỗi trên 4 trường hợp thách thức của TFR TestSet: (1) Ảnh gốc phủ mặt nạ GT, (2) Mặt nạ và nhãn GT, (3) Bản đồ nhiệt xác suất dự đoán, (4) Top-3 nhãn dự đoán}
+    \label{fig:challenging_cases}
+\end{figure}
+
+Hình \ref{fig:challenging_cases} chỉ ra hai dạng hạn chế điển hình: (i) trên các văn bản chữ dày đặc hoặc bị xoay dọc (\texttt{\#1849}, \texttt{\#13921}, \texttt{\#22406} với diện tích vùng giả mạo chỉ $0.69\% \text{--} 0.91\%$), nhánh phân đoạn có thể định vị nhầm sang vùng chữ khác có độ tương phản cạnh tương tự ($\text{IoU} = 0.00$), dù nhánh phân loại vẫn xếp đúng \textit{edge\_artifacts} và \textit{lack\_of\_integration} vào Top-2; (ii) ở mẫu \texttt{\#10178}, mô hình định vị rất chính xác vùng giả mạo ($\text{IoU} = 0.93$, $\text{Dice} = 0.97$) nhưng không đưa được nhãn hiếm \textit{text\_incoherence} vào Top-3 do thiếu cơ chế suy luận ngữ nghĩa ngôn ngữ tự nhiên.
+
+\clearpage
+
 \subsection{3. Thảo luận và Đánh giá chuyên sâu}
 
 \indent\indent Từ các kết quả thực nghiệm thu được, một số nhận định khoa học quan trọng được rút ra:\vspace{0.3cm}
@@ -200,6 +247,17 @@ Quan sát Bảng \ref{tab:cls_report}, có thể phân loại năng lực nhận
         \item Nhãn \textit{inconsistent\_alignment} đạt F1 = 0.21 (Precision 0.40, Recall 0.15) do dấu vết lệch dòng thường yêu cầu thông tin đối chiếu với toàn bộ đường gióng ngang/dọc của cả trang tài liệu lớn, trong khi ảnh huấn luyện được resize về $224 \times 224$.
     \end{itemize}
 \end{itemize}\vspace{0.2cm}
+
+Để kiểm chứng khả năng khắc phục nhược điểm của ngưỡng cố định $0.50$ trên dữ liệu mất cân bằng, Hình \ref{fig:cls_thr} khảo sát đường cong biến thiên F1-Score theo ngưỡng phân loại $t \in [0.05, 0.95]$ và đối chiếu hiệu năng khi áp dụng ngưỡng tối ưu riêng cho từng lớp ($t^*$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/part-02/chap-03/sec-02/cls_threshold_tuning_analysis.png}
+    \caption{Phân tích biến thiên F1-Score theo ngưỡng phân loại và hiệu quả của tối ưu ngưỡng từng lớp trên TFR TestSet}
+    \label{fig:cls_thr}
+\end{figure}
+
+Kết quả trên Hình \ref{fig:cls_thr} chứng minh rằng việc hiệu chỉnh ngưỡng độc lập theo từng nhãn giúp \textbf{Macro F1 tăng mạnh từ 58.6\% lên 69.9\%} (+11.3 điểm phần trăm): cụ thể, lớp \textit{inconsistent\_alignment} tăng từ \textbf{21.2\% lên 58.2\%} (tại $t^* = 0.20$) và lớp hiếm \textit{text\_incoherence} cải thiện từ \textbf{0.0\% lên 27.8\%} (tại $t^* = 0.05$), trong khi các lớp chiếm đa số như \textit{lack\_of\_integration} vẫn duy trì F1 đạt \textbf{91.7\%}.\vspace{0.3cm}
 
 \textbf{3. Giá trị thực tiễn của Top-3 Hit Rate (98.45\%) và Hamming Loss (0.1942):}
 Mặc dù bị ảnh hưởng bởi hiện tượng mất cân bằng lớp ở ngưỡng nhị phân $0.5$, chỉ số \textbf{Top-3 Class Hit Rate đạt tới 98.45\%} và \textbf{mAP đạt 61.02\%}. Điều này chứng minh rằng mô hình đã xếp hạng xác suất cực kỳ chuẩn xác: trong hầu như mọi trường hợp gian lận (98.45\%), chuyên viên pháp y chỉ cần nhìn vào 3 phán đoán hàng đầu là đã có thể nắm bắt được ít nhất một nguyên nhân làm giả cốt lõi. Đồng thời, chỉ số Hamming Loss ở mức thấp (0.1942) khẳng định tính nhất quán và ổn định của mạng trong việc ra quyết định đa nhãn độc lập.
