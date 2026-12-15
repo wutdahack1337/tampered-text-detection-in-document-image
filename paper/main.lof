@@ -7,17 +7,18 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {\textbf {1}}{\ignorespaces Kiến trúc hệ thống ứng dụng Web hỗ trợ giám định tài liệu số (FastAPI + LightweightDTD)}}{7}{figure.caption.5}%
-\contentsline {figure}{\numberline {\textbf {2}}{\ignorespaces So sánh cấu trúc giữa kiến trúc DTD gốc (CVPR 2023) và mô hình đề xuất LightweightDTD}}{9}{figure.caption.7}%
-\contentsline {figure}{\numberline {\textbf {3}}{\ignorespaces Cấu trúc khối MBConv kèm cơ chế Squeeze-and-Excitation và 4 điểm trích xuất đặc trưng đa tỉ lệ trên EfficientNet-B0}}{10}{figure.caption.9}%
-\contentsline {figure}{\numberline {\textbf {4}}{\ignorespaces Sơ đồ khối quy trình biến đổi Cosin rời rạc BlockDCT $8 \times 8$ trực chuẩn và nén logarit hệ số tần số}}{11}{figure.caption.11}%
-\contentsline {figure}{\numberline {\textbf {5}}{\ignorespaces Sơ đồ khối kiến trúc mô-đun chú ý đồng thời không gian và kênh (scSE Module)}}{11}{figure.caption.13}%
-\contentsline {figure}{\numberline {\textbf {6}}{\ignorespaces Cơ chế học đa nhiệm và luồng tính toán hàm mất mát liên hợp MultiTaskTamperLoss}}{12}{figure.caption.15}%
-\contentsline {figure}{\numberline {\textbf {7}}{\ignorespaces Phân bố chỉ số Dice/IoU trên từng mẫu kiểm thử và hiệu năng phân đoạn theo kích thước vùng giả mạo trên TFR TestSet ($n = 2{,}000$)}}{20}{figure.caption.31}%
-\contentsline {figure}{\numberline {\textbf {8}}{\ignorespaces Đường cong Precision-Recall (PR) và chỉ số Average Precision (AP) của từng đặc trưng pháp y trên TFR TestSet ($\text {mAP} = 61.05\%$)}}{22}{figure.caption.34}%
-\contentsline {figure}{\numberline {\textbf {9}}{\ignorespaces Trực quan hóa kết quả suy luận trên ảnh tài liệu 10043.jpg: Ảnh đầu vào, Bản đồ nhiệt xác suất, Mặt nạ phân đoạn nhị phân và Vùng nghi vấn phủ trên ảnh gốc}}{23}{figure.caption.36}%
-\contentsline {figure}{\numberline {\textbf {10}}{\ignorespaces Kết quả kiểm thử trên các mẫu tài liệu độc lập: (1) Ảnh gốc, (2) Ground Truth Mask \& Classes, (3) Predicted Mask, (4) Top-3 Classes kèm độ tin cậy}}{24}{figure.caption.37}%
-\contentsline {figure}{\numberline {\textbf {11}}{\ignorespaces Trực quan hóa đặc trưng nội tại của LightweightDTD: Ảnh gốc, Ground Truth Mask, Năng lượng tần số cao BlockDCT $8 \times 8$, Bản đồ chú ý không gian scSE ($1/8$) và Bản đồ xác suất dự đoán}}{25}{figure.caption.38}%
-\contentsline {figure}{\numberline {\textbf {12}}{\ignorespaces Phân tích lỗi trên 4 trường hợp thách thức của TFR TestSet: (1) Ảnh gốc phủ mặt nạ GT, (2) Mặt nạ và nhãn GT, (3) Bản đồ nhiệt xác suất dự đoán, (4) Top-3 nhãn dự đoán}}{26}{figure.caption.39}%
-\contentsline {figure}{\numberline {\textbf {13}}{\ignorespaces Phân tích biến thiên F1-Score theo ngưỡng phân loại và hiệu quả của tối ưu ngưỡng từng lớp trên TFR TestSet}}{28}{figure.caption.40}%
+\contentsline {figure}{\numberline {\textbf {2}}{\ignorespaces Minh họa cấu trúc cơ bản của mạng nơ-ron tích chập}}{8}{figure.caption.7}%
+\contentsline {figure}{\numberline {\textbf {3}}{\ignorespaces So sánh cấu trúc giữa kiến trúc DTD gốc (CVPR 2023) và mô hình đề xuất LightweightDTD}}{11}{figure.caption.13}%
+\contentsline {figure}{\numberline {\textbf {4}}{\ignorespaces Cấu trúc khối MBConv kèm cơ chế Squeeze-and-Excitation và 4 điểm trích xuất đặc trưng đa tỉ lệ trên EfficientNet-B0}}{13}{figure.caption.18}%
+\contentsline {figure}{\numberline {\textbf {5}}{\ignorespaces Sơ đồ khối quy trình biến đổi Cosin rời rạc BlockDCT $8 \times 8$ trực chuẩn và nén logarit hệ số tần số}}{15}{figure.caption.21}%
+\contentsline {figure}{\numberline {\textbf {6}}{\ignorespaces Sơ đồ khối kiến trúc mô-đun chú ý đồng thời không gian và kênh (scSE Module)}}{16}{figure.caption.24}%
+\contentsline {figure}{\numberline {\textbf {7}}{\ignorespaces Cơ chế học đa nhiệm và luồng tính toán hàm mất mát liên hợp MultiTaskTamperLoss}}{16}{figure.caption.26}%
+\contentsline {figure}{\numberline {\textbf {8}}{\ignorespaces Phân bố chỉ số Dice/IoU trên từng mẫu kiểm thử và hiệu năng phân đoạn theo kích thước vùng giả mạo trên TFR TestSet ($n = 2{,}000$)}}{27}{figure.caption.45}%
+\contentsline {figure}{\numberline {\textbf {9}}{\ignorespaces Đường cong Precision-Recall (PR) và chỉ số Average Precision (AP) của từng đặc trưng pháp y trên TFR TestSet ($\text {mAP} = 61.05\%$)}}{30}{figure.caption.48}%
+\contentsline {figure}{\numberline {\textbf {10}}{\ignorespaces Trực quan hóa kết quả suy luận trên ảnh tài liệu 10043.jpg: Ảnh đầu vào, Bản đồ nhiệt xác suất, Mặt nạ phân đoạn nhị phân và Vùng nghi vấn phủ trên ảnh gốc}}{31}{figure.caption.50}%
+\contentsline {figure}{\numberline {\textbf {11}}{\ignorespaces Kết quả kiểm thử trên các mẫu tài liệu độc lập: (1) Ảnh gốc, (2) Ground Truth Mask \& Classes, (3) Predicted Mask, (4) Top-3 Classes kèm độ tin cậy}}{32}{figure.caption.51}%
+\contentsline {figure}{\numberline {\textbf {12}}{\ignorespaces Trực quan hóa đặc trưng nội tại của LightweightDTD: Ảnh gốc, Ground Truth Mask, Năng lượng tần số cao BlockDCT $8 \times 8$, Bản đồ chú ý không gian scSE ($1/8$) và Bản đồ xác suất dự đoán}}{33}{figure.caption.52}%
+\contentsline {figure}{\numberline {\textbf {13}}{\ignorespaces Phân tích lỗi trên 4 trường hợp thách thức của TFR TestSet: (1) Ảnh gốc phủ mặt nạ GT, (2) Mặt nạ và nhãn GT, (3) Bản đồ nhiệt xác suất dự đoán, (4) Top-3 nhãn dự đoán}}{34}{figure.caption.53}%
+\contentsline {figure}{\numberline {\textbf {14}}{\ignorespaces Phân tích biến thiên F1-Score theo ngưỡng phân loại và hiệu quả của tối ưu ngưỡng từng lớp trên TFR TestSet}}{36}{figure.caption.54}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }

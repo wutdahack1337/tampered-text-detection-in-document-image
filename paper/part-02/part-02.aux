@@ -14,90 +14,113 @@
 \newlabel{fig:web_arch}{{\textbf  {1}}{7}{Kiến trúc hệ thống ứng dụng Web hỗ trợ giám định tài liệu số (FastAPI + LightweightDTD)}{figure.caption.5}{}}
 \def\@LN@column{1}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\hspace  {-0.5cm}}2. Cơ sở lý thuyết liên quan}{8}{subsection.7.1.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{2.1. Kiến trúc Document Tampering Detector (DTD) và hướng tinh gọn}{8}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{2.1. Mạng nơ-ron tích chập (CNN)}{8}{section*.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {2}}{\ignorespaces Minh họa cấu trúc cơ bản của mạng nơ-ron tích chập}}{8}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:cnn_basic}{{\textbf  {2}}{8}{Minh họa cấu trúc cơ bản của mạng nơ-ron tích chập}{figure.caption.7}{}}
 \def\@LN@column{1}
-\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {2}}{\ignorespaces So sánh cấu trúc giữa kiến trúc DTD gốc (CVPR 2023) và mô hình đề xuất LightweightDTD}}{9}{figure.caption.7}\protected@file@percent }
-\newlabel{fig:dtd_compare}{{\textbf  {2}}{9}{So sánh cấu trúc giữa kiến trúc DTD gốc (CVPR 2023) và mô hình đề xuất LightweightDTD}{figure.caption.7}{}}
-\@writefile{toc}{\contentsline {subsubsection}{2.2. Mạng nơ-ron tích chập EfficientNet-B0 và khối MBConv}{9}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Phép tích chập và chia sẻ trọng số.}{9}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Stride, padding và kích thước bản đồ đặc trưng.}{9}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Từ phân loại ảnh đến định vị vùng.}{9}{section*.10}\protected@file@percent }
 \def\@LN@column{1}
-\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {3}}{\ignorespaces Cấu trúc khối MBConv kèm cơ chế Squeeze-and-Excitation và 4 điểm trích xuất đặc trưng đa tỉ lệ trên EfficientNet-B0}}{10}{figure.caption.9}\protected@file@percent }
-\newlabel{fig:eff_mbconv}{{\textbf  {3}}{10}{Cấu trúc khối MBConv kèm cơ chế Squeeze-and-Excitation và 4 điểm trích xuất đặc trưng đa tỉ lệ trên EfficientNet-B0}{figure.caption.9}{}}
-\@writefile{toc}{\contentsline {subsubsection}{2.3. Phép biến đổi Cosin rời rạc theo khối (BlockDCT $8 \times 8$)}{10}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Vai trò của CNN trong LightweightDTD.}{10}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{2.1. Kiến trúc Document Tampering Detector (DTD) và hướng tinh gọn}{10}{section*.12}\protected@file@percent }
 \def\@LN@column{1}
-\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {4}}{\ignorespaces Sơ đồ khối quy trình biến đổi Cosin rời rạc BlockDCT $8 \times 8$ trực chuẩn và nén logarit hệ số tần số}}{11}{figure.caption.11}\protected@file@percent }
-\newlabel{fig:blockdct_pipe}{{\textbf  {4}}{11}{Sơ đồ khối quy trình biến đổi Cosin rời rạc BlockDCT $8 \times 8$ trực chuẩn và nén logarit hệ số tần số}{figure.caption.11}{}}
-\@writefile{toc}{\contentsline {subsubsection}{2.4. Mô-đun chú ý không gian và kênh đồng thời (scSE Module)}{11}{section*.12}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {5}}{\ignorespaces Sơ đồ khối kiến trúc mô-đun chú ý đồng thời không gian và kênh (scSE Module)}}{11}{figure.caption.13}\protected@file@percent }
-\newlabel{fig:scse_diag}{{\textbf  {5}}{11}{Sơ đồ khối kiến trúc mô-đun chú ý đồng thời không gian và kênh (scSE Module)}{figure.caption.13}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {3}}{\ignorespaces So sánh cấu trúc giữa kiến trúc DTD gốc (CVPR 2023) và mô hình đề xuất LightweightDTD}}{11}{figure.caption.13}\protected@file@percent }
+\newlabel{fig:dtd_compare}{{\textbf  {3}}{11}{So sánh cấu trúc giữa kiến trúc DTD gốc (CVPR 2023) và mô hình đề xuất LightweightDTD}{figure.caption.13}{}}
+\@writefile{toc}{\contentsline {subsubsection}{2.2. Mạng nơ-ron tích chập EfficientNet-B0 và khối MBConv}{11}{section*.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Liên hệ giữa MBConv và yêu cầu pháp y tài liệu.}{11}{section*.15}\protected@file@percent }
 \def\@LN@column{1}
-\@writefile{toc}{\contentsline {subsubsection}{2.5. Cơ chế học đa nhiệm và hàm mất mát liên hợp}{12}{section*.14}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {6}}{\ignorespaces Cơ chế học đa nhiệm và luồng tính toán hàm mất mát liên hợp MultiTaskTamperLoss}}{12}{figure.caption.15}\protected@file@percent }
-\newlabel{fig:multitask_loss}{{\textbf  {6}}{12}{Cơ chế học đa nhiệm và luồng tính toán hàm mất mát liên hợp MultiTaskTamperLoss}{figure.caption.15}{}}
-\@writefile{toc}{\contentsline {subsubsection}{2.6. Các độ đo đánh giá mô hình đa nhiệm}{12}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Các mức đặc trưng và trường tiếp nhận.}{12}{section*.16}\protected@file@percent }
+\def\@LN@column{1}
+\@writefile{toc}{\contentsline {paragraph}{Ý nghĩa và giới hạn của tiền huấn luyện.}{13}{section*.17}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {4}}{\ignorespaces Cấu trúc khối MBConv kèm cơ chế Squeeze-and-Excitation và 4 điểm trích xuất đặc trưng đa tỉ lệ trên EfficientNet-B0}}{13}{figure.caption.18}\protected@file@percent }
+\newlabel{fig:eff_mbconv}{{\textbf  {4}}{13}{Cấu trúc khối MBConv kèm cơ chế Squeeze-and-Excitation và 4 điểm trích xuất đặc trưng đa tỉ lệ trên EfficientNet-B0}{figure.caption.18}{}}
+\@writefile{toc}{\contentsline {subsubsection}{2.3. Phép biến đổi Cosin rời rạc theo khối (BlockDCT $8 \times 8$)}{13}{section*.19}\protected@file@percent }
+\def\@LN@column{1}
+\@writefile{toc}{\contentsline {paragraph}{Biểu diễn tần số tách các mức biến thiên.}{14}{section*.20}\protected@file@percent }
+\def\@LN@column{1}
+\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {5}}{\ignorespaces Sơ đồ khối quy trình biến đổi Cosin rời rạc BlockDCT $8 \times 8$ trực chuẩn và nén logarit hệ số tần số}}{15}{figure.caption.21}\protected@file@percent }
+\newlabel{fig:blockdct_pipe}{{\textbf  {5}}{15}{Sơ đồ khối quy trình biến đổi Cosin rời rạc BlockDCT $8 \times 8$ trực chuẩn và nén logarit hệ số tần số}{figure.caption.21}{}}
+\@writefile{toc}{\contentsline {subsubsection}{2.4. Mô-đun chú ý không gian và kênh đồng thời (scSE Module)}{15}{section*.22}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Vai trò của hai phép chú ý trong hợp nhất đặc trưng.}{15}{section*.23}\protected@file@percent }
+\def\@LN@column{1}
+\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {6}}{\ignorespaces Sơ đồ khối kiến trúc mô-đun chú ý đồng thời không gian và kênh (scSE Module)}}{16}{figure.caption.24}\protected@file@percent }
+\newlabel{fig:scse_diag}{{\textbf  {6}}{16}{Sơ đồ khối kiến trúc mô-đun chú ý đồng thời không gian và kênh (scSE Module)}{figure.caption.24}{}}
+\@writefile{toc}{\contentsline {subsubsection}{2.5. Cơ chế học đa nhiệm và hàm mất mát liên hợp}{16}{section*.25}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {7}}{\ignorespaces Cơ chế học đa nhiệm và luồng tính toán hàm mất mát liên hợp MultiTaskTamperLoss}}{16}{figure.caption.26}\protected@file@percent }
+\newlabel{fig:multitask_loss}{{\textbf  {7}}{16}{Cơ chế học đa nhiệm và luồng tính toán hàm mất mát liên hợp MultiTaskTamperLoss}{figure.caption.26}{}}
+\def\@LN@column{1}
+\@writefile{toc}{\contentsline {subsubsection}{2.6. Các độ đo đánh giá mô hình đa nhiệm}{17}{section*.27}\protected@file@percent }
 \def\@LN@column{1}
 \def\@LN@column{1}
-\@writefile{toc}{\contentsline {subsubsection}{2.7. Nền tảng triển khai Web FastAPI và giao diện tương tác}{14}{section*.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{2.7. Nền tảng triển khai Web FastAPI và giao diện tương tác}{19}{section*.28}\protected@file@percent }
 \def\@LN@column{1}
-\@writefile{toc}{\contentsline {section}{\numberline {\hspace  {-0.4cm}}CHƯƠNG 2. THIẾT KẾ VÀ CÀI ĐẶT GIẢI PHÁP}{15}{section.7.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\hspace  {-0.5cm}}1. Thiết kế kiến trúc mô hình LightweightDTD}{15}{subsection.7.2.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{1.1. Tổng quan kiến trúc hai nhánh Không gian -- Tần số}{15}{section*.18}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{1.2. Cơ chế hợp nhất tần số tại độ phân giải $1/8$}{15}{section*.19}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {\hspace  {-0.4cm}}CHƯƠNG 2. THIẾT KẾ VÀ CÀI ĐẶT GIẢI PHÁP}{20}{section.7.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\hspace  {-0.5cm}}1. Thiết kế kiến trúc mô hình LightweightDTD}{20}{subsection.7.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{1.1. Tổng quan kiến trúc hai nhánh Không gian -- Tần số}{20}{section*.29}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{1.2. Cơ chế hợp nhất tần số tại độ phân giải $1/8$}{20}{section*.30}\protected@file@percent }
 \def\@LN@column{1}
-\@writefile{toc}{\contentsline {subsubsection}{1.3. Bộ giải mã lặp đa góc nhìn LiteMID (Lightweight Multi-view Iterative Decoder)}{16}{section*.20}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{1.4. Đầu ra đa nhiệm và Hàm mất mát kết hợp MultiTaskTamperLoss}{16}{section*.21}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{1.3. Bộ giải mã lặp đa góc nhìn LiteMID (Lightweight Multi-view Iterative Decoder)}{21}{section*.31}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Khối giải mã lặp lại và luồng thông tin đa tỉ lệ.}{21}{section*.32}\protected@file@percent }
 \def\@LN@column{1}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\hspace  {-0.5cm}}2. Xử lý tập dữ liệu và Cài đặt tiền xử lý}{17}{subsection.7.2.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{2.1. Tập dữ liệu TFR và Phân bố mẫu}{17}{section*.22}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {\textbf  {1}}{\ignorespaces Phân bố 6 nhãn đặc trưng pháp y vi mô trên tập dữ liệu huấn luyện TFR}}{17}{table.caption.23}\protected@file@percent }
-\newlabel{tab:class_distribution}{{\textbf  {1}}{17}{Phân bố 6 nhãn đặc trưng pháp y vi mô trên tập dữ liệu huấn luyện TFR}{table.caption.23}{}}
-\@writefile{toc}{\contentsline {subsubsection}{2.2. Thuật toán phân tích nhãn và Lọc cụm từ phủ định}{17}{section*.24}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{1.4. Đầu ra đa nhiệm và Hàm mất mát kết hợp MultiTaskTamperLoss}{22}{section*.33}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{2.4. Ý nghĩa của chuẩn hóa và tăng cường dữ liệu đối với hai đầu ra}{22}{section*.34}\protected@file@percent }
 \def\@LN@column{1}
-\@writefile{lol}{\contentsline {lstlisting}{\numberline {.1}{\ignorespaces Thuật toán trích xuất vector nhãn 6 chiều}}{18}{lstlisting.7.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{2.3. Pipeline tăng cường dữ liệu đồng bộ ảnh -- mặt nạ}{18}{section*.25}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\hspace  {-0.5cm}}2. Xử lý tập dữ liệu và Cài đặt tiền xử lý}{23}{subsection.7.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{2.1. Tập dữ liệu TFR và Phân bố mẫu}{23}{section*.35}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {\textbf  {1}}{\ignorespaces Phân bố 6 nhãn đặc trưng pháp y vi mô trên tập dữ liệu huấn luyện TFR}}{23}{table.caption.36}\protected@file@percent }
+\newlabel{tab:class_distribution}{{\textbf  {1}}{23}{Phân bố 6 nhãn đặc trưng pháp y vi mô trên tập dữ liệu huấn luyện TFR}{table.caption.36}{}}
 \def\@LN@column{1}
-\@writefile{toc}{\contentsline {section}{\numberline {\hspace  {-0.4cm}}CHƯƠNG 3. KIỂM THỬ VÀ ĐÁNH GIÁ}{19}{section.7.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\hspace  {-0.5cm}}1. Môi trường thực nghiệm và Thiết lập huấn luyện}{19}{subsection.7.3.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{1.1. Cấu hình phần cứng và phần mềm}{19}{section*.26}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {\textbf  {2}}{\ignorespaces Cấu hình môi trường thực nghiệm}}{19}{table.caption.27}\protected@file@percent }
-\newlabel{tab:env_specs}{{\textbf  {2}}{19}{Cấu hình môi trường thực nghiệm}{table.caption.27}{}}
-\@writefile{toc}{\contentsline {subsubsection}{1.2. Chiến lược huấn luyện và Tối ưu hóa siêu tham số}{19}{section*.28}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{2.2. Thuật toán phân tích nhãn và Lọc cụm từ phủ định}{24}{section*.37}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {.1}{\ignorespaces Thuật toán trích xuất vector nhãn 6 chiều}}{24}{lstlisting.7.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{2.3. Pipeline tăng cường dữ liệu đồng bộ ảnh -- mặt nạ}{24}{section*.38}\protected@file@percent }
 \def\@LN@column{1}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\hspace  {-0.5cm}}2. Kết quả thực nghiệm và Đánh giá}{20}{subsection.7.3.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{2.1. Kết quả định lượng trên tập kiểm thử TFR TestSet}{20}{section*.29}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {\textbf  {3}}{\ignorespaces Kết quả phân đoạn mặt nạ pixel của LightweightDTD trên TFR TestSet}}{20}{table.caption.30}\protected@file@percent }
-\newlabel{tab:test_seg_results}{{\textbf  {3}}{20}{Kết quả phân đoạn mặt nạ pixel của LightweightDTD trên TFR TestSet}{table.caption.30}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {7}}{\ignorespaces Phân bố chỉ số Dice/IoU trên từng mẫu kiểm thử và hiệu năng phân đoạn theo kích thước vùng giả mạo trên TFR TestSet ($n = 2{,}000$)}}{20}{figure.caption.31}\protected@file@percent }
-\newlabel{fig:seg_dist}{{\textbf  {7}}{20}{Phân bố chỉ số Dice/IoU trên từng mẫu kiểm thử và hiệu năng phân đoạn theo kích thước vùng giả mạo trên TFR TestSet ($n = 2{,}000$)}{figure.caption.31}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {\hspace  {-0.4cm}}CHƯƠNG 3. KIỂM THỬ VÀ ĐÁNH GIÁ}{25}{section.7.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\hspace  {-0.5cm}}1. Môi trường thực nghiệm và Thiết lập huấn luyện}{25}{subsection.7.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{1.1. Cấu hình phần cứng và phần mềm}{25}{section*.39}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {\textbf  {2}}{\ignorespaces Cấu hình môi trường thực nghiệm}}{25}{table.caption.40}\protected@file@percent }
+\newlabel{tab:env_specs}{{\textbf  {2}}{25}{Cấu hình môi trường thực nghiệm}{table.caption.40}{}}
+\@writefile{toc}{\contentsline {subsubsection}{1.2. Chiến lược huấn luyện và Tối ưu hóa siêu tham số}{25}{section*.41}\protected@file@percent }
 \def\@LN@column{1}
-\@writefile{lot}{\contentsline {table}{\numberline {\textbf  {4}}{\ignorespaces Kết quả phân loại đa nhãn đặc trưng làm giả trên TFR TestSet}}{21}{table.caption.32}\protected@file@percent }
-\newlabel{tab:test_cls_results}{{\textbf  {4}}{21}{Kết quả phân loại đa nhãn đặc trưng làm giả trên TFR TestSet}{table.caption.32}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {\textbf  {5}}{\ignorespaces Báo cáo chi tiết theo từng lớp đặc trưng làm giả trên tập kiểm thử}}{21}{table.caption.33}\protected@file@percent }
-\newlabel{tab:cls_report}{{\textbf  {5}}{21}{Báo cáo chi tiết theo từng lớp đặc trưng làm giả trên tập kiểm thử}{table.caption.33}{}}
+\@writefile{toc}{\contentsline {paragraph}{Tiêu chí chọn checkpoint và cách đọc các đường cong học.}{26}{section*.42}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\hspace  {-0.5cm}}2. Kết quả thực nghiệm và Đánh giá}{26}{subsection.7.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{2.1. Kết quả định lượng trên tập kiểm thử TFR TestSet}{26}{section*.43}\protected@file@percent }
 \def\@LN@column{1}
-\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {8}}{\ignorespaces Đường cong Precision-Recall (PR) và chỉ số Average Precision (AP) của từng đặc trưng pháp y trên TFR TestSet ($\text  {mAP} = 61.05\%$)}}{22}{figure.caption.34}\protected@file@percent }
-\newlabel{fig:cls_pr}{{\textbf  {8}}{22}{Đường cong Precision-Recall (PR) và chỉ số Average Precision (AP) của từng đặc trưng pháp y trên TFR TestSet ($\text {mAP} = 61.05\%$)}{figure.caption.34}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {\textbf  {3}}{\ignorespaces Kết quả phân đoạn mặt nạ pixel của LightweightDTD trên TFR TestSet}}{27}{table.caption.44}\protected@file@percent }
+\newlabel{tab:test_seg_results}{{\textbf  {3}}{27}{Kết quả phân đoạn mặt nạ pixel của LightweightDTD trên TFR TestSet}{table.caption.44}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {8}}{\ignorespaces Phân bố chỉ số Dice/IoU trên từng mẫu kiểm thử và hiệu năng phân đoạn theo kích thước vùng giả mạo trên TFR TestSet ($n = 2{,}000$)}}{27}{figure.caption.45}\protected@file@percent }
+\newlabel{fig:seg_dist}{{\textbf  {8}}{27}{Phân bố chỉ số Dice/IoU trên từng mẫu kiểm thử và hiệu năng phân đoạn theo kích thước vùng giả mạo trên TFR TestSet ($n = 2{,}000$)}{figure.caption.45}{}}
 \def\@LN@column{1}
-\@writefile{toc}{\contentsline {subsubsection}{2.2. Trực quan hóa kết quả dự đoán suy luận (Inference Visualization)}{23}{section*.35}\protected@file@percent }
-\@writefile{lol}{\contentsline {lstlisting}{\numberline {.2}{\ignorespaces Kết quả suy luận thực tế trên ảnh tài liệu 10043.jpg}}{23}{lstlisting.7.2}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {9}}{\ignorespaces Trực quan hóa kết quả suy luận trên ảnh tài liệu 10043.jpg: Ảnh đầu vào, Bản đồ nhiệt xác suất, Mặt nạ phân đoạn nhị phân và Vùng nghi vấn phủ trên ảnh gốc}}{23}{figure.caption.36}\protected@file@percent }
-\newlabel{fig:single_infer}{{\textbf  {9}}{23}{Trực quan hóa kết quả suy luận trên ảnh tài liệu 10043.jpg: Ảnh đầu vào, Bản đồ nhiệt xác suất, Mặt nạ phân đoạn nhị phân và Vùng nghi vấn phủ trên ảnh gốc}{figure.caption.36}{}}
 \def\@LN@column{1}
-\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {10}}{\ignorespaces Kết quả kiểm thử trên các mẫu tài liệu độc lập: (1) Ảnh gốc, (2) Ground Truth Mask \& Classes, (3) Predicted Mask, (4) Top-3 Classes kèm độ tin cậy}}{24}{figure.caption.37}\protected@file@percent }
-\newlabel{fig:batch_vis}{{\textbf  {10}}{24}{Kết quả kiểm thử trên các mẫu tài liệu độc lập: (1) Ảnh gốc, (2) Ground Truth Mask \& Classes, (3) Predicted Mask, (4) Top-3 Classes kèm độ tin cậy}{figure.caption.37}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {\textbf  {4}}{\ignorespaces Kết quả phân loại đa nhãn đặc trưng làm giả trên TFR TestSet}}{29}{table.caption.46}\protected@file@percent }
+\newlabel{tab:test_cls_results}{{\textbf  {4}}{29}{Kết quả phân loại đa nhãn đặc trưng làm giả trên TFR TestSet}{table.caption.46}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {\textbf  {5}}{\ignorespaces Báo cáo chi tiết theo từng lớp đặc trưng làm giả trên tập kiểm thử}}{29}{table.caption.47}\protected@file@percent }
+\newlabel{tab:cls_report}{{\textbf  {5}}{29}{Báo cáo chi tiết theo từng lớp đặc trưng làm giả trên tập kiểm thử}{table.caption.47}{}}
 \def\@LN@column{1}
-\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {11}}{\ignorespaces Trực quan hóa đặc trưng nội tại của LightweightDTD: Ảnh gốc, Ground Truth Mask, Năng lượng tần số cao BlockDCT $8 \times 8$, Bản đồ chú ý không gian scSE ($1/8$) và Bản đồ xác suất dự đoán}}{25}{figure.caption.38}\protected@file@percent }
-\newlabel{fig:freq_scse}{{\textbf  {11}}{25}{Trực quan hóa đặc trưng nội tại của LightweightDTD: Ảnh gốc, Ground Truth Mask, Năng lượng tần số cao BlockDCT $8 \times 8$, Bản đồ chú ý không gian scSE ($1/8$) và Bản đồ xác suất dự đoán}{figure.caption.38}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {9}}{\ignorespaces Đường cong Precision-Recall (PR) và chỉ số Average Precision (AP) của từng đặc trưng pháp y trên TFR TestSet ($\text  {mAP} = 61.05\%$)}}{30}{figure.caption.48}\protected@file@percent }
+\newlabel{fig:cls_pr}{{\textbf  {9}}{30}{Đường cong Precision-Recall (PR) và chỉ số Average Precision (AP) của từng đặc trưng pháp y trên TFR TestSet ($\text {mAP} = 61.05\%$)}{figure.caption.48}{}}
 \def\@LN@column{1}
-\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {12}}{\ignorespaces Phân tích lỗi trên 4 trường hợp thách thức của TFR TestSet: (1) Ảnh gốc phủ mặt nạ GT, (2) Mặt nạ và nhãn GT, (3) Bản đồ nhiệt xác suất dự đoán, (4) Top-3 nhãn dự đoán}}{26}{figure.caption.39}\protected@file@percent }
-\newlabel{fig:challenging_cases}{{\textbf  {12}}{26}{Phân tích lỗi trên 4 trường hợp thách thức của TFR TestSet: (1) Ảnh gốc phủ mặt nạ GT, (2) Mặt nạ và nhãn GT, (3) Bản đồ nhiệt xác suất dự đoán, (4) Top-3 nhãn dự đoán}{figure.caption.39}{}}
+\@writefile{toc}{\contentsline {subsubsection}{2.2. Trực quan hóa kết quả dự đoán suy luận (Inference Visualization)}{31}{section*.49}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {.2}{\ignorespaces Kết quả suy luận thực tế trên ảnh tài liệu 10043.jpg}}{31}{lstlisting.7.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {10}}{\ignorespaces Trực quan hóa kết quả suy luận trên ảnh tài liệu 10043.jpg: Ảnh đầu vào, Bản đồ nhiệt xác suất, Mặt nạ phân đoạn nhị phân và Vùng nghi vấn phủ trên ảnh gốc}}{31}{figure.caption.50}\protected@file@percent }
+\newlabel{fig:single_infer}{{\textbf  {10}}{31}{Trực quan hóa kết quả suy luận trên ảnh tài liệu 10043.jpg: Ảnh đầu vào, Bản đồ nhiệt xác suất, Mặt nạ phân đoạn nhị phân và Vùng nghi vấn phủ trên ảnh gốc}{figure.caption.50}{}}
 \def\@LN@column{1}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\hspace  {-0.5cm}}3. Thảo luận và Đánh giá chuyên sâu}{27}{subsection.7.3.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {11}}{\ignorespaces Kết quả kiểm thử trên các mẫu tài liệu độc lập: (1) Ảnh gốc, (2) Ground Truth Mask \& Classes, (3) Predicted Mask, (4) Top-3 Classes kèm độ tin cậy}}{32}{figure.caption.51}\protected@file@percent }
+\newlabel{fig:batch_vis}{{\textbf  {11}}{32}{Kết quả kiểm thử trên các mẫu tài liệu độc lập: (1) Ảnh gốc, (2) Ground Truth Mask \& Classes, (3) Predicted Mask, (4) Top-3 Classes kèm độ tin cậy}{figure.caption.51}{}}
 \def\@LN@column{1}
-\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {13}}{\ignorespaces Phân tích biến thiên F1-Score theo ngưỡng phân loại và hiệu quả của tối ưu ngưỡng từng lớp trên TFR TestSet}}{28}{figure.caption.40}\protected@file@percent }
-\newlabel{fig:cls_thr}{{\textbf  {13}}{28}{Phân tích biến thiên F1-Score theo ngưỡng phân loại và hiệu quả của tối ưu ngưỡng từng lớp trên TFR TestSet}{figure.caption.40}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {12}}{\ignorespaces Trực quan hóa đặc trưng nội tại của LightweightDTD: Ảnh gốc, Ground Truth Mask, Năng lượng tần số cao BlockDCT $8 \times 8$, Bản đồ chú ý không gian scSE ($1/8$) và Bản đồ xác suất dự đoán}}{33}{figure.caption.52}\protected@file@percent }
+\newlabel{fig:freq_scse}{{\textbf  {12}}{33}{Trực quan hóa đặc trưng nội tại của LightweightDTD: Ảnh gốc, Ground Truth Mask, Năng lượng tần số cao BlockDCT $8 \times 8$, Bản đồ chú ý không gian scSE ($1/8$) và Bản đồ xác suất dự đoán}{figure.caption.52}{}}
+\def\@LN@column{1}
+\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {13}}{\ignorespaces Phân tích lỗi trên 4 trường hợp thách thức của TFR TestSet: (1) Ảnh gốc phủ mặt nạ GT, (2) Mặt nạ và nhãn GT, (3) Bản đồ nhiệt xác suất dự đoán, (4) Top-3 nhãn dự đoán}}{34}{figure.caption.53}\protected@file@percent }
+\newlabel{fig:challenging_cases}{{\textbf  {13}}{34}{Phân tích lỗi trên 4 trường hợp thách thức của TFR TestSet: (1) Ảnh gốc phủ mặt nạ GT, (2) Mặt nạ và nhãn GT, (3) Bản đồ nhiệt xác suất dự đoán, (4) Top-3 nhãn dự đoán}{figure.caption.53}{}}
+\def\@LN@column{1}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\hspace  {-0.5cm}}3. Thảo luận và Đánh giá chuyên sâu}{35}{subsection.7.3.3}\protected@file@percent }
+\def\@LN@column{1}
+\@writefile{lof}{\contentsline {figure}{\numberline {\textbf  {14}}{\ignorespaces Phân tích biến thiên F1-Score theo ngưỡng phân loại và hiệu quả của tối ưu ngưỡng từng lớp trên TFR TestSet}}{36}{figure.caption.54}\protected@file@percent }
+\newlabel{fig:cls_thr}{{\textbf  {14}}{36}{Phân tích biến thiên F1-Score theo ngưỡng phân loại và hiệu quả của tối ưu ngưỡng từng lớp trên TFR TestSet}{figure.caption.54}{}}
 \@setckpt{part-02/part-02}{
-\setcounter{page}{29}
-\setcounter{equation}{25}
+\setcounter{page}{37}
+\setcounter{equation}{26}
 \setcounter{enumi}{3}
 \setcounter{enumii}{0}
 \setcounter{enumiii}{0}
@@ -111,7 +134,7 @@
 \setcounter{subsubsection}{0}
 \setcounter{paragraph}{0}
 \setcounter{subparagraph}{0}
-\setcounter{figure}{13}
+\setcounter{figure}{14}
 \setcounter{table}{5}
 \setcounter{parentequation}{0}
 \setcounter{lofdepth}{1}
@@ -126,7 +149,7 @@
 \setcounter{LT@tables}{0}
 \setcounter{LT@chunks}{0}
 \setcounter{linenumber}{1}
-\setcounter{LN@truepage}{39}
+\setcounter{LN@truepage}{47}
 \setcounter{FancyVerbWriteLine}{0}
 \setcounter{FancyVerbBufferLine}{0}
 \setcounter{FV@TrueTabGroupLevel}{0}
@@ -254,6 +277,6 @@
 \setcounter{section@level}{2}
 \setcounter{Item}{18}
 \setcounter{Hfootnote}{0}
-\setcounter{bookmark@seq@number}{43}
+\setcounter{bookmark@seq@number}{45}
 \setcounter{lstlisting}{2}
 }

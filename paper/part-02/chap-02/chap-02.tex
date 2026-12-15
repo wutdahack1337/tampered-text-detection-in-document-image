@@ -1,4 +1,4 @@
-\section{CHƯƠNG 2. THIẾT KẾ VÀ CÀI ĐẶT GIẢI PHÁP}
+﻿\section{CHƯƠNG 2. THIẾT KẾ VÀ CÀI ĐẶT GIẢI PHÁP}
 \vspace{0.5cm}
 
 \subsection{1. Thiết kế kiến trúc mô hình LightweightDTD}
@@ -44,7 +44,13 @@ f_1^* = \text{ReLU}\left(\text{BN}\left(\text{Conv}_{1 \times 1}\left(\text{scSE
     \end{equation}
 \end{itemize}
 
-\subsubsection{1.4. Đầu ra đa nhiệm và Hàm mất mát kết hợp MultiTaskTamperLoss}
+
+\paragraph{Khối giải mã lặp lại và luồng thông tin đa tỉ lệ.}
+LiteMID trước hết chiếu bốn tầng encoder về cùng 48 kênh để phép ghép nối không bị tầng $f_3$ 1280 kênh áp đảo về kích thước. Ở góc nhìn đầu, các tầng kề nhau được đưa về cùng lưới không gian rồi ghép kênh; các khối Depthwise Separable học cách kết hợp tín hiệu chi tiết với tín hiệu ngữ cảnh. Ở góc nhìn kế tiếp, đầu ra giải mã trước đó lại được ghép với skip feature từ encoder. Nhờ vậy, đặc trưng thô không phải đi qua toàn bộ chuỗi biến đổi mới tới đầu ra, còn thông tin ngữ nghĩa sâu được đưa dần về lưới có độ phân giải cao.
+
+Nội suy song tuyến tính được dùng để căn chỉnh kích thước bản đồ trước phép nối. Phép nội suy làm mượt giá trị giữa các ô và không tạo ra chi tiết mới; phần thông tin biên phải được cung cấp bởi skip connection ở tầng nông. Sau lần tổng hợp cuối, scSE hiệu chỉnh đặc trưng không gian để tạo bản đồ $x_{02}$ ở độ phân giải $H/4$. Đầu phân đoạn tiếp tục nội suy logit lên kích thước đầu vào, trong khi đầu phân loại gom đặc trưng theo không gian để tạo biểu diễn toàn ảnh. Đây là hai cách đọc khác nhau trên cùng một tensor: định vị ở mức pixel và nhận diện thuộc tính ở mức mẫu.
+
+Thiết kế đa góc nhìn của LiteMID kế thừa ý tưởng tổng hợp lặp của MID nhưng sử dụng độ rộng kênh cố định và các tích chập tách biệt để hạn chế chi phí. Dù có kết nối đa tỉ lệ, LiteMID không đảm bảo khôi phục mọi chi tiết đã mất do resize ảnh về $224\times224$; các dấu vết nhỏ hơn độ phân giải biểu diễn có thể bị làm mờ. Đây là giới hạn của đầu vào và lấy mẫu, không thể khắc phục chỉ bằng tăng số bước nội suy.\subsubsection{1.4. Đầu ra đa nhiệm và Hàm mất mát kết hợp MultiTaskTamperLoss}
 \indent\indent Từ tensor đặc trưng dùng chung $x_{02}$ của LiteMID, mô hình phân nhánh thành hai đầu ra:
 \begin{enumerate}
     \item \textbf{Nhánh phân đoạn mặt nạ (Pixel Segmentation Head):} Đưa $x_{02}$ qua một khối \texttt{DepthwiseSeparableBlock}, tích chập $1 \times 1$ chiếu về 1 kênh và áp dụng phép nội suy song tuyến tính (Bilinear Upsample) $4 \times$ để khôi phục kích thước ảnh gốc $[B, 1, 224, 224]$.
@@ -64,6 +70,13 @@ trong đó:
 \end{equation}
 với trọng số thiết lập $\lambda_{\text{dice}} = 1.0$ và $\lambda_{\text{cls}} = 1.0$.
 
+
+\subsubsection{2.4. Ý nghĩa của chuẩn hóa và tăng cường dữ liệu đối với hai đầu ra}
+Ảnh đầu vào được đưa về kích thước cố định $224\times224$ để tạo batch đồng nhất và giới hạn chi phí tính toán. Mặt nạ được resize bằng phép nội suy phù hợp cho nhãn rời rạc rồi nhị phân hóa; việc dùng cùng biến đổi hình học cho ảnh và mask bảo đảm tọa độ vùng can thiệp vẫn khớp. Nếu chỉ lật hoặc xoay ảnh mà không biến đổi mask đồng bộ, nhánh phân đoạn sẽ nhận cặp đầu vào--mục tiêu sai lệch và học tín hiệu giám sát nhiễu. Với phép xoay, vùng ngoài ảnh được lấp bằng giá trị nền theo cấu hình transform; nội suy mask cần tránh tạo giá trị xám trung gian, do mask cuối cùng là nhãn nhị phân.
+
+Các biến đổi màu như ColorJitter chỉ tác động lên ảnh, vì nhãn pixel mô tả vị trí chứ không phải màu sắc. Tăng giảm nhẹ độ sáng và tương phản khuyến khích mô hình không phụ thuộc tuyệt đối vào một mức phơi sáng; tuy nhiên, các biến đổi quá mạnh có thể phá hủy chính dấu vết màu và kết cấu cần nhận biết. Lật ngang và xoay nhỏ mô phỏng một phần sai lệch hướng khi quét/chụp, nhưng không mô phỏng đầy đủ phối cảnh, nhòe chuyển động, bóng đổ hoặc nén lặp nhiều lần. Do đó, augmentation hiện tại nên được hiểu là phép tăng đa dạng có kiểm soát, không phải đại diện toàn bộ phân bố ảnh triển khai.
+
+Resize toàn ảnh về $224\times224$ tạo ra đánh đổi giữa ngữ cảnh toàn trang và độ phân giải nét chữ. Mô hình nhìn được bố cục chung nhưng ký tự nhỏ hoặc vết ghép mảnh có thể chỉ còn vài pixel. Điều này ảnh hưởng đồng thời đến mask và nhãn: nhánh mask có thể mất ranh giới chính xác, còn nhãn như alignment cần quan sát khoảng cách giữa các dòng mà resize làm thay đổi. Vì thế, các kết quả trong paper chỉ xác nhận hiệu năng ở pipeline kích thước cố định này; suy rộng sang ảnh độ phân giải cao hoặc đầu vào web khác cần được kiểm chứng riêng.
 \subsection{2. Xử lý tập dữ liệu và Cài đặt tiền xử lý}
 
 \subsubsection{2.1. Tập dữ liệu TFR và Phân bố mẫu}
@@ -132,3 +145,5 @@ def extract_label_vector(content):
     \item \textbf{Biến đổi quang học (Photometric Transforms):} Áp dụng \texttt{ColorJitter} (độ sáng, độ tương phản $\pm 0.1$) chỉ riêng cho ảnh đầu vào, giữ nguyên mặt nạ nhị phân.
     \item \textbf{Chuẩn hóa ImageNet:} Chuẩn hóa kênh màu ảnh theo $\mu = [0.485, 0.456, 0.406]$ và $\sigma = [0.229, 0.224, 0.225]$. Lưu ý rằng khi đưa vào mô-đun BlockDCT, ảnh được chuyển đổi ngược về dạng xám trong dải $[0, 1]$ trước khi tính toán phổ tần số để đảm bảo tính ổn định số học.
 \end{enumerate}
+
+

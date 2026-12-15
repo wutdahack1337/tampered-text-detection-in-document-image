@@ -1,4 +1,4 @@
-\section{CHƯƠNG 3. KIỂM THỬ VÀ ĐÁNH GIÁ}
+﻿\section{CHƯƠNG 3. KIỂM THỬ VÀ ĐÁNH GIÁ}
 \vspace{0.5cm}
 \setlength{\fboxrule}{1pt} 
 \setlength{\fboxsep}{0pt}  
@@ -6,7 +6,7 @@
 \subsection{1. Môi trường thực nghiệm và Thiết lập huấn luyện}
 
 \subsubsection{1.1. Cấu hình phần cứng và phần mềm}
-\indent\indent Toàn bộ quá trình thực nghiệm, huấn luyện mô hình và kiểm thử được triển khai trên môi trường tính toán chuẩn:
+\indent\indent Toàn bộ quá trình thực nghiệm, huấn luyện mô hình và kiểm thử được triển khai trong notebook PyTorch có cố định seed 1337. Tuy nhiên, notebook chỉ xác nhận thiết bị CUDA khả dụng mà không ghi lại model GPU, CPU, RAM hoặc phiên bản thư viện cụ thể tại thời điểm chạy. Vì vậy, các thông tin phần cứng dưới đây được giới hạn ở những gì log thực nghiệm xác nhận; không suy diễn cấu hình chi tiết để bảo đảm khả năng tái lập trung thực:
 \begin{table}[H]
     \centering
     \caption{Cấu hình môi trường thực nghiệm}
@@ -17,11 +17,11 @@
         \hline
         \textbf{Thành phần} & \textbf{Thông số kỹ thuật} \\
         \hline
-        Bộ xử lý đồ họa (GPU) & NVIDIA GPU (CUDA Enabled) hỗ trợ FP16 / AMP \\
+        Bộ xử lý đồ họa (GPU) & GPU CUDA (notebook xác nhận CUDA; không lưu model cụ thể) \\
         \hline
-        Môi trường thực thi & Python 3.10+, PyTorch 2.x, Torchvision, Scikit-learn \\
+        Môi trường thực thi & Python, PyTorch, Torchvision, Scikit-learn (phiên bản cụ thể chưa được ghi log) \\
         \hline
-        Tập dữ liệu & TFR \cite{qu2026textshieldr1} (DTD-lightweight + TFR extracted) \\
+        Tập dữ liệu & TFR (Text Forensics Reasoning) \\
         \hline
         Tập mẫu phân chia & 9,290 Train, 1,033 Validation, 2,000 Test (500 batches) \\
         \hline
@@ -42,6 +42,13 @@
     \item \textbf{Kích thước batch và Số chu kỳ huấn luyện:} Mô hình được huấn luyện trong 20 epochs với kích thước lô $\text{Batch Size} = 4$.
     \item \textbf{Lịch trình điều chỉnh tốc độ học (LR Scheduler):} Áp dụng Cosine Annealing Learning Rate Scheduler ($T_{\max} = 20$) để hạ dần tốc độ học theo hàm cosin mượt mà.
     \item \textbf{Huấn luyện độ chính xác hỗn hợp tự động (Automatic Mixed Precision -- AMP):} Sử dụng \texttt{torch.amp.GradScaler("cuda")} để tính toán kiểu số thực FP16/FP32 kết hợp, giúp tăng tốc độ xử lý hơn 2 lần và tiết kiệm 50\% VRAM. Riêng nhánh BlockDCT được duy trì ở định dạng FP32 nhằm đảm bảo độ chính xác của phép biến đổi ma trận trực chuẩn.
+
+\paragraph{Tiêu chí chọn checkpoint và cách đọc các đường cong học.}
+Notebook theo dõi Val Dice, Macro-F1, Micro-F1 và mAP ở mỗi epoch, nhưng điều kiện lưu checkpoint thực tế là Val Dice tăng so với giá trị tốt nhất trước đó. Vì vậy, checkpoint tại epoch 19 tối ưu tiêu chí phân đoạn đã chọn; các chỉ số phân loại đi kèm (Macro-F1 0.6464, Micro-F1 0.8085 và mAP 0.6778 trên validation) là kết quả đồng thời của checkpoint đó, không phải checkpoint được chọn riêng để tối ưu từng độ đo. Cách chọn một tiêu chí duy nhất giúp tránh thay đổi checkpoint tùy theo kết quả test, nhưng cũng tạo đánh đổi: nếu ưu tiên ứng dụng phân loại nhãn hiếm, cần xác định trước một tiêu chí validation phù hợp hoặc báo cáo đường cong Pareto qua các checkpoint.
+
+Loss phân đoạn trong mã tính Soft Dice bằng tổng giao và tổng diện tích trên toàn tensor batch. Ngược lại, Dice dùng để theo dõi validation/test được tính riêng cho từng ảnh rồi lấy trung bình. Hai cách tổng hợp không giống nhau: Dice gộp batch bị chi phối nhiều hơn bởi ảnh có vùng mask lớn, còn trung bình theo ảnh cho mỗi tài liệu trọng số ngang nhau. Vì vậy, Val Dice 0.6065 dùng để chọn checkpoint cần được hiểu theo metric từng ảnh; nó không nhất thiết trùng với soft Dice thành phần bên trong loss. Đây là khác biệt quan trọng khi đối chiếu giá trị loss với các bảng metric.
+
+BCEWithLogitsLoss cho nhánh phân loại áp dụng độc lập trên sáu đầu ra sigmoid, phù hợp với tình huống một mẫu có thể mang nhiều thuộc tính cùng lúc. Với trọng số hai nhiệm vụ đều đặt bằng 1, tổng loss cộng các đại lượng đã được chuẩn hóa theo cách riêng của chúng; hệ số bằng nhau không đồng nghĩa hai nhiệm vụ có gradient hoặc ảnh hưởng bằng nhau lên encoder. Các đường cong validation cho thấy vì sao cần theo dõi riêng từng chỉ số: checkpoint tốt cho vùng mask không nhất thiết đồng thời tối đa hóa Macro-F1, nhất là khi phân bố nhãn lệch.
     \item \textbf{Hàm mất mát đa nhiệm (MultiTaskTamperLoss):} Tối ưu hóa đồng thời tổn thất phân đoạn ($\text{BCE} + 1.0 \times \text{Dice}$) và tổn thất phân loại đa nhãn ($\text{BCEWithLogits}$) với trọng số $\lambda_{\text{cls}} = 1.0$. Checkpoint tốt nhất được lưu trữ tại Epoch 19 khi đạt $\text{Val Dice} = 0.6065$, $\text{Val Macro-F1} = 0.6464$ và $\text{Val mAP} = 0.6778$.
 \end{itemize}
 
@@ -85,7 +92,9 @@
     \label{fig:seg_dist}
 \end{figure}
 
-Kết quả trên Hình \ref{fig:seg_dist} lý giải rõ sự chênh lệch giữa trung vị và trung bình: mặc dù trung vị đạt rất cao (\textbf{Median Dice = 0.917}, \textbf{Median IoU = 0.847}), giá trị trung bình Macro Dice bị kéo xuống mức \textbf{0.622} do nhóm các mẫu có vùng giả mạo siêu nhỏ ($< 0.25\%$ diện tích ảnh, $n = 335$ mẫu) chỉ đạt Mean Dice $= 0.33$ và Mean IoU $= 0.29$. Ngược lại, với các vùng giả mạo chiếm từ $1\%$ đến $5\%$ diện tích ảnh ($n = 376$ mẫu), mô hình đạt hiệu năng rất ổn định với Mean Dice lên tới \textbf{0.93 -- 0.94} và Mean IoU đạt \textbf{0.89}.
+Kết quả phân đoạn cần được đọc đồng thời qua nhiều độ đo. Pixel Accuracy đạt 99.79\% nhưng chỉ số này có thể cao khi phần nền chiếm phần lớn ảnh; do đó, Precision micro 90.09\%, Recall micro 77.93\%, IoU micro 71.78\% và Macro Dice 62.18\% phản ánh trực tiếp hơn chất lượng vùng dương tính. Precision cao hơn Recall cho thấy mô hình tương đối thận trọng: trong số pixel dự đoán là vùng bị can thiệp, tỷ lệ đúng cao, nhưng vẫn bỏ sót một phần vùng ground-truth. IoU micro gộp tổng pixel trên cả tập nên các ảnh có vùng giả lớn ảnh hưởng nhiều hơn; Macro Dice lấy trung bình theo ảnh nên mỗi ảnh có trọng số ngang nhau và nhạy hơn với các ca khó hoặc vùng giả nhỏ.
+
+Hình \ref{fig:seg_dist} cho thấy trung vị Dice đạt 0.917 trong khi trung bình chỉ đạt 0.622. Khoảng cách này cho thấy phân phối hiệu năng lệch: nhiều mẫu được phân đoạn tốt, song một nhóm mẫu khó kéo trung bình xuống đáng kể. Theo phân nhóm diện tích vùng giả thể hiện trong biểu đồ, nhóm dưới 0.25\% (335 mẫu) đạt Mean Dice 0.33 và Mean IoU 0.29, còn nhóm vùng giả 1--5\% (376 mẫu) đạt Mean Dice khoảng 0.93--0.94 và Mean IoU 0.89. Một giải thích hợp lý là khi vùng mục tiêu nhỏ, sai lệch biên chỉ vài pixel tạo ra tỷ lệ giao nhau thấp; tuy nhiên, các kết quả tổng hợp này chưa cô lập được tác động của diện tích khỏi độ tương phản, mật độ chữ hay loại thao tác chỉnh sửa.
 
 \clearpage
 \textbf{B. Kết quả phân loại đa nhãn thuộc tính giả mạo (Multi-Label Classification):}
@@ -171,6 +180,7 @@ Bên cạnh các giá trị tại ngưỡng cố định $0.50$, Hình \ref{fig:
 Dưới đây là kết quả suy luận thực tế từ checkpoint trên một ảnh tài liệu kiểm thử mẫu (\texttt{10043.jpg}):
 
 \vspace{0.2cm}
+
 \noindent
 \begin{minipage}{\linewidth}
 \begin{lstlisting}[style=consoleoutput, caption={Kết quả suy luận thực tế trên ảnh tài liệu 10043.jpg}]
@@ -257,7 +267,11 @@ Quan sát Bảng \ref{tab:cls_report}, có thể phân loại năng lực nhận
     \label{fig:cls_thr}
 \end{figure}
 
-Kết quả trên Hình \ref{fig:cls_thr} chứng minh rằng việc hiệu chỉnh ngưỡng độc lập theo từng nhãn giúp \textbf{Macro F1 tăng mạnh từ 58.6\% lên 69.9\%} (+11.3 điểm phần trăm): cụ thể, lớp \textit{inconsistent\_alignment} tăng từ \textbf{21.2\% lên 58.2\%} (tại $t^* = 0.20$) và lớp hiếm \textit{text\_incoherence} cải thiện từ \textbf{0.0\% lên 27.8\%} (tại $t^* = 0.05$), trong khi các lớp chiếm đa số như \textit{lack\_of\_integration} vẫn duy trì F1 đạt \textbf{91.7\%}.\vspace{0.3cm}
+Phân tích ngưỡng trong Hình \ref{fig:cls_thr} là phân tích hậu nghiệm trên điểm số của chính TFR TestSet. Do các ngưỡng $t^*$ được chọn bằng cách tối đa hóa F1 trên tập này, Macro F1 69.9\% (so với 58.6\% tại ngưỡng chung 0.5) mô tả khả năng điều chỉnh trên tập đã quan sát, không phải ước lượng không thiên lệch cho dữ liệu mới. Mức tăng ở \textit{inconsistent\_alignment} (F1 từ 0.212 lên 0.582 tại 0.20) và \textit{text\_incoherence} (từ 0 lên 0.278 tại 0.05) gợi ý rằng điểm số của hai nhãn này thường thấp hơn ngưỡng mặc định, nhưng không chứng minh hiệu quả sẽ giữ nguyên trên tài liệu chưa thấy. Để dùng ngưỡng tối ưu như kết quả chính, cần chọn ngưỡng bằng validation, cố định trước khi đánh giá test, rồi báo cáo test một lần. Vì vậy, phân tích hiện tại nên được xem là chẩn đoán gợi ý cho thí nghiệm tiếp theo.\vspace{0.3cm}
 
 \textbf{3. Giá trị thực tiễn của Top-3 Hit Rate (98.45\%) và Hamming Loss (0.1942):}
-Mặc dù bị ảnh hưởng bởi hiện tượng mất cân bằng lớp ở ngưỡng nhị phân $0.5$, chỉ số \textbf{Top-3 Class Hit Rate đạt tới 98.45\%} và \textbf{mAP đạt 61.02\%}. Điều này chứng minh rằng mô hình đã xếp hạng xác suất cực kỳ chuẩn xác: trong hầu như mọi trường hợp gian lận (98.45\%), chuyên viên pháp y chỉ cần nhìn vào 3 phán đoán hàng đầu là đã có thể nắm bắt được ít nhất một nguyên nhân làm giả cốt lõi. Đồng thời, chỉ số Hamming Loss ở mức thấp (0.1942) khẳng định tính nhất quán và ổn định của mạng trong việc ra quyết định đa nhãn độc lập.
+Mặc dù bị ảnh hưởng bởi hiện tượng mất cân bằng lớp ở ngưỡng nhị phân $0.5$, chỉ số \textbf{Top-3 Class Hit Rate đạt tới 98.45\%} và \textbf{mAP đạt 61.02\%}. Top-3 Hit Rate 98.45\% được tính trên các ảnh có ít nhất một nhãn dương tính; các ảnh không có nhãn dương tính bị loại khỏi mẫu số. Chỉ số này cho biết tối thiểu một nhãn đúng xuất hiện trong ba vị trí đứng đầu, chứ không đo số nhãn đúng trong Top-3, độ chính xác của toàn bộ ba gợi ý hay khả năng đưa ra quyết định tự động. Vì vậy, nó phù hợp hơn với vai trò gợi ý để người dùng xem xét. mAP 61.02\% đánh giá xếp hạng trên toàn dải ngưỡng và Hamming Loss 0.1942 đo tỷ lệ nhãn sai trung bình tại ngưỡng 0.5; hai chỉ số này bổ sung góc nhìn khác nhau và không nên diễn giải Hamming Loss là bằng chứng về độ ổn định qua các tập dữ liệu.
+
+Các kết quả theo lớp làm rõ đánh đổi giữa bỏ sót và báo động giả. \textit{lack\_of\_integration} đạt Recall 1.00 nhưng Precision 0.85, tức mô hình tìm được gần như toàn bộ nhãn dương tính trong test nhưng vẫn có dự đoán dương tính sai. \textit{inconsistent\_font} và \textit{unnatural\_texture} cũng có Recall cao (0.95 và 0.96), trong khi \textit{inconsistent\_alignment} chỉ đạt Recall 0.15; với \textit{text\_incoherence}, Precision, Recall và F1 đều bằng 0 tại ngưỡng 0.5. Điều này cho thấy điểm yếu không chỉ là số lượng mẫu hiếm: một số dấu hiệu cũng khó nhận diện từ biểu diễn ảnh thu nhỏ, và cần được đánh giá thêm bằng hiệu chỉnh ngưỡng trên validation cùng thử nghiệm ngoài miền.
+
+

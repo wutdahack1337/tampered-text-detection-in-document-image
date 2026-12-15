@@ -1,4 +1,4 @@
-\section{CHƯƠNG 1. MÔ TẢ BÀI TOÁN VÀ CƠ SỞ LÝ THUYẾT}
+﻿\section{CHƯƠNG 1. MÔ TẢ BÀI TOÁN VÀ CƠ SỞ LÝ THUYẾT}
 \vspace{0.5cm}
 
 \subsection{1. Mô tả chi tiết bài toán}
@@ -45,6 +45,37 @@ Hệ thống được thiết kế theo mô hình Client--Server tách biệt th
 
 \subsection{2. Cơ sở lý thuyết liên quan}
 
+\subsubsection{2.1. Mạng nơ-ron tích chập (CNN)}
+\indent\indent Mạng nơ-ron tích chập (Convolutional Neural Network -- CNN) là một họ kiến trúc học sâu chuyên xử lý dữ liệu có cấu trúc dạng lưới, tiêu biểu là ảnh. Khác với mạng kết nối đầy đủ (Multilayer Perceptron -- MLP), trong đó mỗi nút của một tầng có thể kết nối với mọi nút ở tầng trước, CNN khai thác tính cục bộ của ảnh và dùng chung trọng số bộ lọc tại nhiều vị trí. Hai đặc tính này giúp giảm số tham số cần học, đồng thời giữ được cấu trúc không gian của tín hiệu đầu vào. Các nguyên lý này được hệ thống hóa trong tài liệu học sâu nền tảng của Goodfellow và cộng sự; ứng dụng CNN cho nhận dạng ký tự cũng đã được trình bày trong công trình LeNet của LeCun và cộng sự \cite{Goodfellow-et-al-2016,lenet}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/part-02/chap-01/CNN.png}
+    \caption{Minh họa cấu trúc cơ bản của mạng nơ-ron tích chập}
+    \label{fig:cnn_basic}
+\end{figure}
+
+\paragraph{Phép tích chập và chia sẻ trọng số.}
+Một ảnh màu có thể được biểu diễn bằng tensor $X\in\mathbb{R}^{H\times W\times C_{in}}$, trong đó $H,W$ là chiều cao và chiều rộng, còn $C_{in}$ là số kênh màu hoặc kênh đặc trưng. Bộ lọc có kích thước $k_h\times k_w\times C_{in}$ trượt trên ảnh và tại mỗi vị trí tính tổng có trọng số của vùng lân cận. Với một kênh đầu ra $o$, phép tính có dạng:
+\begin{equation}
+Y_{i,j,o}=b_o+\sum_{c=1}^{C_{in}}\sum_{u=1}^{k_h}\sum_{v=1}^{k_w}W_{u,v,c,o}X_{i+u,j+v,c},
+\end{equation}
+trong đó $W$ là trọng số bộ lọc và $b_o$ là độ lệch. Mỗi bộ lọc tạo một bản đồ đặc trưng (feature map), biểu thị mức độ phản hồi của bộ lọc trên các vùng ảnh. Vì cùng một tập trọng số được dùng tại mọi vị trí, CNN có thể phát hiện một kiểu cạnh hoặc kết cấu dù nó xuất hiện ở vị trí khác nhau trên trang.
+
+Đối với tích chập dày đặc, số trọng số của một lớp xấp xỉ $k_hk_wC_{in}C_{out}$, chưa tính độ lệch. Nếu trải phẳng ảnh độ phân giải cao rồi nối trực tiếp với một tầng đầy đủ, số kết nối tăng theo số pixel và kích thước tầng ẩn. Tích chập giới hạn mỗi phép tính vào lân cận cục bộ và tái sử dụng bộ lọc, nhờ đó khai thác được cấu trúc ảnh với ngân sách tham số hợp lý hơn. Tuy nhiên, tích chập vẫn có chi phí tính toán tỷ lệ theo kích thước bản đồ đặc trưng; giảm số tham số không đồng nghĩa luôn giảm độ trễ trên mọi phần cứng.
+
+\paragraph{Stride, padding và kích thước bản đồ đặc trưng.}
+Stride xác định khoảng dịch chuyển của bộ lọc giữa hai lần tính liên tiếp. Stride bằng 1 giữ lấy mẫu dày; stride lớn hơn làm bản đồ đầu ra nhỏ đi. Padding thêm các giá trị ở biên để điều khiển kích thước đầu ra và giữ thông tin gần rìa ảnh. Khi kết hợp các phép tích chập stride lớn hoặc pooling, mạng giảm dần kích thước không gian và tăng số kênh đặc trưng. Việc giảm mẫu tiết kiệm tính toán và giúp mỗi vị trí ở tầng sâu đại diện cho một vùng ảnh rộng hơn, nhưng đồng thời làm vị trí biên kém chính xác hơn.
+
+CNN vì vậy hình thành biểu diễn phân cấp. Các tầng đầu thường mã hóa các biến thiên đơn giản như cạnh, hướng và tương phản; tầng giữa kết hợp chúng thành cấu trúc nét hoặc cụm ký tự; các tầng sâu có thể tích hợp ngữ cảnh trên vùng lớn hơn. Đây là xu hướng biểu diễn được học qua nhiều lớp, chứ không phải sự gán cứng mỗi tầng cho một khái niệm cụ thể. Hàm kích hoạt phi tuyến như ReLU, $\operatorname{ReLU}(x)=\max(0,x)$, được đặt sau phép biến đổi tuyến tính để mạng có thể học các quan hệ phức tạp hơn phép chồng tuyến tính đơn thuần.
+
+\paragraph{Từ phân loại ảnh đến định vị vùng.}
+Trong phân loại ảnh thông thường, các bản đồ cuối thường được gộp theo không gian rồi đưa qua tầng phân loại; thao tác gộp tạo vector gọn nhưng làm mất thông tin tọa độ chi tiết. Với phân đoạn, đầu ra cần giữ một giá trị cho từng vị trí pixel, nên kiến trúc thường kết hợp đặc trưng độ phân giải cao từ tầng nông với đặc trưng ngữ nghĩa từ tầng sâu. Kết nối tắt (skip connection) đưa đặc trưng nông tới bộ giải mã, còn nội suy đưa đặc trưng sâu về cùng lưới trước khi hợp nhất. Cách tổ chức này giải quyết một đánh đổi căn bản: đặc trưng sâu cung cấp ngữ cảnh rộng nhưng biên thô; đặc trưng nông định vị tốt nhưng dễ nhầm kết cấu cục bộ với dấu vết.
+
+\paragraph{Vai trò của CNN trong LightweightDTD.}
+Trong sản phẩm này, EfficientNet-B0 là encoder CNN trích xuất đặc trưng không gian từ ảnh RGB. Notebook lấy các tensor tại bốn mức stride 4, 8, 16 và 32; các mức này lần lượt bảo toàn chi tiết cục bộ hơn hoặc gom ngữ cảnh rộng hơn. Chúng được đưa vào LiteMID để hợp nhất đa tỉ lệ. Đầu phân đoạn sử dụng đặc trưng giải mã để dự đoán mặt nạ pixel, còn đầu phân loại gộp đặc trưng không gian thành biểu diễn toàn ảnh rồi dự đoán sáu thuộc tính pháp y. Do đó, CNN là phần học dấu hiệu thị giác như nét, biên, tương phản và kết cấu; BlockDCT bổ sung biểu diễn tần số, nhưng CNN không tự đọc hay kiểm chứng nội dung ngôn ngữ như OCR.
+
+Nhận dạng chữ viết là một trong các ứng dụng sớm và có ảnh hưởng của CNN, thể hiện qua LeNet; còn EfficientNet tập trung cân bằng độ sâu, độ rộng và độ phân giải khi mở rộng CNN \cite{lenet,tan2019efficientnet}. Trong LightweightDTD, việc chọn EfficientNet-B0 phản ánh yêu cầu encoder gọn nhưng vẫn tạo được đặc trưng nhiều tầng cho cả định vị và phân loại. Trọng số tiền huấn luyện ImageNet là điểm khởi đầu để tinh chỉnh, không phải bảo đảm tự thân rằng mô hình đã nắm được dấu vết pháp y tài liệu; độ phù hợp cần được đánh giá trên dữ liệu TFR và các điều kiện đầu vào mà sản phẩm hỗ trợ.
 \subsubsection{2.1. Kiến trúc Document Tampering Detector (DTD) và hướng tinh gọn}
 \indent\indent Trong bài toán phát hiện văn bản bị làm giả trên ảnh tài liệu, Qu và cộng sự \cite{qu2023towards} (CVPR 2023) đã đặt nền móng cho hướng tiếp cận đa miền thông qua kiến trúc \textbf{DTD (Document Tampering Detector)}. Ý tưởng cốt lõi của DTD là kết hợp song song nhánh thị giác (Visual Perception Head -- VPH) và nhánh tần số (Frequency Perception Head -- FPH) để nắm bắt đồng thời các bất thường hình học nét chữ và nhiễu lượng tử hóa nén JPEG, sau đó hợp nhất qua bộ giải mã lặp đa góc nhìn \textbf{MID (Multi-view Iterative Decoder)}.
 
@@ -70,6 +101,23 @@ Tuy nhiên, kiến trúc DTD nguyên bản sử dụng các backbone lớn và �
 
 Khối xây dựng cốt lõi của EfficientNet-B0 là \textbf{MBConv (Mobile Inverted Bottleneck Convolution)} kết hợp khối chú ý \textbf{Squeeze-and-Excitation (SE)} như minh họa ở phần trên của Hình \ref{fig:eff_mbconv}. Khối MBConv đầu tiên mở rộng số kênh qua lớp tích chập $1 \times 1$, sau đó áp dụng tích chập phân tách theo chiều sâu (Depthwise Convolution $3 \times 3$ hoặc $5 \times 5$), đi qua khối SE để hiệu chỉnh trọng số động cho từng kênh đặc trưng, và cuối cùng chiếu ngược trở lại số kênh ban đầu bằng tích chập $1 \times 1$ kết hợp liên kết tắt (residual connection). Trong \textbf{LightweightDTD}, 4 tầng trích xuất đặc trưng đa tỉ lệ ($f_0, f_1, f_2, f_3$) tại các bước giảm độ phân giải $1/4$, $1/8$, $1/16$ và $1/32$ được trích xuất làm xương sống cho nhánh không gian (phần dưới Hình \ref{fig:eff_mbconv}).
 
+
+\paragraph{Liên hệ giữa MBConv và yêu cầu pháp y tài liệu.}
+Trong tích chập thông thường, mỗi bộ lọc kết hợp đồng thời lân cận không gian và toàn bộ kênh đầu vào. Với ảnh tài liệu kích thước lớn, phép tính này tốn chi phí đáng kể, trong khi dấu vết cần phát hiện thường nằm ở các cấu trúc nhỏ như nét chữ, viền ký tự hoặc vùng ghép. MBConv tách phép trộn thông tin không gian khỏi phép trộn thông tin kênh: tích chập depthwise xử lý từng kênh độc lập, còn tích chập pointwise $1\times1$ kết hợp các kênh. Nếu đầu vào có $C_{in}$ kênh, đầu ra có $C_{out}$ kênh và kernel kích thước $k\times k$, tích chập chuẩn cần xấp xỉ $k^2C_{in}C_{out}$ trọng số trên mỗi vị trí, trong khi depthwise separable cần xấp xỉ $k^2C_{in}+C_{in}C_{out}$. Tỷ lệ tiết kiệm phụ thuộc số kênh và kích thước kernel; lợi thế này phù hợp với mục tiêu giữ mô hình gọn, dù tốc độ thực tế còn phụ thuộc phần cứng và cách triển khai.
+
+Cụm từ ``inverted bottleneck'' chỉ việc khối mở rộng số kênh ở phần đầu rồi thu hẹp lại ở phần cuối, trái với bottleneck truyền thống vốn giảm kênh trước phép tính đắt hơn. Nhờ thực hiện depthwise convolution trên biểu diễn đã mở rộng, mạng có thêm không gian để biến đổi đặc trưng với chi phí thấp hơn tích chập đầy đủ. Liên kết tắt thường được dùng khi kích thước không gian và số kênh đầu vào/đầu ra tương thích; nó giúp truyền thông tin và gradient qua các khối sâu. Thành phần SE trong MBConv dùng thống kê toàn cục để tái cân bằng mức phản hồi của từng kênh, bổ trợ cho đặc trưng cục bộ do convolution tạo ra.
+
+Đối với LightweightDTD, EfficientNet-B0 không chỉ cung cấp một vector mô tả toàn ảnh. Các điểm lấy đặc trưng $f_0$ đến $f_3$ giữ lại các mức phân giải khác nhau. Tầng $f_0$ bảo toàn vị trí tương đối tốt hơn cho định vị vùng chữ; các tầng sâu hơn có receptive field rộng hơn và biểu diễn ngữ cảnh của cụm chữ hoặc bố cục. Khi giảm độ phân giải, mỗi điểm đặc trưng tổng hợp thông tin từ vùng ảnh lớn hơn, nhưng vị trí biên trở nên thô hơn. Vì thế, chỉ dùng tầng cuối sẽ bất lợi cho mặt nạ pixel, còn chỉ dùng tầng nông sẽ thiếu ngữ cảnh để phân biệt nét chữ bất thường với kết cấu nền thông thường. LiteMID nhận nhiều tầng để khôi phục cân bằng này.
+
+Một giới hạn cần lưu ý là trọng số ImageNet được học trên ảnh tự nhiên, còn tài liệu có nền phẳng, nét mảnh và phân bố màu khác. Khởi tạo tiền huấn luyện cung cấp bộ lọc cạnh và kết cấu hữu ích ban đầu, nhưng không bảo đảm đặc trưng đã tối ưu cho pháp y. Vì vậy, các tầng được tinh chỉnh trên dữ liệu tài liệu và nhánh BlockDCT bổ sung tín hiệu đặc thù miền nén. Đây là lý do EfficientNet-B0 trong đề tài được xem là bộ trích xuất thị giác gọn nhẹ, không phải lời giải độc lập cho toàn bộ bài toán.
+
+\paragraph{Các mức đặc trưng và trường tiếp nhận.}
+Với đầu vào $224\times224$, các bản đồ $f_0,f_1,f_2,f_3$ có kích thước không gian lần lượt xấp xỉ $56\times56$, $28\times28$, $14\times14$ và $7\times7$. Khi tầng mạng sâu hơn, mỗi đơn vị đặc trưng tổng hợp thông tin từ vùng ảnh rộng hơn (receptive field), nhờ các phép tích chập và giảm mẫu liên tiếp. Đặc trưng sâu do đó hữu ích để đánh giá ngữ cảnh của một cụm chữ, nhưng không giữ ranh giới pixel đủ chi tiết; đặc trưng nông giữ vị trí tốt hơn nhưng dễ phản ứng với nhiễu hoặc nét chữ hợp lệ. Việc lấy nhiều tầng cho phép bộ giải mã kết hợp hai loại thông tin này.
+
+Trong cấu trúc Mobile Inverted Bottleneck, phép mở rộng kênh tạo một không gian trung gian giàu chiều hơn trước khi áp dụng depthwise convolution; phép chiếu tuyến tính phía cuối đưa biểu diễn về số kênh cần thiết. Liên kết tắt, khi điều kiện kích thước cho phép, cung cấp đường truyền trực tiếp cho đặc trưng đầu vào. Các thành phần này giải thích vì sao họ MBConv có thể xây dựng biểu diễn nhiều tầng với chi phí tham số thấp hơn tích chập dày đặc, đồng thời vẫn giữ khả năng học đặc trưng cục bộ. Trong đề tài, lợi ích này quan trọng vì encoder phải chia sẻ ngân sách tham số với nhánh tần số, decoder và hai đầu ra.
+
+\paragraph{Ý nghĩa và giới hạn của tiền huấn luyện.}
+Trọng số ImageNet giúp khởi tạo các bộ lọc cạnh, hướng và kết cấu trước khi tinh chỉnh trên ảnh tài liệu. Tuy nhiên, ảnh tài liệu thường có nền sáng phẳng, ký tự nhỏ và tương phản cục bộ, khác đáng kể với ảnh tự nhiên. Vì vậy, việc dùng EfficientNet-B0 không mặc nhiên đảm bảo nhận diện dấu vết pháp y; hiệu quả phụ thuộc quá trình tinh chỉnh và sự phối hợp với BlockDCT. Đặc trưng thị giác cũng không trực tiếp suy luận được tính hợp lý ngôn ngữ của nội dung, nên nhãn phụ thuộc ngữ nghĩa là trường hợp khó hơn trong phạm vi mô hình thuần thị giác.
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{images/part-02/chap-01/efficientnet_mbconv.png}
@@ -94,6 +142,12 @@ trong đó:
 
 Quy trình tính toán tensor của mô-đun BlockDCT $8 \times 8$ được minh họa tại Hình \ref{fig:blockdct_pipe}. Ảnh đầu vào đã chuẩn hóa ImageNet được khôi phục về dải $[0, 1]$, chuyển sang kênh độ chói (luminance) $Y = 0.299R + 0.587G + 0.114B$, và chia lưới không chồng lấn kích thước $8 \times 8$ (có bù biên \textit{replicate padding} nếu kích thước không chia hết cho 8). Phép biến đổi DCT hai chiều được thực hiện song song qua phép nhân ma trận $\mathbf{C} = \mathbf{B} \cdot \mathbf{P} \cdot \mathbf{B}^T$ ở độ chính xác đơn FP32, sau đó nén dải động bằng hàm logarit có dấu $\text{sign}(c)\ln(1 + 8|c|)$ để ổn định gradient. Kết quả thu được tensor phổ tần số có kích thước $[B, 64, H/8, W/8]$, trong đó kênh $0$ ứng với thành phần DC và 63 kênh còn lại ứng với các thành phần tần số cao AC nhạy bén với vết cắt ghép và sai lệch nén JPEG.
 
+\paragraph{Biểu diễn tần số tách các mức biến thiên.}
+Trong một khối ảnh $8\times8$, hệ số DCT tại tần số thấp mô tả biến thiên chậm và mức sáng trung bình, trong khi hệ số tại tần số cao phản ánh thay đổi nhanh giữa các pixel như cạnh, nét mảnh và kết cấu hạt. Hệ số DC là thành phần trung bình của khối; các hệ số AC biểu diễn các mẫu cosin có số lần dao động tăng dần theo hai trục. Biến đổi trực chuẩn bảo toàn năng lượng bình phương của khối trước khi lượng tử hóa, nhờ đó các hệ số cung cấp một cách biểu diễn khác của cùng tín hiệu ảnh chứ không tạo thêm thông tin mới.
+
+JPEG cũng dùng các khối $8\times8$, nhưng sau DCT còn lượng tử hóa từng hệ số theo bảng chất lượng. BlockDCT trong LightweightDTD chỉ tính hệ số trên ảnh đầu vào và học biểu diễn từ chúng; nó không đọc bảng lượng tử hóa gốc, không khôi phục hệ số JPEG đã bị mất và không thể xác định duy nhất ảnh có bị nén hay không. Giá trị của nhánh này nằm ở khả năng cung cấp cho mạng tín hiệu cục bộ về kết cấu và biến thiên biên, có thể bổ sung cho đặc trưng RGB. Bởi cùng một loại cạnh có thể xuất hiện cả ở chữ nguyên bản lẫn vùng bị ghép, quyết định vẫn cần dựa trên hợp nhất với ngữ cảnh không gian.
+
+Hàm nén logarit có dấu $\operatorname{sign}(c)\ln(1+8|c|)$ giảm chênh lệch biên độ giữa hệ số lớn và nhỏ mà vẫn giữ dấu. Điều này giúp các hệ số yếu không bị lấn át hoàn toàn trong tensor đầu vào của frequency head. Sau phép biến đổi, 64 kênh được chiếu thành 32 kênh học được; phép chiếu này cho mạng khả năng tổ hợp hệ số thay vì buộc mỗi hệ số đóng vai trò độc lập. Vì ảnh được chia thành các khối không chồng lấp, thông tin vị trí trong nhánh tần số có độ phân giải thấp hơn ảnh gốc và các bất thường nằm sát ranh giới khối có thể phân bố qua hai ô lân cận.
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{images/part-02/chap-01/blockdct_pipeline.png}
@@ -119,6 +173,10 @@ Quy trình tính toán tensor của mô-đun BlockDCT $8 \times 8$ được minh
 \end{equation}
 Cơ chế này cho phép mạng vừa tập trung vào ``kênh tần số nào quan trọng'' (qua cSE) vừa tập trung vào ``vùng pixel nào có vết cắt biên'' (qua sSE).
 
+\paragraph{Vai trò của hai phép chú ý trong hợp nhất đặc trưng.}
+Trong cSE, phép gộp trung bình theo chiều cao và chiều rộng tạo một mô tả toàn cục cho mỗi kênh. Mạng học hàm biến đổi từ mô tả này thành trọng số trong khoảng $(0,1)$, qua đó tăng hoặc giảm phản hồi của kênh trên toàn bản đồ. Nhánh này có thể ưu tiên các kênh liên quan đến kết cấu hoặc dải tần hữu ích, nhưng do đã gộp không gian nên bản thân cSE không chỉ ra vị trí chính xác của dấu vết.
+
+Ngược lại, sSE tạo một trọng số tại mỗi vị trí bằng phép chiếu các kênh về một bản đồ không gian. Trọng số này cho phép làm nổi bật vùng cục bộ mà mạng đánh giá là hữu ích, song phép chiếu đơn lẻ không mô hình hóa quan hệ toàn cục giữa các kênh tinh vi như cSE. scSE kết hợp hai đầu ra để bổ sung ưu thế của chú ý kênh và chú ý vị trí. Trong mô hình, scSE được dùng tại chỗ hợp nhất không gian--tần số và ở cuối LiteMID; các trọng số chú ý được học từ dữ liệu, không phải bản đồ giải thích nhân quả. Do đó, hình chú ý có thể hỗ trợ quan sát luồng đặc trưng nhưng không thay thế đánh giá ablation hoặc phân tích lỗi.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.95\textwidth]{images/part-02/chap-01/scse_block_diagram.png}
@@ -207,3 +265,4 @@ Trong bài toán phân loại đa nhãn, một mẫu tài liệu có thể đồ
     \item \textbf{Backend (FastAPI + Uvicorn ASGI):} Tận dụng chuẩn giao tiếp bất đồng bộ ASGI và cơ chế nạp mô hình đơn thể (\textit{singleton lifespan loading}) để nạp sẵn trọng số \texttt{best\_model\_multi\_label.pth} lên GPU CUDA hoặc CPU khi khởi động máy chủ. Hệ thống cung cấp các endpoint chuẩn REST gồm \texttt{GET /api/health} (kiểm tra trạng thái mô hình và thiết bị), \texttt{GET /api/samples} (cung cấp ảnh mẫu từ TFR TestSet) và \texttt{POST /api/predict} (tiếp nhận tệp ảnh tải lên kèm tham số ngưỡng và trả về JSON chứa ảnh kết quả mã hóa Base64 PNG cùng bộ chỉ số phân tích).
     \item \textbf{Frontend (Single Page Application):} Xây dựng giao diện nhẹ không phụ thuộc framework ngoài, hỗ trợ kéo-thả tệp, dán nhanh ảnh từ clipboard (\texttt{Ctrl+V}), thanh trượt điều chỉnh ngưỡng thời gian thực, phóng to ảnh kết quả qua cửa sổ modal và tải xuống trực tiếp các ảnh mặt nạ phân đoạn.
 \end{itemize}
+
