@@ -159,6 +159,123 @@
       \field{pages}{1\bibrangedash 31}
       \range{pages}{31}
     \endentry
+    \entry{qu2026textshieldr1}{misc}{}{}
+      \name{author}{6}{}{%
+        {{hash=5d8b85be7349b81852c93775b20ea713}{%
+           family={Qu},
+           familyi={Q\bibinitperiod},
+           given={Chenfan},
+           giveni={C\bibinitperiod}}}%
+        {{hash=9232a0f25f7b61dd1b23e3fedf1e3334}{%
+           family={Zhong},
+           familyi={Z\bibinitperiod},
+           given={Yiwu},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=fd903bc507de58459375d974764ab4ea}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Jian},
+           giveni={J\bibinitperiod}}}%
+        {{hash=d951309f8eb8f74f9a8c45ccd8dae067}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Xuekang},
+           giveni={X\bibinitperiod}}}%
+        {{hash=7d0843a7cc6eced5e27b853483b7e318}{%
+           family={Yu},
+           familyi={Y\bibinitperiod},
+           given={Bohan},
+           giveni={B\bibinitperiod}}}%
+        {{hash=13b7cf344c5e6e3720ba8de1d82b41d9}{%
+           family={Jin},
+           familyi={J\bibinitperiod},
+           given={Lianwen},
+           giveni={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{815582b03c82f3e9b80cb46e0bc41762}
+      \strng{fullhash}{7c63dd16942cc429b23b574a8c1ecebb}
+      \strng{fullhashraw}{7c63dd16942cc429b23b574a8c1ecebb}
+      \strng{bibnamehash}{815582b03c82f3e9b80cb46e0bc41762}
+      \strng{authorbibnamehash}{815582b03c82f3e9b80cb46e0bc41762}
+      \strng{authornamehash}{815582b03c82f3e9b80cb46e0bc41762}
+      \strng{authorfullhash}{7c63dd16942cc429b23b574a8c1ecebb}
+      \strng{authorfullhashraw}{7c63dd16942cc429b23b574a8c1ecebb}
+      \field{extraname}{1}
+      \field{sortinit}{Q}
+      \field{sortinithash}{ce69a400a872ddd02ee7fdb3b38c6abd}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{cs.CV}
+      \field{eprinttype}{arXiv}
+      \field{title}{TextShield-R1: Reinforced Reasoning for Tampered Text Detection}
+      \field{year}{2026}
+      \verb{eprint}
+      \verb 2602.19828
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/2602.19828
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/2602.19828
+      \endverb
+    \endentry
+    \entry{qu2023towards}{inproceedings}{}{}
+      \name{author}{7}{}{%
+        {{hash=5d8b85be7349b81852c93775b20ea713}{%
+           family={Qu},
+           familyi={Q\bibinitperiod},
+           given={Chenfan},
+           giveni={C\bibinitperiod}}}%
+        {{hash=d0730be45fb8513e95a299157a195bc6}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Chongyu},
+           giveni={C\bibinitperiod}}}%
+        {{hash=28771f5499dd0b1dd7885d617fd600dd}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Yuliang},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=d9b4bbfba4c2d46626ad8c2ab89cbc74}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Xinhong},
+           giveni={X\bibinitperiod}}}%
+        {{hash=a1f15698f6b26d75d2315b6d561ad092}{%
+           family={Peng},
+           familyi={P\bibinitperiod},
+           given={Dezhi},
+           giveni={D\bibinitperiod}}}%
+        {{hash=8ea5ecf5c7141a124a90a6a21c955b9b}{%
+           family={Guo},
+           familyi={G\bibinitperiod},
+           given={Fengjun},
+           giveni={F\bibinitperiod}}}%
+        {{hash=13b7cf344c5e6e3720ba8de1d82b41d9}{%
+           family={Jin},
+           familyi={J\bibinitperiod},
+           given={Lianwen},
+           giveni={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{815582b03c82f3e9b80cb46e0bc41762}
+      \strng{fullhash}{ec6121078bae9233748aadd6c91747d9}
+      \strng{fullhashraw}{ec6121078bae9233748aadd6c91747d9}
+      \strng{bibnamehash}{815582b03c82f3e9b80cb46e0bc41762}
+      \strng{authorbibnamehash}{815582b03c82f3e9b80cb46e0bc41762}
+      \strng{authornamehash}{815582b03c82f3e9b80cb46e0bc41762}
+      \strng{authorfullhash}{ec6121078bae9233748aadd6c91747d9}
+      \strng{authorfullhashraw}{ec6121078bae9233748aadd6c91747d9}
+      \field{extraname}{2}
+      \field{sortinit}{Q}
+      \field{sortinithash}{ce69a400a872ddd02ee7fdb3b38c6abd}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}
+      \field{title}{Towards Robust Tampered Text Detection in Document Image: New Dataset and New Solution}
+      \field{year}{2023}
+      \field{pages}{5937\bibrangedash 5946}
+      \range{pages}{10}
+    \endentry
     \entry{roy2018concurrent}{article}{}{}
       \name{author}{3}{}{%
         {{hash=c01ae0b8d876f2aa68d4ab7787da2e48}{%
@@ -231,48 +348,6 @@
       \field{year}{2019}
       \field{pages}{6105\bibrangedash 6114}
       \range{pages}{10}
-    \endentry
-    \entry{dtd_dataset}{article}{}{}
-      \name{author}{4}{}{%
-        {{hash=61ad10c626e1d641e0b1d7b5f48d3233}{%
-           family={Wang},
-           familyi={W\bibinitperiod},
-           given={Y.},
-           giveni={Y\bibinitperiod}}}%
-        {{hash=30ff3ef4a89e0c6777f480da5386b053}{%
-           family={Zhang},
-           familyi={Z\bibinitperiod},
-           given={X.},
-           giveni={X\bibinitperiod}}}%
-        {{hash=7bb074c37d04e2fb30a473aa12102ae1}{%
-           family={Liu},
-           familyi={L\bibinitperiod},
-           given={J.},
-           giveni={J\bibinitperiod}}}%
-        {{hash=c1a6aad2f02eb09deb52c898116b8158}{%
-           family={Shen},
-           familyi={S\bibinitperiod},
-           given={H.},
-           giveni={H\bibinitperiod}}}%
-      }
-      \strng{namehash}{a173ffd7d2f7a3e749ffa08afcdc6031}
-      \strng{fullhash}{b1579f7a4e55fd24cf8e8cd40079a358}
-      \strng{fullhashraw}{b1579f7a4e55fd24cf8e8cd40079a358}
-      \strng{bibnamehash}{a173ffd7d2f7a3e749ffa08afcdc6031}
-      \strng{authorbibnamehash}{a173ffd7d2f7a3e749ffa08afcdc6031}
-      \strng{authornamehash}{a173ffd7d2f7a3e749ffa08afcdc6031}
-      \strng{authorfullhash}{b1579f7a4e55fd24cf8e8cd40079a358}
-      \strng{authorfullhashraw}{b1579f7a4e55fd24cf8e8cd40079a358}
-      \field{sortinit}{W}
-      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Pattern Recognition Letters}
-      \field{title}{Document Tampering Detector: Benchmark Dataset and Deep Forensic Baseline}
-      \field{volume}{145}
-      \field{year}{2021}
-      \field{pages}{112\bibrangedash 119}
-      \range{pages}{8}
     \endentry
   \enddatalist
 \endrefsection

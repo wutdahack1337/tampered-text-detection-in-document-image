@@ -21,7 +21,7 @@
         \hline
         Môi trường thực thi & Python 3.10+, PyTorch 2.x, Torchvision, Scikit-learn \\
         \hline
-        Tập dữ liệu & Minh-TFR (DTD-lightweight + TFR extracted) \\
+        Tập dữ liệu & TFR \cite{qu2026textshieldr1} (DTD-lightweight + TFR extracted) \\
         \hline
         Tập mẫu phân chia & 9,290 Train, 1,033 Validation, 2,000 Test (500 batches) \\
         \hline
@@ -47,13 +47,13 @@
 
 \subsection{2. Kết quả thực nghiệm và Đánh giá}
 
-\subsubsection{2.1. Kết quả định lượng trên tập kiểm thử Minh-TFR TestSet}
-\indent\indent Sau khi kết thúc quá trình huấn luyện, mô hình được tải lại từ checkpoint tối ưu \texttt{best\_model\_multi\_label.pth} và đánh giá toàn diện trên toàn bộ \textbf{Minh-TFR TestSet} gồm chính xác 2,000 ảnh tài liệu độc lập (tương ứng 500 batches kiểm thử, ngưỡng nhị phân $threshold = 0.5$).
+\subsubsection{2.1. Kết quả định lượng trên tập kiểm thử TFR TestSet}
+\indent\indent Sau khi kết thúc quá trình huấn luyện, mô hình được tải lại từ checkpoint tối ưu \texttt{best\_model\_multi\_label.pth} và đánh giá toàn diện trên toàn bộ \textbf{TFR TestSet} gồm chính xác 2,000 ảnh tài liệu độc lập (tương ứng 500 batches kiểm thử, ngưỡng nhị phân $threshold = 0.5$).
 
 \textbf{A. Kết quả phân đoạn điểm ảnh (Pixel-level Segmentation):}
 \begin{table}[H]
     \centering
-    \caption{Kết quả phân đoạn mặt nạ pixel của LightweightDTD trên Minh-TFR TestSet}
+    \caption{Kết quả phân đoạn mặt nạ pixel của LightweightDTD trên TFR TestSet}
     \label{tab:test_seg_results}
     \vspace{0.2cm}
     \renewcommand{\arraystretch}{1.3}
@@ -79,7 +79,7 @@
 \textbf{B. Kết quả phân loại đa nhãn thuộc tính giả mạo (Multi-Label Classification):}
 \begin{table}[H]
     \centering
-    \caption{Kết quả phân loại đa nhãn đặc trưng làm giả trên Minh-TFR TestSet}
+    \caption{Kết quả phân loại đa nhãn đặc trưng làm giả trên TFR TestSet}
     \label{tab:test_cls_results}
     \vspace{0.2cm}
     \renewcommand{\arraystretch}{1.3}
@@ -174,7 +174,7 @@ Hình \ref{fig:single_infer} minh họa trực quan quá trình suy luận trên
 \end{figure}
 
 \clearpage
-Bên cạnh đó, Hình \ref{fig:batch_vis} minh họa kết quả dự đoán trên một tập các mẫu ảnh kiểm thử chuẩn ngẫu nhiên trong \textbf{Minh-TFR TestSet}, đối sánh trực tiếp giữa Ground Truth (mặt nạ và nhãn thực tế) với kết quả dự đoán của mô hình LightweightDTD:
+Bên cạnh đó, Hình \ref{fig:batch_vis} minh họa kết quả dự đoán trên một tập các mẫu ảnh kiểm thử chuẩn ngẫu nhiên trong \textbf{TFR TestSet}, đối sánh trực tiếp giữa Ground Truth (mặt nạ và nhãn thực tế) với kết quả dự đoán của mô hình LightweightDTD:
 
 \begin{figure}[H]
     \centering
