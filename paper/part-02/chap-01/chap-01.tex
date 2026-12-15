@@ -1,4 +1,4 @@
-﻿\section{CHƯƠNG 1. MÔ TẢ BÀI TOÁN VÀ CƠ SỞ LÝ THUYẾT}
+\section{CHƯƠNG 1. MÔ TẢ BÀI TOÁN VÀ CƠ SỞ LÝ THUYẾT}
 \vspace{0.5cm}
 
 \subsection{1. Mô tả chi tiết bài toán}
@@ -37,7 +37,7 @@ Một hệ thống giám định toàn diện cần đáp ứng đồng thời h
 
 Hệ thống được thiết kế theo mô hình Client--Server tách biệt thông qua REST API, cung cấp các nhóm chức năng chính sau:
 \begin{itemize}[label={--}, itemsep=2pt]
-    \item \textbf{Chức năng 1 -- Nạp ảnh linh hoạt và kiểm thử nhanh:} Hỗ trợ tải ảnh trực tiếp từ máy tính (hỗ trợ kéo-thả, chọn file hoặc dán trực tiếp qua phím tắt \texttt{Ctrl+V} với các định dạng PNG, JPG, WEBP, BMP), đồng thời tích hợp thanh chọn nhanh các ảnh mẫu từ tập kiểm thử \textbf{TFR TestSet}. Ở phía máy chủ, ảnh được tự động cân chỉnh hướng theo thông tin EXIF, chuyển đổi sang không gian màu RGB và chuẩn hóa kích thước $588 \times 588$ khớp với dữ liệu huấn luyện.
+    \item \textbf{Chức năng 1 -- Nạp ảnh linh hoạt và kiểm thử nhanh:} Hỗ trợ tải ảnh trực tiếp từ máy tính (hỗ trợ kéo-thả, chọn file hoặc dán trực tiếp qua phím tắt \texttt{Ctrl+V} với các định dạng PNG, JPG, WEBP, BMP), đồng thời tích hợp thanh chọn nhanh các ảnh mẫu từ tập kiểm thử \textbf{TFR TestSet}. Ở phía máy chủ, ảnh được tự động cân chỉnh hướng theo thông tin EXIF, chuyển đổi sang không gian màu RGB và chuẩn hóa kích thước $588 \times 588$ đầu vào cho hệ thống suy luận Web.
     \item \textbf{Chức năng 2 -- Điều chỉnh ngưỡng phân đoạn và phân loại động:} Cho phép điều tra viên thay đổi trực tiếp giá trị ngưỡng $\text{Threshold} \in [0.05, 0.95]$ (mặc định $0.50$) để khảo sát độ nhạy của vùng nghi vấn mà không cần nạp lại mô hình.
     \item \textbf{Chức năng 3 -- Trực quan hóa đa góc nhìn vùng chữ giả mạo:} Hệ thống trả về đồng thời 4 khung hình đối chiếu gồm: ảnh đầu vào đã chuẩn hóa, lớp phủ vùng nghi vấn màu đỏ (\textit{Overlay}), bản đồ nhiệt xác suất chỉnh sửa theo thang màu \textit{Inferno} (\textit{Heatmap}) và mặt nạ nhị phân (\textit{Binary Mask}), kèm tính năng phóng to chi tiết (Zoom Modal) và tải xuống từng ảnh kết quả.
     \item \textbf{Chức năng 4 -- Giải thích thuộc tính pháp y và thống kê định lượng:} Hiển thị tổng số pixel nghi vấn, tỷ lệ diện tích bị can thiệp (\%), thời gian suy luận thực tế (ms), danh sách \textbf{Top-3} nhãn có độ tin cậy cao nhất và biểu đồ thanh xác suất chi tiết của toàn bộ 6 đặc trưng pháp y vi mô.
@@ -76,10 +76,54 @@ Trong phân loại ảnh thông thường, các bản đồ cuối thường đ�
 Trong sản phẩm này, EfficientNet-B0 là encoder CNN trích xuất đặc trưng không gian từ ảnh RGB. Notebook lấy các tensor tại bốn mức stride 4, 8, 16 và 32; các mức này lần lượt bảo toàn chi tiết cục bộ hơn hoặc gom ngữ cảnh rộng hơn. Chúng được đưa vào LiteMID để hợp nhất đa tỉ lệ. Đầu phân đoạn sử dụng đặc trưng giải mã để dự đoán mặt nạ pixel, còn đầu phân loại gộp đặc trưng không gian thành biểu diễn toàn ảnh rồi dự đoán sáu thuộc tính pháp y. Do đó, CNN là phần học dấu hiệu thị giác như nét, biên, tương phản và kết cấu; BlockDCT bổ sung biểu diễn tần số, nhưng CNN không tự đọc hay kiểm chứng nội dung ngôn ngữ như OCR.
 
 Nhận dạng chữ viết là một trong các ứng dụng sớm và có ảnh hưởng của CNN, thể hiện qua LeNet; còn EfficientNet tập trung cân bằng độ sâu, độ rộng và độ phân giải khi mở rộng CNN \cite{lenet,tan2019efficientnet}. Trong LightweightDTD, việc chọn EfficientNet-B0 phản ánh yêu cầu encoder gọn nhưng vẫn tạo được đặc trưng nhiều tầng cho cả định vị và phân loại. Trọng số tiền huấn luyện ImageNet là điểm khởi đầu để tinh chỉnh, không phải bảo đảm tự thân rằng mô hình đã nắm được dấu vết pháp y tài liệu; độ phù hợp cần được đánh giá trên dữ liệu TFR và các điều kiện đầu vào mà sản phẩm hỗ trợ.
-\subsubsection{2.1. Kiến trúc Document Tampering Detector (DTD) và hướng tinh gọn}
-\indent\indent Trong bài toán phát hiện văn bản bị làm giả trên ảnh tài liệu, Qu và cộng sự \cite{qu2023towards} (CVPR 2023) đã đặt nền móng cho hướng tiếp cận đa miền thông qua kiến trúc \textbf{DTD (Document Tampering Detector)}. Ý tưởng cốt lõi của DTD là kết hợp song song nhánh thị giác (Visual Perception Head -- VPH) và nhánh tần số (Frequency Perception Head -- FPH) để nắm bắt đồng thời các bất thường hình học nét chữ và nhiễu lượng tử hóa nén JPEG, sau đó hợp nhất qua bộ giải mã lặp đa góc nhìn \textbf{MID (Multi-view Iterative Decoder)}.
+\subsubsection{2.2. Kiến trúc Document Tampering Detector (DTD) và hướng tinh gọn}
+\indent\indent Trong bài toán phát hiện văn bản bị làm giả trên ảnh tài liệu, Qu và cộng sự \cite{qu2023towards} (CVPR 2023) đã đặt nền móng cho hướng tiếp cận đa miền thông qua kiến trúc \textbf{DTD (Document Tampering Detector)}. Ý tưởng cốt lõi của DTD là kết hợp song song nhánh thị giác (\textit{Visual Perception Head -- VPH}) và nhánh tần số (\textit{Frequency Perception Head -- FPH}) để nắm bắt đồng thời các bất thường hình học nét chữ ở miền không gian và nhiễu lượng tử hóa nén JPEG ở miền tần số, sau đó hợp nhất qua bộ giải mã lặp đa góc nhìn \textbf{MID (Multi-view Iterative Decoder)}.\vspace{0.3cm}
 
-Tuy nhiên, kiến trúc DTD nguyên bản sử dụng các backbone lớn và đòi hỏi truy xuất trực tiếp bảng lượng tử hóa JPEG (JPEG Quantization Table) từ tệp ảnh gốc, làm tăng kích thước mô hình lên hàng chục triệu tham số và khó áp dụng cho ảnh đã qua chụp màn hình hoặc lưu trữ dưới định dạng không mất dữ liệu (PNG). Lấy cảm hứng từ nguyên lý kết hợp Không gian -- Tần số và giải mã đa góc nhìn của DTD \cite{qu2023towards}, đề tài thiết kế kiến trúc \textbf{LightweightDTD} với ba cải tiến chính: (1) thay thế backbone nặng bằng \textbf{EfficientNet-B0}; (2) sử dụng biến đổi \textbf{BlockDCT $8 \times 8$} trực tiếp trên tensor ảnh RGB mà không phụ thuộc siêu dữ liệu JPEG QT; và (3) tinh gọn bộ giải mã thành \textbf{LiteMID} kết hợp nhánh phân loại đa nhãn 6 đặc trưng vi mô, thu gọn tổng tham số xuống còn khoảng \textbf{4.15 triệu tham số} (Hình \ref{fig:dtd_compare}).
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/part-02/chap-01/DTD_overall_architecture.png}
+    \caption{Kiến trúc tổng thể của mô hình DTD gốc trong bài báo DocTamper \cite{qu2023towards}}
+    \label{fig:dtd_overall_arch}
+\end{figure}
+
+Quan sát sơ đồ tổng thể tại Hình \ref{fig:dtd_overall_arch}, luồng xử lý của DTD gồm bốn giai đoạn chính:\vspace{-0.1cm}
+\begin{itemize}[label={--}, itemsep=2pt]
+    \item \textbf{Trích xuất đặc trưng song song hai miền:} Ở nhánh dưới, ảnh tài liệu RGB (\textit{Image}) đi qua khối \textit{Visual Perception Head (VPH)} để tạo ra bản đồ đặc trưng nông độ phân giải cao $F_{f0}$ (truyền thẳng tới bộ giải mã nhằm giữ chi tiết biên chữ) và bản đồ đặc trưng sâu $F_v$. Ở nhánh trên, mảng hệ số DCT (\textit{DCT Array}) cùng bảng lượng tử hóa JPEG (\textit{Quant Table}) được đưa vào \textit{Frequency Perception Head (FPH)} để trích xuất bản đồ đặc trưng tần số $F_d$.
+    \item \textbf{Hòa trộn không gian -- tần số ($\otimes$):} Hai đặc trưng $F_v$ và $F_d$ được kết hợp thông qua mô-đun chú ý \textit{scSE} kèm tích chập $1 \times 1$ (ký hiệu $\otimes$ ở góc dưới bên phải hình), tạo ra đặc trưng hợp nhất $F_{f1}$.
+    \item \textbf{Mô hình hóa ngữ cảnh toàn cục:} Bản đồ $F_{f1}$ được chia thành các chuỗi token đưa qua khối \textit{Multi-Modality Transformer} nhằm nắm bắt mối liên hệ tầm xa giữa các vùng văn bản trên toàn trang tài liệu, sinh ra các đặc trưng đa tỉ lệ sâu hơn là $F_{f2}$ và $F_{f3}$.
+    \item \textbf{Giải mã mặt nạ phân đoạn:} Bốn tầng đặc trưng đa tỉ lệ ($F_{f0}, F_{f1}, F_{f2}, F_{f3}$) được đưa đồng thời vào \textit{Multi-view Iterative Decoder} để khôi phục mặt nạ dự đoán vùng chữ bị làm giả (\textit{Pred. Mask}).
+\end{itemize}\vspace{0.3cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/part-02/chap-01/FrequencyPerceptionHead.png}
+    \caption{Cấu trúc nhánh nhận thức tần số Frequency Perception Head (FPH) trong DTD \cite{qu2023towards}}
+    \label{fig:dtd_fph}
+\end{figure}
+
+Hình \ref{fig:dtd_fph} minh họa chi tiết cấu trúc bên trong của nhánh tần số \textbf{FPH}, được thiết kế thành hai luồng xử lý bổ trợ cho nhau:\vspace{-0.1cm}
+\begin{itemize}[label={--}, itemsep=2pt]
+    \item \textbf{Luồng hệ số DCT:} Tensor hệ số DCT đầu vào (\textit{Input DCT coefficient}) đi qua tầng \textit{Orthonormal Basis Embedding} để chiếu tín hiệu tần số lên không gian cơ sở trực chuẩn, sau đó qua lớp tích chập (\textit{Conv layer}) tạo thành bản đồ đặc trưng $F_{p1}$.
+    \item \textbf{Luồng bảng lượng tử hóa:} Do mức độ suy hao nén JPEG phụ thuộc trực tiếp vào bảng lượng tử hóa, bảng \textit{Input Quant Table} được nhân bản mở rộng (\textit{Expand}) cho khớp kích thước lưới không gian (\textit{Expanded Quant Table}) và ánh xạ qua tầng \textit{Learnable Quant Table Embedding}. Kết quả được nhân theo từng phần tử (\textit{Multiply}) với $F_{p1}$ để sinh bản đồ $F_{p2}$, giúp mô hình học cách định lượng sự sai lệch hệ số DCT theo đúng hệ số lượng tử hóa của ảnh gốc.
+    \item \textbf{Hợp nhất và tinh chỉnh:} Hai bản đồ $F_{p1}$ và $F_{p2}$ được ghép nối theo kênh (\textit{Cat}), giảm mẫu kèm nhúng thông tin vị trí (\textit{Down Sample \& Position Embed}) thành $F_{p3}$, cuối cùng đi qua khối \textit{MBConv} để xuất ra đặc trưng tần số $F_d$.
+\end{itemize}\vspace{0.3cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/part-02/chap-01/Multi-viewIterativeDecoder.png}
+    \caption{Cấu trúc bộ giải mã lặp đa góc nhìn Multi-view Iterative Decoder (MID) trong DTD \cite{qu2023towards}}
+    \label{fig:dtd_mid}
+\end{figure}
+
+Đối với pha giải mã, Hình \ref{fig:dtd_mid} trình bày cơ chế hoạt động của bộ giải mã \textbf{MID} theo cấu trúc lưới gồm 4 mức độ phân giải theo chiều dọc (từ thô $H/32 \times W/32$ ở $F_{f3}$ xuống mịn $H/4 \times W/4$ ở $F_{f0}$) và 4 vòng lặp tinh chỉnh liên tiếp theo chiều ngang (\textit{First Iteration} đến \textit{Final Iteration}):\vspace{-0.1cm}
+\begin{itemize}[label={--}, itemsep=2pt]
+    \item \textbf{Truyền ngữ cảnh từ trên xuống (mũi tên đen -- \textit{Conv $3\times 3$ + UpSample}):} Trong mỗi vòng lặp, đặc trưng từ tầng sâu có trường tiếp nhận rộng được tích chập $3\times 3$ và tăng mẫu để dẫn hướng cho tầng nông hơn, giúp loại bỏ nhiễu nền cục bộ.
+    \item \textbf{Kết nối dày đặc cùng độ phân giải (mũi tên xanh dương -- \textit{Conv $1\times 1$}):} Các nút ở cùng một tỉ lệ được nối trực tiếp qua các vòng lặp (như $D_{10} \to D_{11} \to D_{12}$ và $D_{00} \to D_{01} \to D_{02} \to D_{03}$), bảo toàn chi tiết biên chữ qua nhiều bước biến đổi.
+    \item \textbf{Chuyển tiếp giữa các vòng lặp (mũi tên vàng -- \textit{Conv $1\times 1$ + UpSample}):} Đầu ra tại đỉnh của vòng lặp trước được tăng mẫu sang vòng lặp kế tiếp ($D_{30} \to D_{21}$, $D_{21} \to D_{12}$, $D_{12} \to D_{03}$) để thu hẹp dần độ phân giải về lưới $H/4 \times W/4$.
+    \item \textbf{Tổng hợp đa góc nhìn:} Cuối cùng, bốn bản đồ đầu ra ở độ phân giải cao nhất ($D_{00}, D_{01}, D_{02}, D_{03}$) được ghép nối (\textit{Cat}) để dự đoán mặt nạ \textit{Pred Mask}, kết hợp được đồng thời ngữ cảnh rộng và ranh giới nét chữ sắc nét.
+\end{itemize}\vspace{0.3cm}
+
+Tuy nhiên, kiến trúc DTD nguyên bản sử dụng các backbone lớn và đòi hỏi truy xuất trực tiếp bảng lượng tử hóa JPEG (JPEG Quantization Table) từ tệp ảnh gốc, làm tăng kích thước mô hình lên hàng chục triệu tham số và khó áp dụng cho ảnh đã qua chụp màn hình hoặc lưu trữ dưới định dạng không mất dữ liệu (PNG). Lấy cảm hứng từ nguyên lý kết hợp Không gian -- Tần số và giải mã đa góc nhìn của DTD \cite{qu2023towards}, đề tài thiết kế kiến trúc \textbf{LightweightDTD} với ba cải tiến chính: (1) thay thế backbone nặng bằng \textbf{EfficientNet-B0}; (2) sử dụng biến đổi \textbf{BlockDCT $8 \times 8$} trực tiếp trên tensor ảnh RGB mà không phụ thuộc siêu dữ liệu JPEG QT; và (3) tinh gọn bộ giải mã thành \textbf{LiteMID} kết hợp nhánh phân loại đa nhãn 6 đặc trưng vi mô, thu gọn tổng tham số xuống còn khoảng \textbf{4.15 triệu tham số} (Hình \ref{fig:dtd_compare}).\vspace{0.3cm}
 
 \begin{figure}[H]
     \centering
@@ -88,7 +132,7 @@ Tuy nhiên, kiến trúc DTD nguyên bản sử dụng các backbone lớn và �
     \label{fig:dtd_compare}
 \end{figure}
 
-\subsubsection{2.2. Mạng nơ-ron tích chập EfficientNet-B0 và khối MBConv}
+\subsubsection{2.3. Mạng nơ-ron tích chập EfficientNet-B0 và khối MBConv}
 \indent\indent Kiến trúc \textbf{EfficientNet} do Tan và Le \cite{tan2019efficientnet} đề xuất giải quyết bài toán tối ưu hóa tài nguyên mạng tích chập thông qua phương pháp \textbf{Co giãn phức hợp (Compound Scaling)}. Thay vì mở rộng tùy ý một chiều đơn lẻ, phương pháp này sử dụng một hệ số phức hợp $\phi$ để co giãn đồng thời cả ba chiều theo tỷ lệ cân bằng toán học:
 \begin{equation}
 \begin{aligned}
@@ -125,7 +169,7 @@ Trọng số ImageNet giúp khởi tạo các bộ lọc cạnh, hướng và k�
     \label{fig:eff_mbconv}
 \end{figure}
 
-\subsubsection{2.3. Phép biến đổi Cosin rời rạc theo khối (BlockDCT $8 \times 8$)}
+\subsubsection{2.4. Phép biến đổi Cosin rời rạc theo khối (BlockDCT $8 \times 8$)}
 \indent\indent Biến đổi Cosin rời rạc (Discrete Cosine Transform -- DCT) \cite{ahmed1974discrete} là kỹ thuật biến đổi tín hiệu từ miền không gian sang miền tần số, đóng vai trò nền tảng trong chuẩn nén ảnh JPEG. Trong nén JPEG, ảnh được chia thành các khối độc lập kích thước $8 \times 8$ pixel và được lượng tử hóa theo từng tần số.\vspace{0.3cm}
 
 Để trích xuất đặc trưng tần số phục vụ giám định mà không làm gián đoạn luồng tính toán song song trên GPU, mô-đun \textbf{BlockDCT} xây dựng cơ sở biến đổi DCT-II trực chuẩn $8 \times 8$:
@@ -155,7 +199,7 @@ Hàm nén logarit có dấu $\operatorname{sign}(c)\ln(1+8|c|)$ giảm chênh l�
     \label{fig:blockdct_pipe}
 \end{figure}
 
-\subsubsection{2.4. Mô-đun chú ý không gian và kênh đồng thời (scSE Module)}
+\subsubsection{2.5. Mô-đun chú ý không gian và kênh đồng thời (scSE Module)}
 \indent\indent Mô-đun \textbf{scSE (Concurrent Spatial and Channel Squeeze-and-Excitation)} do Roy và cộng sự \cite{roy2018concurrent} đề xuất giúp tăng cường các đặc trưng không gian và ngữ nghĩa thông qua hai luồng chú ý song song (Hình \ref{fig:scse_diag}):
 \begin{enumerate}
     \item \textbf{Chú ý kênh (Channel Squeeze-and-Excitation -- cSE):} Nén chiều không gian thông qua Adaptive Average Pooling và học trọng số kênh qua hai lớp tích chập $1 \times 1$:
@@ -184,7 +228,7 @@ Ngược lại, sSE tạo một trọng số tại mỗi vị trí bằng phép 
     \label{fig:scse_diag}
 \end{figure}
 
-\subsubsection{2.5. Cơ chế học đa nhiệm và hàm mất mát liên hợp}
+\subsubsection{2.6. Cơ chế học đa nhiệm và hàm mất mát liên hợp}
 \indent\indent Học đa nhiệm (Multi-task Learning) cho phép một mạng nơ-ron chia sẻ biểu diễn đặc trưng trung gian để tối ưu đồng thời nhiều bài toán có tính bổ trợ lẫn nhau. Trong đề tài này, đặc trưng hợp nhất $x_{02}$ từ bộ giải mã LiteMID được đưa đồng thời tới hai đầu ra: nhánh phân đoạn mặt nạ pixel (học dấu vết cục bộ) và nhánh phân loại 6 thuộc tính pháp y (học mẫu bất thường tổng quát của cả vùng văn bản), như minh họa tại Hình \ref{fig:multitask_loss}.
 
 \begin{figure}[H]
@@ -200,7 +244,7 @@ Do tỷ lệ pixel bị làm giả trong ảnh tài liệu thường rất nhỏ
 \end{equation}
 trong đó $\hat{M}, M$ lần lượt là bản đồ logit dự đoán và mặt nạ ground-truth, $\epsilon$ là hằng số làm mịn tránh chia cho $0$, còn $\lambda_{\text{dice}} = 1.0$ và $\lambda_{\text{cls}} = 1.0$.
 
-\subsubsection{2.6. Các độ đo đánh giá mô hình đa nhiệm}
+\subsubsection{2.7. Các độ đo đánh giá mô hình đa nhiệm}
 \indent\indent Do mô hình \textbf{LightweightDTD} vận hành theo cơ chế học đa nhiệm (Multi-task Learning) bao gồm cả phân đoạn điểm ảnh và phân loại đa nhãn (Multi-label Classification), hệ thống xây dựng tập hợp độ đo toàn diện cho cả hai nhiệm vụ:\vspace{0.2cm}
 
 \textbf{A. Nhóm chỉ số đánh giá phân đoạn mặt nạ (Pixel Segmentation Metrics):}
@@ -252,17 +296,29 @@ Trong bài toán phân loại đa nhãn, một mẫu tài liệu có thể đồ
     \text{Hamming Loss} = \frac{1}{N \cdot C} \sum_{i=1}^{N} \sum_{c=1}^{C} \mathbb{I}(\hat{y}_{i,c} \neq y_{i,c})
     \end{equation}
     Giá trị Hamming Loss càng tiệm cận 0 thể hiện mức độ sai lệch nhãn càng thấp.
-    \item \textbf{Top-k Class Hit Rate (đặc biệt Top-3 Hit Rate):} Tỷ lệ các mẫu kiểm thử mà trong đó ít nhất một nhãn làm giả thực tế (ground-truth positive) xuất hiện trong top $k$ nhãn có độ tin cậy dự đoán cao nhất:
-    \begin{equation}
-    \text{Hit@k} = \frac{1}{N} \sum_{i=1}^{N} \mathbb{I} \left( \text{Top-k}(\hat{\mathbf{y}}_i) \cap \mathbf{Y}_i^+ \neq \emptyset \right)
-    \end{equation}
-    Chỉ số này đóng vai trò thước đo hỗ trợ thực tế cho điều tra viên, đảm bảo rằng trong 3 gợi ý hàng đầu luôn có ít nhất một phán đoán trùng khớp với thực tế giả mạo.
 \end{itemize}
 
-\subsubsection{2.7. Nền tảng triển khai Web FastAPI và giao diện tương tác}
-\indent\indent Để tích hợp trực tiếp mô hình PyTorch vào quy trình kiểm thử trực tuyến, hệ thống web sử dụng kiến trúc tách biệt giữa Backend (FastAPI) và Frontend (HTML5/CSS3/JavaScript thuần dạng Single Page Application):
+\subsubsection{2.8. Nền tảng triển khai Web FastAPI và giao diện tương tác}
+\indent\indent Để tích hợp trực tiếp mô hình PyTorch vào quy trình kiểm thử trực tuyến, hệ thống web được thiết kế theo kiến trúc Client--Server tách biệt giữa Backend (\textbf{FastAPI} chạy trên máy chủ ASGI \textbf{Uvicorn}) và Frontend (ứng dụng đơn trang \textit{Single Page Application -- SPA} bằng HTML5/CSS3/JavaScript thuần).\vspace{0.3cm}
+
+\paragraph{Kiến trúc Backend và vòng đời nạp mô hình.}
+Phía máy chủ (\texttt{web/app.py} và \texttt{web/model.py}) sử dụng cơ chế \texttt{lifespan} bất đồng bộ kết hợp mẫu thiết kế đơn thể (\textit{singleton}) thông qua hàm \texttt{get\_detector()} để nạp sẵn bộ phát hiện \texttt{TamperDetector} cùng trọng số \texttt{checkpoints/\allowbreak best\_model\_\allowbreak multi\_label.pth} ở chế độ đánh giá (\texttt{model.eval()}) lên GPU CUDA (nếu khả dụng) hoặc CPU ngay khi khởi động. Cách tổ chức này loại bỏ độ trễ nạp lại mô hình ở mỗi lượt truy vấn của người dùng. Backend cung cấp các nhóm REST API sau:\vspace{-0.1cm}
 \begin{itemize}[label={--}, itemsep=2pt]
-    \item \textbf{Backend (FastAPI + Uvicorn ASGI):} Tận dụng chuẩn giao tiếp bất đồng bộ ASGI và cơ chế nạp mô hình đơn thể (\textit{singleton lifespan loading}) để nạp sẵn trọng số \texttt{best\_model\_multi\_label.pth} lên GPU CUDA hoặc CPU khi khởi động máy chủ. Hệ thống cung cấp các endpoint chuẩn REST gồm \texttt{GET /api/health} (kiểm tra trạng thái mô hình và thiết bị), \texttt{GET /api/samples} (cung cấp ảnh mẫu từ TFR TestSet) và \texttt{POST /api/predict} (tiếp nhận tệp ảnh tải lên kèm tham số ngưỡng và trả về JSON chứa ảnh kết quả mã hóa Base64 PNG cùng bộ chỉ số phân tích).
-    \item \textbf{Frontend (Single Page Application):} Xây dựng giao diện nhẹ không phụ thuộc framework ngoài, hỗ trợ kéo-thả tệp, dán nhanh ảnh từ clipboard (\texttt{Ctrl+V}), thanh trượt điều chỉnh ngưỡng thời gian thực, phóng to ảnh kết quả qua cửa sổ modal và tải xuống trực tiếp các ảnh mặt nạ phân đoạn.
+    \item \texttt{GET /}: Phục vụ trực tiếp giao diện web tĩnh từ tệp \texttt{web/static/index.html}.
+    \item \texttt{GET /api/health}: Trả về trạng thái sẵn sàng của hệ thống, thiết bị thực thi (\texttt{cuda}/\texttt{cpu}), tên tệp checkpoint, kích thước đầu vào chuẩn ($588 \times 588$), danh sách 6 nhãn đặc trưng pháp y và siêu dữ liệu huấn luyện (\textit{epoch}, \textit{best\_val\_dice}, \textit{val\_macro\_f1}, \textit{val\_micro\_f1}, \textit{val\_mAP}, \textit{val\_exact\_match}).
+    \item \texttt{GET /api/samples} và \texttt{GET /api/samples/\{filename\}}: Cung cấp danh sách và nội dung các ảnh mẫu chọn lọc từ tập \textbf{TFR TestSet} phục vụ kiểm thử nhanh một chạm, kèm bước chuẩn hóa đường dẫn (\texttt{.resolve()}) để ngăn ngừa lỗ hổng truy xuất tệp ngoài thư mục cho phép (\textit{path traversal}).
+    \item \texttt{POST /api/predict}: Tiếp nhận biểu mẫu \texttt{multipart/form-data} gồm tệp ảnh (\texttt{file}) và ngưỡng phân loại (\texttt{threshold} $\in (0, 1)$, mặc định $0.5$). Máy chủ kiểm tra tính hợp lệ của ngưỡng và đọc ảnh bằng thư viện Pillow (hỗ trợ PNG, JPG, WEBP, BMP), trả về mã lỗi HTTP 400 nếu dữ liệu không hợp lệ.
+\end{itemize}\vspace{0.3cm}
+
+\paragraph{Quy trình tiền xử lý, suy luận và kết xuất kết quả.}
+Khi nhận được ảnh hợp lệ tại \texttt{POST /api/predict}, phương thức \texttt{TamperDetector.\allowbreak predict()} thực hiện tuần tự các bước: (1) cân chỉnh lại hướng ảnh theo siêu dữ liệu EXIF bằng \texttt{ImageOps.exif\_transpose}, chuyển sang không gian màu RGB, co giãn song tuyến tính (\textit{bilinear}) về kích thước $588 \times 588$ và chuẩn hóa theo trung bình, độ lệch chuẩn ImageNet; (2) chạy suy luận không lưu gradient (\texttt{@torch.no\_grad()}) qua mô hình \texttt{LightweightDTD} để thu đồng thời bản đồ logit phân đoạn và vector logit phân loại 6 lớp; (3) áp dụng hàm \textit{sigmoid} để tính xác suất từng điểm ảnh và từng lớp đặc trưng, đồng thời nhị phân hóa mặt nạ theo ngưỡng $\text{prob\_map} \ge \text{threshold}$; (4) kết xuất 4 ảnh minh họa mã hóa Base64 PNG Data URI gồm ảnh đầu vào đã chuẩn hóa (\texttt{resized\_input}), ảnh phủ vùng nghi vấn màu đỏ bán trong suốt với hệ số trộn $\alpha = 0.42$ (\texttt{overlay}), bản đồ nhiệt xác suất nội suy theo thang màu \textit{Inferno} (\texttt{heatmap}) và mặt nạ nhị phân mức xám (\texttt{binary\_mask}), trả về cùng thống kê số pixel nghi vấn, tỷ lệ diện tích (\%) và thời gian suy luận thực tế (ms).\vspace{0.3cm}
+
+\paragraph{Giao diện tương tác người dùng (SPA).}
+Giao diện tại \texttt{web/static/index.html} được thiết kế gọn nhẹ không phụ thuộc thư viện giao diện ngoài, gồm các thành phần chức năng chính:\vspace{-0.1cm}
+\begin{itemize}[label={--}, itemsep=2pt]
+    \item \textbf{Thanh trạng thái hệ thống:} Tự động truy vấn \texttt{/api/health} khi tải trang để hiển thị tên checkpoint, chỉ số \textit{Val Dice}, thiết bị tính toán (GPU/CPU) và kích thước đầu vào chuẩn.
+    \item \textbf{Khu vực nạp ảnh linh hoạt:} Hỗ trợ ba hình thức đưa ảnh vào gồm kéo-thả tệp (\textit{drag-and-drop}), chọn tệp từ máy tính và dán nhanh ảnh từ bộ nhớ tạm (\texttt{Ctrl+V}), bên cạnh thanh chọn nhanh các ảnh mẫu từ \textbf{TFR TestSet}.
+    \item \textbf{Điều khiển ngưỡng động:} Thanh trượt \texttt{Threshold} trong dải $[0.05, 0.95]$ (bước nhảy $0.05$, mặc định $0.50$) cho phép điều tra viên thay đổi độ nhạy và tự động gọi lại \texttt{/api/predict} để cập nhật tức thời vùng khoanh đỏ và nhãn vượt ngưỡng.
+    \item \textbf{Trực quan hóa và phân tích đa nhiệm:} Hiển thị 4 thẻ số liệu định lượng (tỷ lệ diện tích nghi vấn, số pixel nghi vấn, kích thước gốc $\rightarrow 588 \times 588$, thời gian suy luận), lưới 4 khung ảnh đối chiếu kèm nút tải xuống trực tiếp (\texttt{overlay.png}, \texttt{heatmap.png}, \texttt{mask.png}) và hộp thoại phóng to (\textit{Zoom Modal}) khi nhấp vào ảnh, cùng biểu đồ thanh xác suất của toàn bộ 6 đặc trưng pháp y vi mô.
 \end{itemize}
 

@@ -1,0 +1,927 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nty/global//global/global/global}
+    \entry{ahmed1974discrete}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=88c46cd5f3eff1b3973dcef214471c37}{%
+           family={Ahmed},
+           familyi={A\bibinitperiod},
+           given={Nasir},
+           giveni={N\bibinitperiod}}}%
+        {{hash=02063d4a3b7e36b20a18c8683d8633a0}{%
+           family={Natarajan},
+           familyi={N\bibinitperiod},
+           given={T},
+           giveni={T\bibinitperiod}}}%
+        {{hash=a606c06106ddbdfea725f27f447bc738}{%
+           family={Rao},
+           familyi={R\bibinitperiod},
+           given={Kamisetty\bibnamedelima R},
+           giveni={K\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+      }
+      \strng{namehash}{46d3449734476cefb8e930599cb70856}
+      \strng{fullhash}{46d3449734476cefb8e930599cb70856}
+      \strng{fullhashraw}{46d3449734476cefb8e930599cb70856}
+      \strng{bibnamehash}{46d3449734476cefb8e930599cb70856}
+      \strng{authorbibnamehash}{46d3449734476cefb8e930599cb70856}
+      \strng{authornamehash}{46d3449734476cefb8e930599cb70856}
+      \strng{authorfullhash}{46d3449734476cefb8e930599cb70856}
+      \strng{authorfullhashraw}{46d3449734476cefb8e930599cb70856}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Computers}
+      \field{number}{1}
+      \field{title}{Discrete Cosine Transform}
+      \field{volume}{100}
+      \field{year}{1974}
+      \field{pages}{90\bibrangedash 93}
+      \range{pages}{4}
+    \endentry
+    \entry{bayar2018constrained}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=b0f1ddf7f7ae7585852791583c8ce7bc}{%
+           family={Bayar},
+           familyi={B\bibinitperiod},
+           given={Belhassen},
+           giveni={B\bibinitperiod}}}%
+        {{hash=12ea694f8f140240d6e25b4f2323bd29}{%
+           family={Stamm},
+           familyi={S\bibinitperiod},
+           given={Matthew\bibnamedelima C.},
+           giveni={M\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{e186dceaee5e4c4ef7e532ddc74f70f2}
+      \strng{fullhash}{e186dceaee5e4c4ef7e532ddc74f70f2}
+      \strng{fullhashraw}{e186dceaee5e4c4ef7e532ddc74f70f2}
+      \strng{bibnamehash}{e186dceaee5e4c4ef7e532ddc74f70f2}
+      \strng{authorbibnamehash}{e186dceaee5e4c4ef7e532ddc74f70f2}
+      \strng{authornamehash}{e186dceaee5e4c4ef7e532ddc74f70f2}
+      \strng{authorfullhash}{e186dceaee5e4c4ef7e532ddc74f70f2}
+      \strng{authorfullhashraw}{e186dceaee5e4c4ef7e532ddc74f70f2}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Information Forensics and Security}
+      \field{number}{11}
+      \field{title}{Constrained Convolutional Neural Networks: A New Approach Towards General Purpose Image Manipulation Detection}
+      \field{volume}{13}
+      \field{year}{2018}
+      \field{pages}{2691\bibrangedash 2706}
+      \range{pages}{16}
+    \endentry
+    \entry{bianchi2012image}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=eae4adbe9e73e4595080f1329cc87477}{%
+           family={Bianchi},
+           familyi={B\bibinitperiod},
+           given={Tiziano},
+           giveni={T\bibinitperiod}}}%
+        {{hash=cc6e155969b6f40f3c2cf03331765418}{%
+           family={Piva},
+           familyi={P\bibinitperiod},
+           given={Alessandro},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{6f12392daea1502ed1a432537c21f429}
+      \strng{fullhash}{6f12392daea1502ed1a432537c21f429}
+      \strng{fullhashraw}{6f12392daea1502ed1a432537c21f429}
+      \strng{bibnamehash}{6f12392daea1502ed1a432537c21f429}
+      \strng{authorbibnamehash}{6f12392daea1502ed1a432537c21f429}
+      \strng{authornamehash}{6f12392daea1502ed1a432537c21f429}
+      \strng{authorfullhash}{6f12392daea1502ed1a432537c21f429}
+      \strng{authorfullhashraw}{6f12392daea1502ed1a432537c21f429}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Information Forensics and Security}
+      \field{number}{3}
+      \field{title}{Image Forgery Localization via Block-Grained Analysis of JPEG Artifacts}
+      \field{volume}{7}
+      \field{year}{2012}
+      \field{pages}{1003\bibrangedash 1017}
+      \range{pages}{15}
+    \endentry
+    \entry{chen2021mvss}{inproceedings}{}{}
+      \name{author}{5}{}{%
+        {{hash=22c5b8cfc6ff3a59685ad529b39e5c9f}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Xinru},
+           giveni={X\bibinitperiod}}}%
+        {{hash=d7dddbe63adc336cfe30e8f6c187bd53}{%
+           family={Dong},
+           familyi={D\bibinitperiod},
+           given={Chengbo},
+           giveni={C\bibinitperiod}}}%
+        {{hash=f26386d242c232a67611ba426b2fb321}{%
+           family={Ji},
+           familyi={J\bibinitperiod},
+           given={Jiaqi},
+           giveni={J\bibinitperiod}}}%
+        {{hash=0978f0c005ad9cb1f945ec10ff68d757}{%
+           family={Cao},
+           familyi={C\bibinitperiod},
+           given={Juan},
+           giveni={J\bibinitperiod}}}%
+        {{hash=015282b1e4698eae165ff30ca5c39597}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Xirong},
+           giveni={X\bibinitperiod}}}%
+      }
+      \strng{namehash}{2bf0f449b9dcf22ea940e4981473c404}
+      \strng{fullhash}{145a82cea8048adc98b325242d626621}
+      \strng{fullhashraw}{145a82cea8048adc98b325242d626621}
+      \strng{bibnamehash}{2bf0f449b9dcf22ea940e4981473c404}
+      \strng{authorbibnamehash}{2bf0f449b9dcf22ea940e4981473c404}
+      \strng{authornamehash}{2bf0f449b9dcf22ea940e4981473c404}
+      \strng{authorfullhash}{145a82cea8048adc98b325242d626621}
+      \strng{authorfullhashraw}{145a82cea8048adc98b325242d626621}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)}
+      \field{title}{Image Manipulation Detection by Multi-View Multi-Scale Supervision}
+      \field{year}{2021}
+      \field{pages}{14185\bibrangedash 14193}
+      \range{pages}{9}
+    \endentry
+    \entry{cozzolino2020noiseprint}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=c1ecf43c4cd245ac59bfa7f790dc5fdf}{%
+           family={Cozzolino},
+           familyi={C\bibinitperiod},
+           given={Davide},
+           giveni={D\bibinitperiod}}}%
+        {{hash=23f92e2e6ddd37aaf46d9abd37a37fa1}{%
+           family={Verdoliva},
+           familyi={V\bibinitperiod},
+           given={Luisa},
+           giveni={L\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{efbcca20cbc6174b79ae12d7c127d781}
+      \strng{fullhash}{efbcca20cbc6174b79ae12d7c127d781}
+      \strng{fullhashraw}{efbcca20cbc6174b79ae12d7c127d781}
+      \strng{bibnamehash}{efbcca20cbc6174b79ae12d7c127d781}
+      \strng{authorbibnamehash}{efbcca20cbc6174b79ae12d7c127d781}
+      \strng{authornamehash}{efbcca20cbc6174b79ae12d7c127d781}
+      \strng{authorfullhash}{efbcca20cbc6174b79ae12d7c127d781}
+      \strng{authorfullhashraw}{efbcca20cbc6174b79ae12d7c127d781}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Information Forensics and Security}
+      \field{title}{Noiseprint: A CNN-Based Camera Model Fingerprint}
+      \field{volume}{15}
+      \field{year}{2020}
+      \field{pages}{144\bibrangedash 159}
+      \range{pages}{16}
+    \endentry
+    \entry{farid2009image}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=0b45ecc1a2f317d78df7c19f31fe4e4b}{%
+           family={Farid},
+           familyi={F\bibinitperiod},
+           given={Hany},
+           giveni={H\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{0b45ecc1a2f317d78df7c19f31fe4e4b}
+      \strng{fullhash}{0b45ecc1a2f317d78df7c19f31fe4e4b}
+      \strng{fullhashraw}{0b45ecc1a2f317d78df7c19f31fe4e4b}
+      \strng{bibnamehash}{0b45ecc1a2f317d78df7c19f31fe4e4b}
+      \strng{authorbibnamehash}{0b45ecc1a2f317d78df7c19f31fe4e4b}
+      \strng{authornamehash}{0b45ecc1a2f317d78df7c19f31fe4e4b}
+      \strng{authorfullhash}{0b45ecc1a2f317d78df7c19f31fe4e4b}
+      \strng{authorfullhashraw}{0b45ecc1a2f317d78df7c19f31fe4e4b}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Signal Processing Magazine}
+      \field{number}{2}
+      \field{title}{Image forgery detection}
+      \field{volume}{26}
+      \field{year}{2009}
+      \field{pages}{16\bibrangedash 25}
+      \range{pages}{10}
+    \endentry
+    \entry{Goodfellow-et-al-2016}{book}{}{}
+      \name{author}{3}{}{%
+        {{hash=5d2585c11210cf1d4512e6e0a03ec315}{%
+           family={Goodfellow},
+           familyi={G\bibinitperiod},
+           given={Ian},
+           giveni={I\bibinitperiod}}}%
+        {{hash=40a8e4774982146adc2688546f54efb2}{%
+           family={Bengio},
+           familyi={B\bibinitperiod},
+           given={Yoshua},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=ccec1ccd2e1aa86960eb2e872c6b7020}{%
+           family={Courville},
+           familyi={C\bibinitperiod},
+           given={Aaron},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {MIT Press}%
+      }
+      \strng{namehash}{3ae53fe582e8a815b118d26947eaa326}
+      \strng{fullhash}{3ae53fe582e8a815b118d26947eaa326}
+      \strng{fullhashraw}{3ae53fe582e8a815b118d26947eaa326}
+      \strng{bibnamehash}{3ae53fe582e8a815b118d26947eaa326}
+      \strng{authorbibnamehash}{3ae53fe582e8a815b118d26947eaa326}
+      \strng{authornamehash}{3ae53fe582e8a815b118d26947eaa326}
+      \strng{authorfullhash}{3ae53fe582e8a815b118d26947eaa326}
+      \strng{authorfullhashraw}{3ae53fe582e8a815b118d26947eaa326}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Deep Learning}
+      \field{year}{2016}
+    \endentry
+    \entry{guillaro2023trufor}{inproceedings}{}{}
+      \name{author}{5}{}{%
+        {{hash=6b85a94f50a276f4a8439a2793d05ade}{%
+           family={Guillaro},
+           familyi={G\bibinitperiod},
+           given={Fabrizio},
+           giveni={F\bibinitperiod}}}%
+        {{hash=c1ecf43c4cd245ac59bfa7f790dc5fdf}{%
+           family={Cozzolino},
+           familyi={C\bibinitperiod},
+           given={Davide},
+           giveni={D\bibinitperiod}}}%
+        {{hash=bd61ab897f6233152f38b0a75c51cb99}{%
+           family={Sud},
+           familyi={S\bibinitperiod},
+           given={Avneesh},
+           giveni={A\bibinitperiod}}}%
+        {{hash=a3b18835d86275c3b2fd722a51f6a3c1}{%
+           family={Dufour},
+           familyi={D\bibinitperiod},
+           given={Nicholas},
+           giveni={N\bibinitperiod}}}%
+        {{hash=23f92e2e6ddd37aaf46d9abd37a37fa1}{%
+           family={Verdoliva},
+           familyi={V\bibinitperiod},
+           given={Luisa},
+           giveni={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{f9e494ed03ff38c4e8a78da42e26f01b}
+      \strng{fullhash}{857a6b6be3f8c41b5af759fef10f6b16}
+      \strng{fullhashraw}{857a6b6be3f8c41b5af759fef10f6b16}
+      \strng{bibnamehash}{f9e494ed03ff38c4e8a78da42e26f01b}
+      \strng{authorbibnamehash}{f9e494ed03ff38c4e8a78da42e26f01b}
+      \strng{authornamehash}{f9e494ed03ff38c4e8a78da42e26f01b}
+      \strng{authorfullhash}{857a6b6be3f8c41b5af759fef10f6b16}
+      \strng{authorfullhashraw}{857a6b6be3f8c41b5af759fef10f6b16}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}
+      \field{title}{TruFor: Leveraging All-Round Clues for Trustworthy Image Forgery Detection and Localization}
+      \field{year}{2023}
+      \field{pages}{20606\bibrangedash 20615}
+      \range{pages}{10}
+    \endentry
+    \entry{he2015deepresiduallearningimage}{misc}{}{}
+      \name{author}{4}{}{%
+        {{hash=6b4b60e909e78633945f3f9c9dc83e01}{%
+           family={He},
+           familyi={H\bibinitperiod},
+           given={Kaiming},
+           giveni={K\bibinitperiod}}}%
+        {{hash=5e72bc22dbcf0984c6d113d280e36990}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Xiangyu},
+           giveni={X\bibinitperiod}}}%
+        {{hash=bb295293acacd54387339079ebbe4ead}{%
+           family={Ren},
+           familyi={R\bibinitperiod},
+           given={Shaoqing},
+           giveni={S\bibinitperiod}}}%
+        {{hash=f85751488058842b5777c7b4074077b5}{%
+           family={Sun},
+           familyi={S\bibinitperiod},
+           given={Jian},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{6edb98fe38401d2fe4a026f5ce6e8451}
+      \strng{fullhash}{42c4b52dc3a62cebabbc11c73e1afb53}
+      \strng{fullhashraw}{42c4b52dc3a62cebabbc11c73e1afb53}
+      \strng{bibnamehash}{6edb98fe38401d2fe4a026f5ce6e8451}
+      \strng{authorbibnamehash}{6edb98fe38401d2fe4a026f5ce6e8451}
+      \strng{authornamehash}{6edb98fe38401d2fe4a026f5ce6e8451}
+      \strng{authorfullhash}{42c4b52dc3a62cebabbc11c73e1afb53}
+      \strng{authorfullhashraw}{42c4b52dc3a62cebabbc11c73e1afb53}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{cs.CV}
+      \field{eprinttype}{arXiv}
+      \field{title}{Deep Residual Learning for Image Recognition}
+      \field{year}{2015}
+      \verb{eprint}
+      \verb 1512.03385
+      \endverb
+    \endentry
+    \entry{howard2017mobilenetsefficientconvolutionalneural}{misc}{}{}
+      \name{author}{8}{}{%
+        {{hash=0cedb03f907400fc304fdfaa1f7e2085}{%
+           family={Howard},
+           familyi={H\bibinitperiod},
+           given={Andrew\bibnamedelima G.},
+           giveni={A\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+        {{hash=d767e8e4d733bcf728bcdf2c193462f7}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Menglong},
+           giveni={M\bibinitperiod}}}%
+        {{hash=31960f03389184b7f052f5b197cc9fdf}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Bo},
+           giveni={B\bibinitperiod}}}%
+        {{hash=6cbb997a11c6922af719c32863261918}{%
+           family={Kalenichenko},
+           familyi={K\bibinitperiod},
+           given={Dmitry},
+           giveni={D\bibinitperiod}}}%
+        {{hash=47ad65c82b1de7d642988df185d7d8ea}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Weijun},
+           giveni={W\bibinitperiod}}}%
+        {{hash=7dcb9c6d4d4251a7e32b502d03c9354b}{%
+           family={Weyand},
+           familyi={W\bibinitperiod},
+           given={Tobias},
+           giveni={T\bibinitperiod}}}%
+        {{hash=8f221f2afb0b5a3d95b3e97101924922}{%
+           family={Andreetto},
+           familyi={A\bibinitperiod},
+           given={Marco},
+           giveni={M\bibinitperiod}}}%
+        {{hash=c707ec5b5997dc408a14a34a8380166c}{%
+           family={Adam},
+           familyi={A\bibinitperiod},
+           given={Hartwig},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{e1fc6cab9b6009340e110518e53868c4}
+      \strng{fullhash}{cffcf38c642164887a370768f5701b8e}
+      \strng{fullhashraw}{cffcf38c642164887a370768f5701b8e}
+      \strng{bibnamehash}{e1fc6cab9b6009340e110518e53868c4}
+      \strng{authorbibnamehash}{e1fc6cab9b6009340e110518e53868c4}
+      \strng{authornamehash}{e1fc6cab9b6009340e110518e53868c4}
+      \strng{authorfullhash}{cffcf38c642164887a370768f5701b8e}
+      \strng{authorfullhashraw}{cffcf38c642164887a370768f5701b8e}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{cs.CV}
+      \field{eprinttype}{arXiv}
+      \field{title}{MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications}
+      \field{year}{2017}
+      \verb{eprint}
+      \verb 1704.04861
+      \endverb
+    \endentry
+    \entry{krawetz2007picture}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=dd4731dd7bd1669b98f2dc34e2c430fe}{%
+           family={Krawetz},
+           familyi={K\bibinitperiod},
+           given={Neal},
+           giveni={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{dd4731dd7bd1669b98f2dc34e2c430fe}
+      \strng{fullhash}{dd4731dd7bd1669b98f2dc34e2c430fe}
+      \strng{fullhashraw}{dd4731dd7bd1669b98f2dc34e2c430fe}
+      \strng{bibnamehash}{dd4731dd7bd1669b98f2dc34e2c430fe}
+      \strng{authorbibnamehash}{dd4731dd7bd1669b98f2dc34e2c430fe}
+      \strng{authornamehash}{dd4731dd7bd1669b98f2dc34e2c430fe}
+      \strng{authorfullhash}{dd4731dd7bd1669b98f2dc34e2c430fe}
+      \strng{authorfullhashraw}{dd4731dd7bd1669b98f2dc34e2c430fe}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Hacker Factor Solutions}
+      \field{number}{2}
+      \field{title}{A picture's worth: Digital image analysis and error level analysis}
+      \field{volume}{6}
+      \field{year}{2007}
+      \field{pages}{1\bibrangedash 31}
+      \range{pages}{31}
+    \endentry
+    \entry{kwon2022learning}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=e2f1fd1b98a8ae72d7d536b963e1e15e}{%
+           family={Kwon},
+           familyi={K\bibinitperiod},
+           given={Myung-Joon},
+           giveni={M\bibinithyphendelim J\bibinitperiod}}}%
+        {{hash=57d96e1e11c0692067a7d90c813bf883}{%
+           family={Nam},
+           familyi={N\bibinitperiod},
+           given={Seung-Hun},
+           giveni={S\bibinithyphendelim H\bibinitperiod}}}%
+        {{hash=eb245973ce967d8b3bd2556ba7ee4e78}{%
+           family={Yu},
+           familyi={Y\bibinitperiod},
+           given={In-Jae},
+           giveni={I\bibinithyphendelim J\bibinitperiod}}}%
+        {{hash=2651d000802281f866723b342b939227}{%
+           family={Lee},
+           familyi={L\bibinitperiod},
+           given={Heung-Kyu},
+           giveni={H\bibinithyphendelim K\bibinitperiod}}}%
+        {{hash=41a201cb2c2432762dcdd2e5b44057c5}{%
+           family={Kim},
+           familyi={K\bibinitperiod},
+           given={Changick},
+           giveni={C\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{68a318ce77c6d43d11b1cc11a5f38959}
+      \strng{fullhash}{2365145564e2739d8439a4e618b3eb92}
+      \strng{fullhashraw}{2365145564e2739d8439a4e618b3eb92}
+      \strng{bibnamehash}{68a318ce77c6d43d11b1cc11a5f38959}
+      \strng{authorbibnamehash}{68a318ce77c6d43d11b1cc11a5f38959}
+      \strng{authornamehash}{68a318ce77c6d43d11b1cc11a5f38959}
+      \strng{authorfullhash}{2365145564e2739d8439a4e618b3eb92}
+      \strng{authorfullhashraw}{2365145564e2739d8439a4e618b3eb92}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Journal of Computer Vision}
+      \field{number}{8}
+      \field{title}{Learning JPEG Compression Artifacts for Image Manipulation Detection and Localization}
+      \field{volume}{130}
+      \field{year}{2022}
+      \field{pages}{1875\bibrangedash 1896}
+      \range{pages}{22}
+    \endentry
+    \entry{lenet}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=c7a5b066431b979612b716532b228554}{%
+           family={Lecun},
+           familyi={L\bibinitperiod},
+           given={Y.},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=bbfb0f3936c83b7b099561e6f0e32ef3}{%
+           family={Bottou},
+           familyi={B\bibinitperiod},
+           given={L.},
+           giveni={L\bibinitperiod}}}%
+        {{hash=419350ebbeb4eba5351469f378dee007}{%
+           family={Bengio},
+           familyi={B\bibinitperiod},
+           given={Y.},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=00f962380d25c4d7f23fa6c7e926c3ed}{%
+           family={Haffner},
+           familyi={H\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{dd2ddc978fe083bcff1aa1379cd19643}
+      \strng{fullhash}{4dd3ca3cdc8023700c28169734d6ad61}
+      \strng{fullhashraw}{4dd3ca3cdc8023700c28169734d6ad61}
+      \strng{bibnamehash}{dd2ddc978fe083bcff1aa1379cd19643}
+      \strng{authorbibnamehash}{dd2ddc978fe083bcff1aa1379cd19643}
+      \strng{authornamehash}{dd2ddc978fe083bcff1aa1379cd19643}
+      \strng{authorfullhash}{4dd3ca3cdc8023700c28169734d6ad61}
+      \strng{authorfullhashraw}{4dd3ca3cdc8023700c28169734d6ad61}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Proceedings of the IEEE}
+      \field{number}{11}
+      \field{title}{Gradient-based learning applied to document recognition}
+      \field{volume}{86}
+      \field{year}{1998}
+      \field{pages}{2278\bibrangedash 2324}
+      \range{pages}{47}
+      \verb{doi}
+      \verb 10.1109/5.726791
+      \endverb
+    \endentry
+    \entry{liu2022pscc}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=163b6ada3d03b7a9c8ff77f957ba0c28}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Xiaohong},
+           giveni={X\bibinitperiod}}}%
+        {{hash=064ae10535d9a2356c1eb3d5ac787a90}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Yaojie},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=af06704764d8034ca33edc1493e66b7b}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Jun},
+           giveni={J\bibinitperiod}}}%
+        {{hash=1fffcefedf3ee0de8d6eaf54ce15af5e}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Xiaoming},
+           giveni={X\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{3a012138bd52ae55c9cfb50511987558}
+      \strng{fullhash}{815eb3027ae0ce3a9563d70e0ce2183b}
+      \strng{fullhashraw}{815eb3027ae0ce3a9563d70e0ce2183b}
+      \strng{bibnamehash}{3a012138bd52ae55c9cfb50511987558}
+      \strng{authorbibnamehash}{3a012138bd52ae55c9cfb50511987558}
+      \strng{authornamehash}{3a012138bd52ae55c9cfb50511987558}
+      \strng{authorfullhash}{815eb3027ae0ce3a9563d70e0ce2183b}
+      \strng{authorfullhashraw}{815eb3027ae0ce3a9563d70e0ce2183b}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Circuits and Systems for Video Technology}
+      \field{number}{11}
+      \field{title}{PSCC-Net: Progressive Spatio-Channel Correlation Network for Image Manipulation Detection and Localization}
+      \field{volume}{32}
+      \field{year}{2022}
+      \field{pages}{7505\bibrangedash 7517}
+      \range{pages}{13}
+    \endentry
+    \entry{qu2026textshieldr1}{misc}{}{}
+      \name{author}{6}{}{%
+        {{hash=5d8b85be7349b81852c93775b20ea713}{%
+           family={Qu},
+           familyi={Q\bibinitperiod},
+           given={Chenfan},
+           giveni={C\bibinitperiod}}}%
+        {{hash=9232a0f25f7b61dd1b23e3fedf1e3334}{%
+           family={Zhong},
+           familyi={Z\bibinitperiod},
+           given={Yiwu},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=fd903bc507de58459375d974764ab4ea}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Jian},
+           giveni={J\bibinitperiod}}}%
+        {{hash=d951309f8eb8f74f9a8c45ccd8dae067}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Xuekang},
+           giveni={X\bibinitperiod}}}%
+        {{hash=7d0843a7cc6eced5e27b853483b7e318}{%
+           family={Yu},
+           familyi={Y\bibinitperiod},
+           given={Bohan},
+           giveni={B\bibinitperiod}}}%
+        {{hash=13b7cf344c5e6e3720ba8de1d82b41d9}{%
+           family={Jin},
+           familyi={J\bibinitperiod},
+           given={Lianwen},
+           giveni={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{815582b03c82f3e9b80cb46e0bc41762}
+      \strng{fullhash}{7c63dd16942cc429b23b574a8c1ecebb}
+      \strng{fullhashraw}{7c63dd16942cc429b23b574a8c1ecebb}
+      \strng{bibnamehash}{815582b03c82f3e9b80cb46e0bc41762}
+      \strng{authorbibnamehash}{815582b03c82f3e9b80cb46e0bc41762}
+      \strng{authornamehash}{815582b03c82f3e9b80cb46e0bc41762}
+      \strng{authorfullhash}{7c63dd16942cc429b23b574a8c1ecebb}
+      \strng{authorfullhashraw}{7c63dd16942cc429b23b574a8c1ecebb}
+      \field{extraname}{1}
+      \field{sortinit}{Q}
+      \field{sortinithash}{ce69a400a872ddd02ee7fdb3b38c6abd}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{cs.CV}
+      \field{eprinttype}{arXiv}
+      \field{title}{TextShield-R1: Reinforced Reasoning for Tampered Text Detection}
+      \field{year}{2026}
+      \verb{eprint}
+      \verb 2602.19828
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/2602.19828
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/2602.19828
+      \endverb
+    \endentry
+    \entry{qu2023towards}{inproceedings}{}{}
+      \name{author}{7}{}{%
+        {{hash=5d8b85be7349b81852c93775b20ea713}{%
+           family={Qu},
+           familyi={Q\bibinitperiod},
+           given={Chenfan},
+           giveni={C\bibinitperiod}}}%
+        {{hash=d0730be45fb8513e95a299157a195bc6}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Chongyu},
+           giveni={C\bibinitperiod}}}%
+        {{hash=28771f5499dd0b1dd7885d617fd600dd}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Yuliang},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=d9b4bbfba4c2d46626ad8c2ab89cbc74}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Xinhong},
+           giveni={X\bibinitperiod}}}%
+        {{hash=a1f15698f6b26d75d2315b6d561ad092}{%
+           family={Peng},
+           familyi={P\bibinitperiod},
+           given={Dezhi},
+           giveni={D\bibinitperiod}}}%
+        {{hash=8ea5ecf5c7141a124a90a6a21c955b9b}{%
+           family={Guo},
+           familyi={G\bibinitperiod},
+           given={Fengjun},
+           giveni={F\bibinitperiod}}}%
+        {{hash=13b7cf344c5e6e3720ba8de1d82b41d9}{%
+           family={Jin},
+           familyi={J\bibinitperiod},
+           given={Lianwen},
+           giveni={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{815582b03c82f3e9b80cb46e0bc41762}
+      \strng{fullhash}{ec6121078bae9233748aadd6c91747d9}
+      \strng{fullhashraw}{ec6121078bae9233748aadd6c91747d9}
+      \strng{bibnamehash}{815582b03c82f3e9b80cb46e0bc41762}
+      \strng{authorbibnamehash}{815582b03c82f3e9b80cb46e0bc41762}
+      \strng{authornamehash}{815582b03c82f3e9b80cb46e0bc41762}
+      \strng{authorfullhash}{ec6121078bae9233748aadd6c91747d9}
+      \strng{authorfullhashraw}{ec6121078bae9233748aadd6c91747d9}
+      \field{extraname}{2}
+      \field{sortinit}{Q}
+      \field{sortinithash}{ce69a400a872ddd02ee7fdb3b38c6abd}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}
+      \field{title}{Towards Robust Tampered Text Detection in Document Image: New Dataset and New Solution}
+      \field{year}{2023}
+      \field{pages}{5937\bibrangedash 5946}
+      \range{pages}{10}
+    \endentry
+    \entry{roy2018concurrent}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=c01ae0b8d876f2aa68d4ab7787da2e48}{%
+           family={Roy},
+           familyi={R\bibinitperiod},
+           given={Abhijit\bibnamedelima Guha},
+           giveni={A\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+        {{hash=c107bbd317cd780c2aa7006dbe61d83f}{%
+           family={Navab},
+           familyi={N\bibinitperiod},
+           given={Nassir},
+           giveni={N\bibinitperiod}}}%
+        {{hash=955dfd050013b01025a73a063bc8bec5}{%
+           family={Wachinger},
+           familyi={W\bibinitperiod},
+           given={Christian},
+           giveni={C\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{7c9681057e92d0e14a9960240652a388}
+      \strng{fullhash}{7c9681057e92d0e14a9960240652a388}
+      \strng{fullhashraw}{7c9681057e92d0e14a9960240652a388}
+      \strng{bibnamehash}{7c9681057e92d0e14a9960240652a388}
+      \strng{authorbibnamehash}{7c9681057e92d0e14a9960240652a388}
+      \strng{authornamehash}{7c9681057e92d0e14a9960240652a388}
+      \strng{authorfullhash}{7c9681057e92d0e14a9960240652a388}
+      \strng{authorfullhashraw}{7c9681057e92d0e14a9960240652a388}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Medical Image Computing and Computer Assisted Intervention (MICCAI)}
+      \field{title}{Concurrent Spatial and Channel ‘Squeeze \& Excitation’in Fully Convolutional Networks}
+      \field{year}{2018}
+      \field{pages}{421\bibrangedash 429}
+      \range{pages}{9}
+    \endentry
+    \entry{tan2019efficientnet}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=1e7d6abb8225099acc71f672b9ec336e}{%
+           family={Tan},
+           familyi={T\bibinitperiod},
+           given={Mingxing},
+           giveni={M\bibinitperiod}}}%
+        {{hash=841a83a4bb5e622d6e1bde4818879016}{%
+           family={Le},
+           familyi={L\bibinitperiod},
+           given={Quoc},
+           giveni={Q\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {PMLR}%
+      }
+      \strng{namehash}{3c6ed03914c0610af0050fb8a809b599}
+      \strng{fullhash}{3c6ed03914c0610af0050fb8a809b599}
+      \strng{fullhashraw}{3c6ed03914c0610af0050fb8a809b599}
+      \strng{bibnamehash}{3c6ed03914c0610af0050fb8a809b599}
+      \strng{authorbibnamehash}{3c6ed03914c0610af0050fb8a809b599}
+      \strng{authornamehash}{3c6ed03914c0610af0050fb8a809b599}
+      \strng{authorfullhash}{3c6ed03914c0610af0050fb8a809b599}
+      \strng{authorfullhashraw}{3c6ed03914c0610af0050fb8a809b599}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{International Conference on Machine Learning (ICML)}
+      \field{title}{EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks}
+      \field{year}{2019}
+      \field{pages}{6105\bibrangedash 6114}
+      \range{pages}{10}
+    \endentry
+    \entry{wang2022detecting}{inproceedings}{}{}
+      \name{author}{6}{}{%
+        {{hash=cb985339b0ef39a178386dd04b6e9913}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Yuxin},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=140588c1144487c1f40ffecd46297993}{%
+           family={Xie},
+           familyi={X\bibinitperiod},
+           given={Hongtao},
+           giveni={H\bibinitperiod}}}%
+        {{hash=cfe70f82ebf42f19001ebabb55f7bf39}{%
+           family={Xing},
+           familyi={X\bibinitperiod},
+           given={Mengting},
+           giveni={M\bibinitperiod}}}%
+        {{hash=49a19e08791a3dc09c932ff975949361}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Jing},
+           giveni={J\bibinitperiod}}}%
+        {{hash=af84d17bd2da65d1fac584e67bd1c3ae}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Shenggao},
+           giveni={S\bibinitperiod}}}%
+        {{hash=b20f786926022139bb630b378300fe36}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Yongdong},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{aee46849b716d6ece0980a781ab7da19}
+      \strng{fullhash}{a3a9bda320823d97aeb12db58a1f2148}
+      \strng{fullhashraw}{a3a9bda320823d97aeb12db58a1f2148}
+      \strng{bibnamehash}{aee46849b716d6ece0980a781ab7da19}
+      \strng{authorbibnamehash}{aee46849b716d6ece0980a781ab7da19}
+      \strng{authornamehash}{aee46849b716d6ece0980a781ab7da19}
+      \strng{authorfullhash}{a3a9bda320823d97aeb12db58a1f2148}
+      \strng{authorfullhashraw}{a3a9bda320823d97aeb12db58a1f2148}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{European Conference on Computer Vision (ECCV)}
+      \field{title}{Detecting Tampered Scene Text in the Wild}
+      \field{year}{2022}
+      \field{pages}{215\bibrangedash 232}
+      \range{pages}{18}
+    \endentry
+    \entry{wu2019mantranet}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=5054d8715f6746af9ed28c566f168046}{%
+           family={Wu},
+           familyi={W\bibinitperiod},
+           given={Yue},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=0f14cb52d0e3018d51da2705a6c4682c}{%
+           family={AbdAlmageed},
+           familyi={A\bibinitperiod},
+           given={Wael},
+           giveni={W\bibinitperiod}}}%
+        {{hash=38c4f7b90b84653663b3fefa828db23f}{%
+           family={Natarajan},
+           familyi={N\bibinitperiod},
+           given={Premkumar},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{0250bea2086f3d150af034e576de06fa}
+      \strng{fullhash}{0250bea2086f3d150af034e576de06fa}
+      \strng{fullhashraw}{0250bea2086f3d150af034e576de06fa}
+      \strng{bibnamehash}{0250bea2086f3d150af034e576de06fa}
+      \strng{authorbibnamehash}{0250bea2086f3d150af034e576de06fa}
+      \strng{authornamehash}{0250bea2086f3d150af034e576de06fa}
+      \strng{authorfullhash}{0250bea2086f3d150af034e576de06fa}
+      \strng{authorfullhashraw}{0250bea2086f3d150af034e576de06fa}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}
+      \field{title}{ManTra-Net: Manipulation Tracing Network for Detection and Localization of Image Forgeries With Anomalous Features}
+      \field{year}{2019}
+      \field{pages}{9543\bibrangedash 9552}
+      \range{pages}{10}
+    \endentry
+    \entry{zhou2018learning}{inproceedings}{}{}
+      \name{author}{4}{}{%
+        {{hash=a5a7e1da5f8e899211f04d84a59d0dd6}{%
+           family={Zhou},
+           familyi={Z\bibinitperiod},
+           given={Peng},
+           giveni={P\bibinitperiod}}}%
+        {{hash=b2ea8715e380239945f6f822d112db19}{%
+           family={Han},
+           familyi={H\bibinitperiod},
+           given={Xintong},
+           giveni={X\bibinitperiod}}}%
+        {{hash=78075dc8b429fdb5a9a30b72710b5844}{%
+           family={Morariu},
+           familyi={M\bibinitperiod},
+           given={Vlad\bibnamedelima I.},
+           giveni={V\bibinitperiod\bibinitdelim I\bibinitperiod}}}%
+        {{hash=dcd7f4d5fae52e84cdfcfb7809b2d5a2}{%
+           family={Davis},
+           familyi={D\bibinitperiod},
+           given={Larry\bibnamedelima S.},
+           giveni={L\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+      }
+      \strng{namehash}{9fbff7abf92e9cfb0e0e6d32f2305b9a}
+      \strng{fullhash}{293fc54a1588dcb1f48c16d1f2cead91}
+      \strng{fullhashraw}{293fc54a1588dcb1f48c16d1f2cead91}
+      \strng{bibnamehash}{9fbff7abf92e9cfb0e0e6d32f2305b9a}
+      \strng{authorbibnamehash}{9fbff7abf92e9cfb0e0e6d32f2305b9a}
+      \strng{authornamehash}{9fbff7abf92e9cfb0e0e6d32f2305b9a}
+      \strng{authorfullhash}{293fc54a1588dcb1f48c16d1f2cead91}
+      \strng{authorfullhashraw}{293fc54a1588dcb1f48c16d1f2cead91}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}
+      \field{title}{Learning Rich Features for Image Manipulation Detection}
+      \field{year}{2018}
+      \field{pages}{1053\bibrangedash 1061}
+      \range{pages}{9}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

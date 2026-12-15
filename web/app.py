@@ -69,16 +69,12 @@ def health() -> dict:
 
 @app.get("/api/samples")
 def list_samples() -> dict:
-    """Return up to 6 test images from Minh-TFR for one-click trying."""
+    """Return curated test images from TFR for one-click trying."""
     if not SAMPLES_DIR.exists():
         return {"samples": []}
 
-    allowed_exts = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
-    files = sorted(
-        p.name
-        for p in SAMPLES_DIR.iterdir()
-        if p.is_file() and p.suffix.lower() in allowed_exts
-    )[:6]
+    curated_names = ["1.jpg", "10.jpg", "10010.jpg", "10024.jpg"]
+    files = [name for name in curated_names if (SAMPLES_DIR / name).is_file()]
     return {
         "samples": [
             {"name": name, "url": f"/api/samples/{name}"}

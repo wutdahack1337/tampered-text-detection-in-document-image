@@ -1,11 +1,33 @@
-﻿\section{CHƯƠNG 3. KIỂM THỬ VÀ ĐÁNH GIÁ}
+\section{CHƯƠNG 3. KIỂM THỬ VÀ ĐÁNH GIÁ}
 \vspace{0.5cm}
 \setlength{\fboxrule}{1pt} 
 \setlength{\fboxsep}{0pt}  
 
-\subsection{1. Môi trường thực nghiệm và Thiết lập huấn luyện}
+\subsection{1. Giao diện sản phẩm Web Demo}
+\indent\indent Nhằm kiểm chứng tính khả thi khi triển khai thực tế và hỗ trợ người dùng tương tác trực quan với mô hình \textbf{LightweightDTD}, hệ thống đã được đóng gói thành ứng dụng web cục bộ chạy trên nền tảng \textbf{FastAPI + PyTorch}. Giao diện chính của ứng dụng được thiết kế theo mô hình trang đơn (Single Page Application), tích hợp đầy đủ quy trình từ nạp ảnh, điều chỉnh ngưỡng đến hiển thị kết quả đa nhiệm.
 
-\subsubsection{1.1. Cấu hình phần cứng và phần mềm}
+\textbf{Khu vực nhập liệu và điều khiển suy luận:} Hình \ref{fig:web_home_1} minh họa giao diện trang chủ khi khởi chạy máy chủ thành công. Thanh trạng thái phía trên xác nhận mô hình đã nạp checkpoint \texttt{best\_model\_multi\_label.pth} ($\text{Val Dice} = 0.6065$) trên thiết bị \textbf{CUDA} với kích thước đầu vào chuẩn $588 \times 588$. Người dùng có thể kéo-thả tệp ảnh, chọn tệp từ máy tính, dán nhanh từ clipboard (\texttt{Ctrl+V}), hoặc bấm chọn trực tiếp các ảnh mẫu từ tập kiểm thử \textbf{TFR TestSet} (\texttt{1.jpg}, \texttt{10.jpg}, \texttt{10010.jpg}, \texttt{10024.jpg}), đồng thời điều chỉnh thanh trượt \textit{Threshold} trong khoảng $[0.05, 0.95]$ (mặc định $0.50$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/part-02/chap-03/sec-01/TrangChu-1.png}
+    \caption{Giao diện trang chủ Web Demo LightweightDTD: Thanh trạng thái mô hình, khu vực kéo-thả ảnh, thanh trượt ngưỡng và danh sách ảnh mẫu TFR TestSet}
+    \label{fig:web_home_1}
+\end{figure}
+
+\textbf{Khu vực hiển thị kết quả đa nhiệm:} Sau khi người dùng chọn ảnh và kích hoạt phân tích, hệ thống trả về kết quả trực quan như minh họa tại Hình \ref{fig:web_home_2}. Phía trên là 4 thẻ thống kê định lượng gồm tỷ lệ diện tích nghi vấn ($0.32\%$), số pixel nghi vấn ($1{,}114 / 345{,}744$), kích thước ảnh chuẩn hóa ($588 \times 588$) và thời gian suy luận thực tế ($1568.9\text{ ms}$). Tiếp theo là 4 khung hình đối chiếu song song: ảnh đầu vào, lớp phủ vùng nghi vấn màu đỏ (\textit{Overlay}), bản đồ nhiệt xác suất (\textit{Heatmap}) và mặt nạ nhị phân (\textit{Binary Mask}), kèm nút tải xuống PNG và tính năng bấm phóng to. Phía dưới cùng là bảng phân loại 6 dạng dấu vết làm giả theo xác suất giảm dần, làm nổi bật nhóm \textbf{Top-3} và các nhãn vượt ngưỡng $0.50$ gồm \textit{lack\_of\_integration} ($95.31\%$), \textit{unnatural\_texture} ($90.62\%$) và \textit{inconsistent\_font} ($81.43\%$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/part-02/chap-03/sec-01/TrangChu-2.png}
+    \caption{Giao diện hiển thị kết quả phân tích trên Web Demo: Các chỉ số định lượng, 4 khung hình phân đoạn trực quan và biểu đồ xác suất 6 đặc trưng pháp y}
+    \label{fig:web_home_2}
+\end{figure}
+
+\clearpage
+\subsection{2. Môi trường thực nghiệm và Thiết lập huấn luyện}
+
+\subsubsection{2.1. Cấu hình phần cứng và phần mềm}
 \indent\indent Toàn bộ quá trình thực nghiệm, huấn luyện mô hình và kiểm thử được triển khai trong notebook PyTorch có cố định seed 1337. Tuy nhiên, notebook chỉ xác nhận thiết bị CUDA khả dụng mà không ghi lại model GPU, CPU, RAM hoặc phiên bản thư viện cụ thể tại thời điểm chạy. Vì vậy, các thông tin phần cứng dưới đây được giới hạn ở những gì log thực nghiệm xác nhận; không suy diễn cấu hình chi tiết để bảo đảm khả năng tái lập trung thực:
 \begin{table}[H]
     \centering
@@ -30,7 +52,7 @@
     \end{tabular}
 \end{table}
 
-\subsubsection{1.2. Chiến lược huấn luyện và Tối ưu hóa siêu tham số}
+\subsubsection{2.2. Chiến lược huấn luyện và Tối ưu hóa siêu tham số}
 \indent\indent Để mô hình hội tụ ổn định, bảo toàn các đặc trưng tiền huấn luyện của ImageNet và tối ưu hóa bộ nhớ GPU, các chiến lược huấn luyện sau được thiết lập:
 \begin{itemize}[label={--}, itemsep=2pt]
     \item \textbf{Tối ưu hóa phân tầng tốc độ học (Differential Learning Rates):} Sử dụng thuật toán tối ưu AdamW với phân tầng tốc độ học:
@@ -52,9 +74,9 @@ BCEWithLogitsLoss cho nhánh phân loại áp dụng độc lập trên sáu đ�
     \item \textbf{Hàm mất mát đa nhiệm (MultiTaskTamperLoss):} Tối ưu hóa đồng thời tổn thất phân đoạn ($\text{BCE} + 1.0 \times \text{Dice}$) và tổn thất phân loại đa nhãn ($\text{BCEWithLogits}$) với trọng số $\lambda_{\text{cls}} = 1.0$. Checkpoint tốt nhất được lưu trữ tại Epoch 19 khi đạt $\text{Val Dice} = 0.6065$, $\text{Val Macro-F1} = 0.6464$ và $\text{Val mAP} = 0.6778$.
 \end{itemize}
 
-\subsection{2. Kết quả thực nghiệm và Đánh giá}
+\subsection{3. Kết quả thực nghiệm và Đánh giá}
 
-\subsubsection{2.1. Kết quả định lượng trên tập kiểm thử TFR TestSet}
+\subsubsection{3.1. Kết quả định lượng trên tập kiểm thử TFR TestSet}
 \indent\indent Sau khi kết thúc quá trình huấn luyện, mô hình được tải lại từ checkpoint tối ưu \texttt{best\_model\_multi\_label.pth} và đánh giá toàn diện trên toàn bộ \textbf{TFR TestSet} gồm chính xác 2,000 ảnh tài liệu độc lập (tương ứng 500 batches kiểm thử, ngưỡng nhị phân $threshold = 0.5$).
 
 \textbf{A. Kết quả phân đoạn điểm ảnh (Pixel-level Segmentation):}
@@ -118,8 +140,6 @@ Hình \ref{fig:seg_dist} cho thấy trung vị Dice đạt 0.917 trong khi trung
         \hline
         \textbf{Mean Average Precision (mAP / PR-AUC)} & \textbf{0.6102} & \textbf{61.02\%} \\
         \hline
-        \textbf{Top-3 Class Hit Rate (Auxiliary)} & \textbf{0.9845} & \textbf{98.45\%} \\
-        \hline
         \textbf{Exact Match Ratio (Subset Accuracy)} & \textbf{0.2705} & 27.05\% \\
         \hline
         \textbf{Hamming Loss (Càng nhỏ càng tốt)} & \textbf{0.1942} & Sai số: 19.42\% \\
@@ -134,7 +154,7 @@ Hình \ref{fig:seg_dist} cho thấy trung vị Dice đạt 0.917 trong khi trung
     \label{tab:cls_report}
     \vspace{0.2cm}
     \renewcommand{\arraystretch}{1.2}
-    \begin{tabular}{|m{5.5cm}|m{2cm}|m{2cm}|m{2cm}|m{2.5cm}|}
+    \begin{tabular}{|m{4.8cm}|m{1.8cm}|m{1.8cm}|m{1.8cm}|m{2.3cm}|}
         \hline
         \textbf{Lớp đặc trưng (Artifact Class)} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{Số mẫu (Support)} \\
         \hline
@@ -174,7 +194,7 @@ Bên cạnh các giá trị tại ngưỡng cố định $0.50$, Hình \ref{fig:
 Đường cong PR cho thấy các dấu vết thị giác -- tần số đặc trưng như \textit{edge\_artifacts} ($\text{AP} = 86.87\%$) và \textit{lack\_of\_integration} ($\text{AP} = 86.10\%$) duy trì Precision cao ổn định trên phần lớn dải Recall, theo sau là \textit{unnatural\_texture} ($71.79\%$) và \textit{inconsistent\_font} ($60.47\%$). Trong khi đó, hai nhãn phụ thuộc ngữ cảnh toàn trang hoặc ngữ nghĩa (\textit{inconsistent\_alignment} $44.83\%$ và \textit{text\_incoherence} $16.22\%$) có độ dốc Precision giảm sớm hơn, tạo khoảng cách rõ rệt trên biểu đồ.
 
 \clearpage
-\subsubsection{2.2. Trực quan hóa kết quả dự đoán suy luận (Inference Visualization)}
+\subsubsection{3.2. Trực quan hóa kết quả dự đoán suy luận (Inference Visualization)}
 \indent\indent Trong môi trường triển khai thực tế, mô hình cung cấp giao diện suy luận đồng thời \texttt{model.predict(image, threshold=0.5, top\_k=3)} trả về mặt nạ phân đoạn nhị phân, bản đồ xác suất làm giả (Probability Heatmap) và danh sách top 3 nhãn vi mô có độ tin cậy cao nhất.
 
 Dưới đây là kết quả suy luận thực tế từ checkpoint trên một ảnh tài liệu kiểm thử mẫu (\texttt{10043.jpg}):
@@ -240,7 +260,7 @@ Hình \ref{fig:challenging_cases} chỉ ra hai dạng hạn chế điển hình:
 
 \clearpage
 
-\subsection{3. Thảo luận và Đánh giá chuyên sâu}
+\subsection{4. Thảo luận và Đánh giá chuyên sâu}
 
 \indent\indent Từ các kết quả thực nghiệm thu được, một số nhận định khoa học quan trọng được rút ra:\vspace{0.3cm}
 
@@ -250,7 +270,7 @@ Chỉ số IoU đạt tới \textbf{71.78\%} cùng Micro Precision đạt \textb
 \textbf{2. Động lực học của bài toán phân loại đa nhãn (Multi-Label F1 Dynamics):}
 Quan sát Bảng \ref{tab:cls_report}, có thể phân loại năng lực nhận diện của mô hình thành hai nhóm rõ rệt:
 \begin{itemize}[label={--}, itemsep=2pt]
-    \item \textbf{Nhóm thuộc tính đạt F1-Score rất cao (74\% -- 92\%):} Bao gồm \textit{lack\_of\_integration} (F1 = 0.92, Recall = 100\%), \textit{edge\_artifacts} (F1 = 0.83, Recall = 88\%), \textit{unnatural\_texture} (F1 = 0.81, Recall = 96\%) và \textit{inconsistent\_font} (F1 = 0.74, Recall = 95\%). Đây là các đặc trưng biểu hiện trực tiếp qua gradient biên viền và phổ tần số cục bộ mà EfficientNet và BlockDCT có thể trích xuất xuất sắc.
+    \item \textbf{Nhóm thuộc tính đạt F1-Score rất cao (74\% -- 92\%):} Bao gồm \textit{lack\_of\_\allowbreak integration} (F1 = 0.92, Recall = 100\%), \textit{edge\_artifacts} (F1 = 0.83, Recall = 88\%), \textit{unnatural\_texture} (F1 = 0.81, Recall = 96\%) và \textit{inconsistent\_font} (F1 = 0.74, Recall = 95\%). Đây là các đặc trưng biểu hiện trực tiếp qua gradient biên viền và phổ tần số cục bộ mà EfficientNet và BlockDCT có thể trích xuất xuất sắc.
     \item \textbf{Nhóm thuộc tính gặp thách thức bởi sự mất cân bằng dữ liệu (Class Imbalance):}
     \begin{itemize}[label={+}, itemsep=1pt]
         \item Nhãn \textit{text\_incoherence} có chỉ số F1 = 0.00 trên ngưỡng cố định $0.5$. Nguyên nhân chính là do sự mất cân bằng cực độ của tập dữ liệu: trong 9,290 mẫu huấn luyện, chỉ có 526 mẫu (5.7\%) chứa nhãn này, và trong tập kiểm thử chỉ có 116 mẫu. Hơn nữa, việc phát hiện tính phi ngữ nghĩa văn bản đòi hỏi năng lực hiểu ngôn ngữ tự nhiên (NLP) ở cấp độ câu, vượt ra ngoài phạm vi biểu diễn của một bộ trích xuất đặc trưng thuần thị giác.
@@ -269,9 +289,9 @@ Quan sát Bảng \ref{tab:cls_report}, có thể phân loại năng lực nhận
 
 Phân tích ngưỡng trong Hình \ref{fig:cls_thr} là phân tích hậu nghiệm trên điểm số của chính TFR TestSet. Do các ngưỡng $t^*$ được chọn bằng cách tối đa hóa F1 trên tập này, Macro F1 69.9\% (so với 58.6\% tại ngưỡng chung 0.5) mô tả khả năng điều chỉnh trên tập đã quan sát, không phải ước lượng không thiên lệch cho dữ liệu mới. Mức tăng ở \textit{inconsistent\_alignment} (F1 từ 0.212 lên 0.582 tại 0.20) và \textit{text\_incoherence} (từ 0 lên 0.278 tại 0.05) gợi ý rằng điểm số của hai nhãn này thường thấp hơn ngưỡng mặc định, nhưng không chứng minh hiệu quả sẽ giữ nguyên trên tài liệu chưa thấy. Để dùng ngưỡng tối ưu như kết quả chính, cần chọn ngưỡng bằng validation, cố định trước khi đánh giá test, rồi báo cáo test một lần. Vì vậy, phân tích hiện tại nên được xem là chẩn đoán gợi ý cho thí nghiệm tiếp theo.\vspace{0.3cm}
 
-\textbf{3. Giá trị thực tiễn của Top-3 Hit Rate (98.45\%) và Hamming Loss (0.1942):}
-Mặc dù bị ảnh hưởng bởi hiện tượng mất cân bằng lớp ở ngưỡng nhị phân $0.5$, chỉ số \textbf{Top-3 Class Hit Rate đạt tới 98.45\%} và \textbf{mAP đạt 61.02\%}. Top-3 Hit Rate 98.45\% được tính trên các ảnh có ít nhất một nhãn dương tính; các ảnh không có nhãn dương tính bị loại khỏi mẫu số. Chỉ số này cho biết tối thiểu một nhãn đúng xuất hiện trong ba vị trí đứng đầu, chứ không đo số nhãn đúng trong Top-3, độ chính xác của toàn bộ ba gợi ý hay khả năng đưa ra quyết định tự động. Vì vậy, nó phù hợp hơn với vai trò gợi ý để người dùng xem xét. mAP 61.02\% đánh giá xếp hạng trên toàn dải ngưỡng và Hamming Loss 0.1942 đo tỷ lệ nhãn sai trung bình tại ngưỡng 0.5; hai chỉ số này bổ sung góc nhìn khác nhau và không nên diễn giải Hamming Loss là bằng chứng về độ ổn định qua các tập dữ liệu.
+\textbf{3. Ý nghĩa của mAP (61.02\%) và Hamming Loss (0.1942):}
+Mặc dù bị ảnh hưởng bởi hiện tượng mất cân bằng lớp ở ngưỡng nhị phân $0.5$, chỉ số \textbf{mAP đạt 61.02\%} và \textbf{Hamming Loss đạt 0.1942}. Trong đó, mAP 61.02\% đánh giá chất lượng xếp hạng xác suất trên toàn dải ngưỡng và Hamming Loss 0.1942 đo tỷ lệ nhãn sai trung bình tại ngưỡng 0.5; hai chỉ số này bổ sung góc nhìn khác nhau và không nên diễn giải Hamming Loss là bằng chứng về độ ổn định qua các tập dữ liệu.
 
-Các kết quả theo lớp làm rõ đánh đổi giữa bỏ sót và báo động giả. \textit{lack\_of\_integration} đạt Recall 1.00 nhưng Precision 0.85, tức mô hình tìm được gần như toàn bộ nhãn dương tính trong test nhưng vẫn có dự đoán dương tính sai. \textit{inconsistent\_font} và \textit{unnatural\_texture} cũng có Recall cao (0.95 và 0.96), trong khi \textit{inconsistent\_alignment} chỉ đạt Recall 0.15; với \textit{text\_incoherence}, Precision, Recall và F1 đều bằng 0 tại ngưỡng 0.5. Điều này cho thấy điểm yếu không chỉ là số lượng mẫu hiếm: một số dấu hiệu cũng khó nhận diện từ biểu diễn ảnh thu nhỏ, và cần được đánh giá thêm bằng hiệu chỉnh ngưỡng trên validation cùng thử nghiệm ngoài miền.
+Các kết quả theo lớp làm rõ đánh đổi giữa bỏ sót và báo động giả. \textit{lack\_of\_\allowbreak integration} đạt Recall 1.00 nhưng Precision 0.85, tức mô hình tìm được gần như toàn bộ nhãn dương tính trong test nhưng vẫn có dự đoán dương tính sai. \textit{inconsistent\_font} và \textit{unnatural\_texture} cũng có Recall cao (0.95 và 0.96), trong khi \textit{inconsistent\_alignment} chỉ đạt Recall 0.15; với \textit{text\_incoherence}, Precision, Recall và F1 đều bằng 0 tại ngưỡng 0.5. Điều này cho thấy điểm yếu không chỉ là số lượng mẫu hiếm: một số dấu hiệu cũng khó nhận diện từ biểu diễn ảnh thu nhỏ, và cần được đánh giá thêm bằng hiệu chỉnh ngưỡng trên validation cùng thử nghiệm ngoài miền.
 
 
