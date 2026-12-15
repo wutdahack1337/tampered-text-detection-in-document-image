@@ -23,7 +23,7 @@ Các hình thức làm giả văn bản phổ biến trong tài liệu bao gồm
     \item \textbf{Text incoherence:} Nội dung văn bản bị vô nghĩa, mâu thuẫn ngữ nghĩa hoặc sai lệch logic với phần còn lại của văn bản.
 \end{itemize}\vspace{0.2cm}
 
-Một hệ thống giám định toàn diện cần đáp ứng đồng thời hai nhiệm vụ theo cơ chế học đa nhiệm (Multi-task Learning): (1) \textbf{Phân đoạn mức điểm ảnh} trả về mặt nạ nhị phân chính xác vị trí vùng chữ bị can thiệp; và (2) \textbf{Phân loại thuộc tính giả mạo đa nhãn} dự đoán xác suất cho 6 đặc trưng vi mô nhằm cung cấp căn cứ giải thích trực quan. Mô hình đề xuất \textbf{LightweightDTD} (được lấy cảm hứng từ mô hình DTD của Qu và cộng sự \cite{qu2023towards}) được thiết kế để giải quyết đồng thời hai nhiệm vụ này trên một mạng chia sẻ đặc trưng duy nhất.
+Một hệ thống giám định toàn diện cần đáp ứng đồng thời hai nhiệm vụ theo cơ chế học đa nhiệm (Multi-task Learning): (1) \textbf{Phân đoạn mức điểm ảnh} trả về mặt nạ nhị phân chính xác vị trí vùng chữ bị can thiệp; và (2) \textbf{Phân loại thuộc tính giả mạo đa nhãn} dự đoán xác suất cho 6 đặc trưng vi mô nhằm cung cấp căn cứ giải thích trực quan. Mô hình đề xuất \textbf{LightweightDTD} được thiết kế để giải quyết đồng thời hai nhiệm vụ này trên một mạng chia sẻ đặc trưng duy nhất.
 
 \subsubsection{1.2. Ứng dụng Web hỗ trợ giám định tài liệu}
 \indent\indent Nhằm chứng minh tính khả thi khi triển khai thực tế và hỗ trợ người dùng tương tác trực tiếp với mô hình học sâu, đề tài xây dựng ứng dụng web đơn trang (Single Page Application -- SPA) mang tên \textbf{LightweightDTD -- Phát hiện chữ giả mạo trong ảnh tài liệu}. Kiến trúc tổng quan của hệ thống web được minh họa tại Hình \ref{fig:web_arch}.

@@ -12,7 +12,7 @@
 
 Các phương pháp giám định truyền thống thường chỉ phân tích đơn lẻ miền không gian hoặc tần số và phụ thuộc nhiều vào ngưỡng thiết lập thủ công. Mặt khác, các nghiên cứu học sâu hiện đại thường sử dụng các mô hình cồng kềnh với hàng chục triệu tham số, hoặc chỉ giải quyết bài toán đơn lẻ (hoặc chỉ phân loại nhị phân thật/giả, hoặc chỉ phân đoạn mặt nạ). Việc thiếu một cơ chế đồng thời vừa định vị chính xác vị trí bị làm giả ở cấp độ pixel, vừa phân loại được bản chất hình thức giả mạo (như lệch font chữ, vết cắt viền, vân bề mặt lạ) là một rào cản lớn trong ứng dụng thực tiễn.\vspace{0.3cm}
 
-Trước những thách thức trên, đề tài này đề xuất kiến trúc học sâu đa nhiệm mang tên \textbf{LightweightDTD} (~4.15 triệu tham số), được lấy cảm hứng từ mô hình \textbf{DTD (Document Tampering Detector)} trong bài báo \textit{``Towards Robust Tampered Text Detection in Document Image: New Dataset and New Solution''} (CVPR 2023) của Qu và cộng sự \cite{qu2023towards}. Bằng cách tinh gọn và kết hợp backbone trích xuất đặc trưng không gian \textbf{EfficientNet-B0} với nhánh phân tích tần số khối \textbf{BlockDCT $8 \times 8$}, mô-đun chú ý \textbf{scSE} và bộ giải mã lặp đa góc nhìn \textbf{LiteMID} (cải tiến gọn nhẹ từ bộ giải mã MID của DTD), mô hình có thể đồng thời khoanh vùng chính xác điểm ảnh bị làm giả và phân loại đa nhãn 6 đặc trưng pháp y vi mô với độ chính xác cao và tốc độ suy luận vượt trội.
+Trước những thách thức trên, đề tài này đề xuất kiến trúc học sâu đa nhiệm mang tên \textbf{LightweightDTD} (~4.15 triệu tham số). Bằng cách kết hợp backbone trích xuất đặc trưng không gian \textbf{EfficientNet-B0} với nhánh phân tích tần số khối \textbf{BlockDCT $8 \times 8$}, mô-đun chú ý \textbf{scSE} và bộ giải mã lặp đa góc nhìn \textbf{LiteMID} (cải tiến gọn nhẹ từ bộ giải mã MID của DTD \cite{qu2023towards}), mô hình có thể đồng thời khoanh vùng chính xác điểm ảnh bị làm giả và phân loại đa nhãn 6 đặc trưng pháp y vi mô với độ chính xác cao và tốc độ suy luận vượt trội.
 
 \subsection{2. Những nghiên cứu liên quan}
 
@@ -78,7 +78,7 @@ Xây dựng và đánh giá mô hình học sâu đa nhiệm \textbf{Lightweight
 \textbf{Phạm vi nghiên cứu:}
 \begin{itemize}
     \item \textbf{Về dữ liệu:} Sử dụng tập dữ liệu TFR (được trích xuất từ tập chuẩn Text Forensics Reasoning -- TFR \cite{qu2026textshieldr1} và DTD-lightweight) gồm các mẫu ảnh tài liệu kèm mặt nạ ground-truth và nhãn phân loại 6 đặc trưng.
-    \item \textbf{Về mô hình:} Tập trung vào kiến trúc học sâu LightweightDTD (được lấy cảm hứng từ mô hình DTD \cite{qu2023towards}) với tổng tham số dưới 5 triệu tham số, tối ưu hóa cho tốc độ suy luận nhanh trên GPU/CPU.
+    \item \textbf{Về mô hình:} Tập trung vào kiến trúc học sâu LightweightDTD với tổng tham số dưới 5 triệu tham số, tối ưu hóa cho tốc độ suy luận nhanh trên GPU/CPU.
     \item \textbf{Về thực nghiệm:} Cài đặt trên môi trường PyTorch, đánh giá trên tập kiểm thử độc lập 2,000 mẫu (\texttt{TFR TestSet}).
 \end{itemize}
 

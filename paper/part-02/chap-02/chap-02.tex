@@ -4,7 +4,7 @@
 \subsection{1. Thiết kế kiến trúc mô hình LightweightDTD}
 
 \subsubsection{1.1. Tổng quan kiến trúc hai nhánh Không gian -- Tần số}
-\indent\indent Kiến trúc mô hình đề xuất \textbf{LightweightDTD} được thiết kế lấy cảm hứng từ mô hình \textbf{DTD (Document Tampering Detector)} trong bài báo \textit{``Towards Robust Tampered Text Detection in Document Image: New Dataset and New Solution''} (CVPR 2023) của Qu và cộng sự \cite{qu2023towards}. Kế thừa tư tưởng kết hợp hai nhánh không gian -- tần số cùng cơ chế giải mã lặp đa góc nhìn (MID) của DTD, LightweightDTD tinh gọn hóa cấu trúc bằng backbone \textbf{EfficientNet-B0}, thay thế phụ thuộc bảng lượng tử hóa JPEG bằng biến đổi \textbf{BlockDCT $8 \times 8$} trực chuẩn, thiết kế bộ giải mã nhẹ \textbf{LiteMID} và mở rộng thành bài toán học đa nhiệm (phân đoạn pixel song song phân loại 6 đặc trưng vi mô).\vspace{0.3cm}
+\indent\indent Kế thừa tư tưởng kết hợp hai nhánh không gian -- tần số cùng cơ chế giải mã lặp đa góc nhìn (MID) của mô hình \textbf{DTD} \cite{qu2023towards}, kiến trúc đề xuất \textbf{LightweightDTD} tinh gọn hóa cấu trúc bằng backbone \textbf{EfficientNet-B0}, thay thế phụ thuộc bảng lượng tử hóa JPEG bằng biến đổi \textbf{BlockDCT $8 \times 8$} trực chuẩn, thiết kế bộ giải mã nhẹ \textbf{LiteMID} và mở rộng thành bài toán học đa nhiệm (phân đoạn pixel song song phân loại 6 đặc trưng vi mô).\vspace{0.3cm}
 
 Với đầu vào là tensor ảnh RGB đã chuẩn hóa kích thước $X \in \mathbb{R}^{B \times 3 \times H \times W}$ (trong đó $H = W = 224$ khi huấn luyện/kiểm thử trên tập TFR và $588 \times 588$ khi suy luận trực tuyến), tổng thể mô hình gồm hai nhánh trích xuất đặc trưng chạy song song:\vspace{-0.1cm}
 \begin{enumerate}
