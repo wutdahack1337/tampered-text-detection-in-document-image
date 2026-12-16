@@ -2,17 +2,17 @@
 
 \subsection{1. Đặt vấn đề}
 
-\indent\indent Trong kỷ nguyên số hóa, các văn bản tài liệu đóng vai trò pháp lý then chốt trong mọi giao dịch tài chính, hành chính và thương mại. Sự phát triển vượt bậc của các phần mềm xử lý ảnh số đã mở đường cho các hành vi gian lận tài liệu ngày càng tinh vi, từ chỉnh sửa số tiền trên hóa đơn, ngày tháng trong hợp đồng đến việc giả mạo con dấu và chữ ký. Bằng mắt thường, người thẩm định rất khó phân biệt được sự sai khác giữa vùng văn bản gốc và vùng văn bản đã bị can thiệp.\vspace{0.3cm}
+\indent\indent Trong kỷ nguyên số hóa, các văn bản tài liệu đóng vai trò pháp lý then chốt trong mọi giao dịch tài chính, hành chính và thương mại. Sự phát triển vượt bậc của các phần mềm xử lý ảnh số đã mở đường cho các hành vi gian lận tài liệu ngày càng tinh vi, từ chỉnh sửa số tiền trên hóa đơn, ngày tháng trong hợp đồng đến việc giả mạo con dấu và chữ ký. Bằng mắt thường, người thẩm định rất khó phân biệt được sự sai khác giữa vùng văn bản gốc và vùng văn bản đã bị can thiệp.
 
-Đặc thù của hành vi làm giả chữ (tampered text) trong tài liệu là sự can thiệp cục bộ ở diện tích rất nhỏ nhưng để lại các dấu vết bất thường ở hai miền thông tin:\vspace{-0.1cm}
+Đặc thù của hành vi làm giả chữ (tampered text) trong tài liệu là sự can thiệp cục bộ ở diện tích rất nhỏ nhưng để lại các dấu vết bất thường ở hai miền thông tin:
 \begin{itemize}[label={--}, itemsep=1pt]
     \item \textbf{Miền không gian (Spatial Domain):} Xuất hiện các vết cắt biên viền (edge artifacts), độ nhòe do nội suy, sự lệch chuẩn về độ nghiêng hoặc sai khác về phông chữ (inconsistent font).
     \item \textbf{Miền tần số (Frequency Domain):} Các vùng chữ chỉnh sửa hoặc chèn ghép từ nguồn khác thường phá vỡ tính đồng nhất của mẫu nhiễu nén JPEG, tạo ra sự sai lệch đột ngột trong phổ tần số cao và hệ số lượng tử hóa.
 \end{itemize}
 
-Các phương pháp giám định truyền thống thường chỉ phân tích đơn lẻ miền không gian hoặc tần số và phụ thuộc nhiều vào ngưỡng thiết lập thủ công. Mặt khác, các nghiên cứu học sâu hiện đại thường sử dụng các mô hình cồng kềnh với hàng chục triệu tham số, hoặc chỉ giải quyết bài toán đơn lẻ (hoặc chỉ phân loại nhị phân thật/giả, hoặc chỉ phân đoạn mặt nạ). Việc thiếu một cơ chế đồng thời vừa định vị chính xác vị trí bị làm giả ở cấp độ pixel, vừa phân loại được bản chất hình thức giả mạo (như lệch font chữ, vết cắt viền, vân bề mặt lạ) là một rào cản lớn trong ứng dụng thực tiễn.\vspace{0.3cm}
+Các phương pháp giám định truyền thống thường chỉ phân tích đơn lẻ miền không gian hoặc tần số và phụ thuộc nhiều vào ngưỡng thiết lập thủ công. Mặt khác, các nghiên cứu học sâu hiện đại thường sử dụng các mô hình cồng kềnh với hàng chục triệu tham số, hoặc chỉ giải quyết bài toán đơn lẻ (hoặc chỉ phân loại nhị phân thật/giả, hoặc chỉ phân đoạn mặt nạ). Việc thiếu một cơ chế đồng thời vừa định vị chính xác vị trí bị làm giả ở cấp độ pixel, vừa phân loại được bản chất hình thức giả mạo (như lệch font chữ, vết cắt viền, vân bề mặt lạ) là một rào cản lớn trong ứng dụng thực tiễn.
 
-Trước những thách thức trên, đề tài này đề xuất kiến trúc học sâu đa nhiệm mang tên \textbf{LightweightDTD} (~4.15 triệu tham số). Bằng cách kết hợp backbone trích xuất đặc trưng không gian \textbf{EfficientNet-B0} với nhánh phân tích tần số khối \textbf{BlockDCT $8 \times 8$}, mô-đun chú ý \textbf{scSE} và bộ giải mã lặp đa góc nhìn \textbf{LiteMID} (cải tiến gọn nhẹ từ bộ giải mã MID của DTD \cite{qu2023towards}), mô hình có thể đồng thời khoanh vùng chính xác điểm ảnh bị làm giả và phân loại đa nhãn 6 đặc trưng pháp y vi mô với độ chính xác cao và tốc độ suy luận vượt trội.
+Trước những thách thức trên, đề tài này đề xuất kiến trúc học sâu đa nhiệm mang tên \textbf{LightweightDTD} (khoảng 4.16 triệu tham số). Bằng cách kết hợp backbone trích xuất đặc trưng không gian \textbf{EfficientNet-B0} với nhánh phân tích tần số khối \textbf{BlockDCT $8 \times 8$}, mô-đun chú ý \textbf{scSE} và bộ giải mã lặp đa góc nhìn \textbf{LiteMID} (cải tiến gọn nhẹ từ bộ giải mã MID của DTD \cite{qu2023towards}), mô hình có thể đồng thời khoanh vùng chính xác điểm ảnh bị làm giả và phân loại đa nhãn 6 đặc trưng pháp y vi mô với độ chính xác và hiệu năng tính toán cân bằng.
 
 \subsection{2. Những nghiên cứu liên quan}
 
@@ -40,7 +40,7 @@ Mặc dù đạt độ chính xác vượt trội, kiến trúc DTD nguyên bả
 
 \textbf{d) Các kỹ thuật mạng gọn nhẹ, trích xuất miền tần số và cơ chế chú ý:}
 
-Để đưa các mô hình pháp y tài liệu lên thiết bị biên hoặc hệ thống kiểm duyệt thời gian thực, việc tối ưu hóa kiến trúc mạng đóng vai trò then chốt. Howard và cộng sự \cite{howard2017mobilenetsefficientconvolutionalneural} tiên phong ứng dụng tích chập tách biệt chiều sâu (\textit{Depthwise Separable Convolution}) trong họ mạng \textit{MobileNet} nhằm cắt giảm mạnh chi phí tính toán và số lượng tham số. Tiếp nối hướng này, Tan và Le \cite{tan2019efficientnet} đề xuất họ mạng \textbf{EfficientNet} với phương pháp Co giãn phức hợp (\textit{Compound Scaling}) cân bằng giữa độ sâu, độ rộng và độ phân giải; trong đó phiên bản \textbf{EfficientNet-B0} sử dụng các khối \textit{MBConv} đạt độ chính xác tương đương các mạng lớn như ResNet-50 \cite{he2015deepresiduallearningimage} nhưng chỉ tiêu tốn khoảng 5.3 triệu tham số backbone.
+Để đưa các mô hình pháp y tài liệu lên thiết bị biên hoặc hệ thống kiểm duyệt thời gian thực, việc tối ưu hóa kiến trúc mạng đóng vai trò then chốt. Howard và cộng sự \cite{howard2017mobilenetsefficientconvolutionalneural} tiên phong ứng dụng tích chập tách biệt chiều sâu (\textit{Depthwise Separable Convolution}) trong họ mạng \textit{MobileNet} nhằm cắt giảm mạnh chi phí tính toán và số lượng tham số. Tiếp nối hướng này, Tan và Le \cite{tan2019efficientnet} đề xuất họ mạng \textbf{EfficientNet} với phương pháp Co giãn phức hợp (\textit{Compound Scaling}) cân bằng giữa độ sâu, độ rộng và độ phân giải; trong đó phiên bản \textbf{EfficientNet-B0} sử dụng các khối \textit{MBConv} đạt độ chính xác tương đương các mạng lớn như ResNet-50 \cite{he2015deepresiduallearningimage} nhưng chỉ tiêu tốn khoảng 5.29 triệu tham số cho toàn mạng phân loại ImageNet (và phần trích xuất đặc trưng backbone chỉ còn khoảng 4.01 triệu tham số).
 
 Song song với việc tinh gọn xương sống trích xuất đặc trưng, Roy và cộng sự \cite{roy2018concurrent} đề xuất mô-đun chú ý \textbf{scSE (Concurrent Spatial and Channel Squeeze-and-Excitation)}, chứng minh rằng việc hiệu chuẩn đồng thời cả bản đồ chú ý theo kênh và theo vị trí không gian giúp mạng học sâu tăng cường mạnh mẽ khả năng định vị biên cục bộ với chi phí tham số không đáng kể. Đối với miền tần số, dựa trên nền tảng toán học của phép biến đổi Cosin rời rạc \cite{ahmed1974discrete}, việc tích hợp mô-đun \textbf{BlockDCT $8 \times 8$} trực chuẩn ngay trên tensor ảnh RGB cho phép mạng nơ-ron trích xuất đặc trưng phổ tần số cao và dấu vết nén cục bộ trong cùng luồng tính toán song song trên GPU mà không phụ thuộc siêu dữ liệu JPEG.
 
@@ -50,17 +50,17 @@ Từ việc tổng hợp bốn nhóm công trình trên, khoảng trống khoa h
 
 \subsection{3. Mục tiêu đề tài}
 
-\indent\indent Đề tài hướng tới việc xây dựng một hệ thống học sâu gọn nhẹ, hoạt động theo cơ chế đa nhiệm nhằm giải quyết trọn vẹn bài toán phát hiện và phân loại chữ bị làm giả trong ảnh tài liệu:\vspace{0.3cm}
+\indent\indent Đề tài hướng tới việc xây dựng một hệ thống học sâu gọn nhẹ, hoạt động theo cơ chế đa nhiệm nhằm giải quyết trọn vẹn bài toán phát hiện và phân loại đa nhãn chữ bị làm giả trong ảnh tài liệu:
 
 \textbf{Mục tiêu tổng quát:}
-Xây dựng và đánh giá mô hình học sâu đa nhiệm \textbf{LightweightDTD} (~4.15 triệu tham số) kết hợp EfficientNet-B0 và BlockDCT $8 \times 8$ nhằm định vị chính xác mặt nạ pixel giả mạo và phân loại 6 đặc trưng pháp y vi mô.
+Xây dựng và đánh giá mô hình học sâu đa nhiệm \textbf{LightweightDTD} (khoảng 4.16 triệu tham số) kết hợp EfficientNet-B0 và BlockDCT $8 \times 8$ nhằm định vị chính xác mặt nạ pixel giả mạo và phân loại đa nhãn 6 đặc trưng pháp y vi mô.
 
 \textbf{Mục tiêu cụ thể:}
 \begin{enumerate}[label=\alph*)]
-    \item \textbf{Xử lý và chuẩn hóa dữ liệu:} Xây dựng tập dữ liệu chuẩn hóa TFR từ tập TFR/DTD-lightweight, lọc bỏ các văn bản phủ định sai lệch và xây dựng tập kiểm thử chuẩn 2,000 mẫu phân tầng.
-    \item \textbf{Thiết kế kiến trúc hai nhánh Không gian -- Tần số:} Kết hợp backbone EfficientNet-B0 trích xuất đặc trưng thị giác với nhánh biến đổi BlockDCT $8 \times 8$ trích xuất đặc trưng nén JPEG, hòa trộn qua mô-đun chú ý scSE.
+    \item \textbf{Xử lý và chuẩn hóa dữ liệu:} Chuẩn hóa bộ dữ liệu từ nguồn \textit{Text Forensics Reasoning} (TFR) \cite{qu2026textshieldr1} ở độ phân giải chuẩn $588 \times 588$, lọc bỏ các văn bản phủ định sai lệch khi trích xuất nhãn và xây dựng tập kiểm thử chuẩn 2,000 mẫu cân bằng phân bố nhãn.
+    \item \textbf{Thiết kế kiến trúc hai nhánh Không gian -- Tần số:} Kết hợp backbone EfficientNet-B0 trích xuất đặc trưng thị giác với nhánh biến đổi BlockDCT $8 \times 8$ trích xuất đặc trưng miền tần số, hòa trộn qua mô-đun chú ý scSE.
     \item \textbf{Cài đặt bộ giải mã LiteMID đa góc nhìn gọn nhẹ:} Xây dựng bộ giải mã lồng nhau LiteMID sử dụng các khối tích chập Depthwise Separable, tổng hợp đặc trưng đa tỉ lệ từ $H/4$ đến $H/32$.
-    \item \textbf{Huấn luyện đa nhiệm (Multi-task Learning):} Thiết lập hàm mất mát liên hợp $\mathcal{L}_{\text{total}} = \mathcal{L}_{\text{seg}} + \lambda \mathcal{L}_{\text{cls}}$ (kết hợp BCE + Dice Loss cho phân đoạn và BCE cho phân loại 6 nhãn).
+    \item \textbf{Huấn luyện đa nhiệm (Multi-task Learning):} Thiết lập hàm mất mát liên hợp $\mathcal{L}_{\text{total}} = \mathcal{L}_{\text{seg}} + \lambda_{\text{cls}} \mathcal{L}_{\text{cls}}$ (kết hợp BCEWithLogits + Soft Dice Loss cho phân đoạn và BCEWithLogits cho phân loại đa nhãn 6 đặc trưng).
     \item \textbf{Đánh giá toàn diện:} Đo lường hiệu năng toàn diện trên tập kiểm thử chuẩn 2,000 mẫu qua hai nhóm chỉ số: nhóm phân đoạn mặt nạ (Pixel Accuracy, Precision, Recall, IoU, Macro Dice) và nhóm phân loại đa nhãn (Macro/Micro F1, Macro Precision/Recall, mAP, Exact Match và Hamming Loss).
 \end{enumerate}
 
@@ -68,17 +68,16 @@ Xây dựng và đánh giá mô hình học sâu đa nhiệm \textbf{Lightweight
 
 \indent\indent \textbf{Đối tượng nghiên cứu:}
 \begin{itemize}
-    \item Các dấu vết làm giả văn bản trên ảnh tài liệu (vết cắt dán viền, vân bề mặt, sai lệch phông chữ, sai lệch căn dòng, đứt gãy tính hòa nhập).
+    \item Các dấu vết làm giả văn bản trên ảnh tài liệu (vết cắt dán viền, vân bề mặt, sai lệch căn dòng, sai lệch phông chữ, đứt gãy tính hòa nhập và bất nhất ngữ nghĩa văn bản).
     \item Kỹ thuật trích xuất đặc trưng không gian bằng mạng tích chập gọn nhẹ EfficientNet-B0.
     \item Kỹ thuật phân tích đặc trưng miền tần số cục bộ bằng biến đổi BlockDCT $8 \times 8$.
-    \item Cơ chế học đa nhiệm (Multi-task Learning) kết hợp phân đoạn mặt nạ pixel và phân loại nhãn.
+    \item Cơ chế học đa nhiệm (Multi-task Learning) kết hợp phân đoạn mặt nạ pixel và phân loại đa nhãn.
 \end{itemize}
-\vspace{0.3cm}
 
 \textbf{Phạm vi nghiên cứu:}
 \begin{itemize}
-    \item \textbf{Về dữ liệu:} Sử dụng tập dữ liệu TFR (được trích xuất từ tập chuẩn Text Forensics Reasoning -- TFR \cite{qu2026textshieldr1} và DTD-lightweight) gồm các mẫu ảnh tài liệu kèm mặt nạ ground-truth và nhãn phân loại 6 đặc trưng.
-    \item \textbf{Về mô hình:} Tập trung vào kiến trúc học sâu LightweightDTD với tổng tham số dưới 5 triệu tham số, tối ưu hóa cho tốc độ suy luận nhanh trên GPU/CPU.
+    \item \textbf{Về dữ liệu:} Sử dụng tập dữ liệu TFR chuẩn hóa ở kích thước $588 \times 588$ (được trích xuất và tiền xử lý từ tập chuẩn \textit{Text Forensics Reasoning} -- TFR \cite{qu2026textshieldr1}) gồm các mẫu ảnh tài liệu kèm mặt nạ ground-truth và vector nhãn phân loại 6 đặc trưng.
+    \item \textbf{Về mô hình:} Tập trung vào kiến trúc học sâu LightweightDTD với tổng tham số dưới 5 triệu tham số (4,155,796 tham số), tối ưu hóa cho suy luận trên GPU/CPU.
     \item \textbf{Về thực nghiệm:} Cài đặt trên môi trường PyTorch, đánh giá trên tập kiểm thử độc lập 2,000 mẫu (\texttt{TFR TestSet}).
 \end{itemize}
 
@@ -90,15 +89,15 @@ Xây dựng và đánh giá mô hình học sâu đa nhiệm \textbf{Lightweight
     \item \textbf{Phương pháp nghiên cứu lý thuyết và tổng hợp tài liệu:}
     Khảo sát có hệ thống các hướng tiếp cận pháp y ảnh số cổ điển (phân tích mức sai số ELA, thống kê hệ số DCT theo khối, dấu vết quang học và nội suy CFA) cùng các kiến trúc học sâu hiện đại (RGB-N, CAT-Net, TruFor, DTD). Trên cơ sở đó, đề tài đi sâu phân tích nền tảng toán học của phép biến đổi Cosin rời rạc hai chiều trực chuẩn (DCT-II) trên khối $8 \times 8$ và hàm nén dải động logarit có dấu $\text{sign}(c)\ln(1 + 8|c|)$ nhằm ổn định gradient; nguyên lý Co giãn phức hợp (\textit{Compound Scaling}) và cấu trúc khối \textit{MBConv} trong EfficientNet-B0; cơ chế hiệu chuẩn song song không gian -- kênh của mô-đun \textit{scSE}; cấu trúc giải mã lặp đa góc nhìn \textit{MID} và nguyên lý học đa nhiệm (\textit{Multi-task Learning}) với hàm mất mát liên hợp.
 
-    \item \textbf{Phương pháp xử lý, chuẩn hóa và tăng cường dữ liệu:}
-    Xây dựng quy trình chuẩn hóa dữ liệu từ tập \textbf{TFR} (\textit{Text Forensics Reasoning}), tổ chức thành 10,323 cặp ảnh -- mặt nạ huấn luyện/kiểm định (\texttt{train\_datas.jsonl}, phân chia theo tỷ lệ $90:10$ với seed cố định $1337$ thành 9,290 mẫu huấn luyện và 1,033 mẫu kiểm định) cùng 2,000 mẫu kiểm thử độc lập (\texttt{test\_datas.jsonl} -- \texttt{TFR TestSet}, chia thành 500 batches chuẩn). Đề tài lập trình thuật toán bóc tách nhãn bằng biểu thức chính quy (\texttt{extract\_label\_vector}) kết hợp bộ lọc cụm từ phủ định (\texttt{NEGATIVE\_PHRASES}) để chuyển đổi mô tả văn bản pháp y thành vector nhãn nhị phân 6 chiều chính xác. Đồng thời, thiết lập pipeline tăng cường dữ liệu đồng bộ ảnh -- mặt nạ: áp dụng lật ngang ngẫu nhiên ($p = 0.5$) và xoay nhẹ ($\pm 10^\circ$) đồng thời cho ảnh và mặt nạ nhị phân; áp dụng biến đổi quang học (\texttt{ColorJitter} độ sáng và tương phản $\pm 0.1$) riêng cho ảnh đầu vào; và chuẩn hóa theo thống kê ImageNet kèm khôi phục kênh độ chói $Y = 0.299R + 0.587G + 0.114B$ trong dải $[0, 1]$ cho nhánh tần số.
+    \item \textbf{Phương pháp xử lý và chuẩn hóa dữ liệu:}
+    Xây dựng quy trình chuẩn hóa dữ liệu từ tập \textbf{TFR} (\textit{Text Forensics Reasoning}) trên ảnh tài liệu kích thước chuẩn $588 \times 588$, tổ chức thành 10,323 cặp ảnh -- mặt nạ huấn luyện/kiểm định (\texttt{train\_datas.jsonl}, phân chia theo tỷ lệ $90:10$ với seed cố định $1337$ thành 9,290 mẫu huấn luyện và 1,033 mẫu kiểm định) cùng 2,000 mẫu kiểm thử độc lập đã cân bằng phân bố nhãn (\texttt{test\_datas.jsonl} -- \texttt{TFR TestSet}, chia thành 500 batches đánh giá với batch size = 4). Đề tài lập trình thuật toán bóc tách nhãn bằng biểu thức chính quy (\texttt{extract\_label\_vector}) kết hợp bộ lọc cụm từ phủ định (\texttt{NEGATIVE\_PHRASES}) để chuyển đổi mô tả văn bản pháp y thành vector nhãn nhị phân 6 chiều. Ở khâu tiền xử lý đầu vào khi huấn luyện và kiểm thử, ảnh RGB ($588 \times 588$) được chuyển sang tensor và chuẩn hóa theo thống kê ImageNet (giữ nguyên cấu trúc lưới ảnh gốc mà không áp dụng phép biến đổi hình học hay quang học ngẫu nhiên để bảo toàn nguyên vẹn dấu vết tần số cục bộ), mặt nạ được nhị phân hóa tại ngưỡng $0.5$, còn nhánh tần số tự động khôi phục kênh độ chói $Y = 0.299R + 0.587G + 0.114B$ trong dải $[0, 1]$.
 
     \item \textbf{Phương pháp thiết kế kiến trúc, mô hình hóa và huấn luyện thực nghiệm:}
     \begin{itemize}
-        \item \textit{Nhánh không gian đa tỉ lệ:} Sử dụng backbone \textbf{EfficientNet-B0} tiền huấn luyện ImageNet để trích xuất 4 tầng đặc trưng $(f_0, f_1, f_2, f_3)$ tại các độ phân giải $1/4, 1/8, 1/16$ và $1/32$ với số kênh tương ứng $(24, 40, 112, 1280)$.
-        \item \textit{Nhánh tần số \texttt{BlockDCT} $8 \times 8$:} Cài đặt phép biến đổi DCT-II trực chuẩn tính toán song song trên tensor PyTorch ở độ chính xác đơn \texttt{FP32} (có bù biên \textit{replicate padding} khi kích thước không chia hết cho 8), thu được 64 kênh phổ tần số tại độ phân giải $1/8$ và chiếu gọn qua \texttt{LightweightFrequencyHead} về 32 kênh đặc trưng.
-        \item \textit{Hợp nhất Không gian -- Tần số và giải mã \texttt{LiteMID}:} Ghép kênh $f_1$ (40 kênh) với đặc trưng tần số (32 kênh) tại tỉ lệ $1/8$, hiệu chuẩn tương quan liên miền qua khối chú ý \texttt{scSE(72)} và chiếu về 40 kênh chuẩn $f_1^*$. Bốn tầng đặc trưng được chiếu về độ rộng kênh thống nhất $W_{\text{dec}} = 48$ và tổng hợp qua 3 góc nhìn lặp của bộ giải mã \textbf{LiteMID} sử dụng các khối tích chập tách biệt chiều sâu (\texttt{DepthwiseSeparableBlock}).
-        \item \textit{Học đa nhiệm và tối ưu hóa huấn luyện:} Phân nhánh từ đặc trưng dùng chung $x_{02}$ sang đầu phân đoạn mặt nạ pixel ($224 \times 224$) và đầu phân loại đa nhãn 6 đặc trưng (\texttt{AdaptiveAvgPool} $\rightarrow$ \texttt{Dropout} $p=0.2$ $\rightarrow$ \texttt{Linear(48, 6)}), tạo thành kiến trúc \textbf{LightweightDTD} (4,155,796 tham số). Mô hình được huấn luyện trong 20 epochs (\texttt{Batch Size = 4}) với hàm mất mát liên hợp \texttt{MultiTaskTamperLoss} ($\mathcal{L}_{\text{total}} = \mathcal{L}_{\text{seg}} + \lambda_{\text{cls}}\mathcal{L}_{\text{cls}}$, trong đó $\mathcal{L}_{\text{seg}} = \text{BCE} + \lambda_{\text{dice}}\text{Dice}$ với $\lambda_{\text{dice}} = \lambda_{\text{cls}} = 1.0$), bộ tối ưu \texttt{AdamW} phân tầng tốc độ học ($\text{lr}_{\text{encoder}} = 5 \times 10^{-4}$, $\text{lr}_{\text{decoder}} = 5 \times 10^{-3}$, weight decay $10^{-4}$), lịch trình \texttt{CosineAnnealingLR} ($T_{\max} = 20$) và kỹ thuật \texttt{AMP} (\texttt{FP16/FP32}, duy trì \texttt{FP32} cho nhánh \texttt{BlockDCT}), lựa chọn checkpoint tối ưu dựa trên chỉ số \textit{Val Dice}.
+        \item \textit{Nhánh không gian đa tỉ lệ:} Sử dụng backbone \textbf{EfficientNet-B0} tiền huấn luyện ImageNet để trích xuất 4 tầng đặc trưng $(f_0, f_1, f_2, f_3)$ tại các mức stride $4, 8, 16$ và $32$ với số kênh tương ứng $(24, 40, 112, 1280)$ (kích thước không gian $147^2, 74^2, 37^2, 19^2$ với ảnh $588 \times 588$).
+        \item \textit{Nhánh tần số \texttt{BlockDCT} $8 \times 8$:} Cài đặt phép biến đổi DCT-II trực chuẩn tính toán song song trên tensor PyTorch ở độ chính xác đơn \texttt{FP32} (có bù biên \textit{replicate padding} từ $588 \times 588$ lên $592 \times 592$ do 588 không chia hết cho 8), thu được 64 kênh phổ tần số tại độ phân giải $74 \times 74$ và chiếu gọn qua \texttt{LightweightFrequencyHead} (gồm tích chập $1 \times 1$ + \texttt{BN} + \texttt{ReLU} và một khối \texttt{DepthwiseSeparableBlock}) về 32 kênh đặc trưng.
+        \item \textit{Hợp nhất Không gian -- Tần số và giải mã \texttt{LiteMID}:} Ghép kênh $f_1$ (40 kênh) với đặc trưng tần số (32 kênh) tại lưới $74 \times 74$, hiệu chuẩn tương quan liên miền qua khối chú ý \texttt{scSE(72)} và chiếu về 40 kênh chuẩn $f_1^*$. Bốn tầng đặc trưng được chiếu về độ rộng kênh thống nhất $W_{\text{dec}} = 48$ và tổng hợp qua 3 góc nhìn lặp của bộ giải mã \textbf{LiteMID} sử dụng các khối tích chập tách biệt chiều sâu (\texttt{DepthwiseSeparableBlock}) kết hợp \texttt{scSE(48)} ở đầu ra.
+        \item \textit{Học đa nhiệm và tối ưu hóa huấn luyện:} Phân nhánh từ đặc trưng dùng chung $x_{02}$ sang đầu phân đoạn mặt nạ pixel (\texttt{Conv2d(48, 1, 1)} + nội suy song tuyến tính về $588 \times 588$) và đầu phân loại đa nhãn 6 đặc trưng (\texttt{AdaptiveAvgPool} $\parallel$ \texttt{AdaptiveMaxPool} $\rightarrow$ \texttt{Dropout} $p=0.2$ $\rightarrow$ \texttt{Linear(96, 128)} $\rightarrow$ \texttt{ReLU} $\rightarrow$ \texttt{Linear(128, 6)}), tạo thành kiến trúc \textbf{LightweightDTD} (4,155,796 tham số). Mô hình chính được huấn luyện trong 20 epochs (\texttt{Batch Size = 4}) với hàm mất mát liên hợp \texttt{MultiTaskTamperLoss} ($\mathcal{L}_{\text{total}} = \mathcal{L}_{\text{seg}} + \lambda_{\text{cls}}\mathcal{L}_{\text{cls}}$, trong đó $\mathcal{L}_{\text{seg}} = \text{BCEWithLogits} + \lambda_{\text{dice}}\text{SoftDice}$ với $\lambda_{\text{dice}} = \lambda_{\text{cls}} = 1.0$, $\text{smooth} = 1.0$), bộ tối ưu \texttt{AdamW} phân tầng tốc độ học ($\text{lr}_{\text{encoder}} = 5 \times 10^{-4}$, $\text{lr}_{\text{decoder}} = 5 \times 10^{-3}$, weight decay $10^{-4}$), lịch trình \texttt{CosineAnnealingLR} ($T_{\max} = 20$) và kỹ thuật \texttt{AMP} (\texttt{FP16/FP32}, duy trì \texttt{FP32} cho nhánh \texttt{BlockDCT}), lựa chọn checkpoint tối ưu dựa trên chỉ số \textit{Val Dice}.
     \end{itemize}
 
     \item \textbf{Phương pháp đánh giá thực nghiệm, phân tích định tính và kiểm chứng triển khai:}
@@ -109,31 +108,29 @@ Xây dựng và đánh giá mô hình học sâu đa nhiệm \textbf{Lightweight
     \end{itemize}
 \end{enumerate}
 
-\subsection{6. Ý nghĩa khoa học, thực tiễn và Bố cục luận văn}
+\subsection{6. Ý nghĩa khoa học, thực tiễn và Bố cục niên luận}
 
 \indent\indent \textbf{Ý nghĩa khoa học:}
 \begin{itemize}
-    \item Đề xuất thành công mô hình học sâu đa nhiệm \textbf{LightweightDTD} (4,155,796 tham số) kết hợp hiệu quả giữa đặc trưng không gian (EfficientNet-B0) và miền tần số nén JPEG (BlockDCT $8 \times 8$).
-    \item Chứng minh rằng một kiến trúc tinh gọn (~4.15 triệu tham số) hoàn toàn có thể đạt được độ chính xác phân đoạn 99.79\% (IoU đạt 71.78\%, Precision đạt 90.09\%), đồng thời đạt Micro F1 77.49\% trong phân loại đa nhãn, mở ra hướng tiếp cận tối ưu hóa cho các hệ thống pháp y ảnh tài liệu số thời gian thực.
+    \item Đề xuất thành công mô hình học sâu đa nhiệm \textbf{LightweightDTD} (4,155,796 tham số, khoảng 4.16M) kết hợp hiệu quả giữa đặc trưng không gian (EfficientNet-B0) và miền tần số khối (BlockDCT $8 \times 8$).
+    \item Chứng minh rằng một kiến trúc tinh gọn (khoảng 4.16 triệu tham số) có thể đạt độ chính xác phân đoạn 99.79\% (IoU đạt 71.78\%, Precision đạt 90.09\%), đồng thời đạt Micro F1 77.49\% trong phân loại đa nhãn trên ảnh $588 \times 588$, mở ra hướng tiếp cận tối ưu hóa tham số cho các hệ thống pháp y ảnh tài liệu số.
 \end{itemize}
-\vspace{0.3cm}
 
 \textbf{Ý nghĩa thực tiễn:}
 \begin{itemize}
-    \item Cung cấp công cụ tự động hóa việc xác thực tính nguyên bản của hóa đơn, hợp đồng, chứng minh nhân dân trong các dịch vụ công, ngân hàng và doanh nghiệp.
-    \item Kích thước mô hình nhỏ và yêu cầu phần cứng thấp, thuận tiện tích hợp vào các thiết bị quét văn bản hoặc ứng dụng di động xử lý thời gian thực.
+    \item Cung cấp công cụ hỗ trợ tự động hóa việc kiểm tra tính nguyên bản của hóa đơn, hợp đồng, chứng minh nhân dân trong các dịch vụ công, ngân hàng và doanh nghiệp thông qua ứng dụng Web trực quan.
+    \item Kích thước mô hình nhỏ (khoảng 4.16M tham số) và yêu cầu bộ nhớ thấp, thuận tiện làm nền tảng tối ưu hóa để tích hợp vào các quy trình kiểm duyệt hoặc thiết bị đầu cuối sau khi tinh chỉnh thêm tốc độ tiền/hậu xử lý.
 \end{itemize}
-\vspace{0.3cm}
 
-\textbf{Bố cục luận văn:}
-Luận văn gồm 3 phần chính:
+\textbf{Bố cục niên luận:}
+Báo cáo niên luận ngành gồm 3 phần chính:
 \begin{itemize}
     \item \textbf{Phần I: Phần giới thiệu:} Trình bày đặt vấn đề, các nghiên cứu liên quan, mục tiêu, đối tượng, phương pháp nghiên cứu và ý nghĩa của đề tài.
     \item \textbf{Phần II: Phần nội dung:} Gồm 3 chương:
     \begin{itemize}
-        \item \textit{Chương 1: Cơ sở lý thuyết:} Trình bày nguyên lý EfficientNet-B0, biến đổi BlockDCT, mô-đun chú ý scSE và các độ đo đánh giá.
-        \item \textit{Chương 2: Thiết kế và Cài đặt giải pháp:} Chi tiết kiến trúc LightweightDTD, nhánh không gian, nhánh tần số, bộ giải mã LiteMID, hàm mất mát đa nhiệm và tiền xử lý tập dữ liệu TFR.
-        \item \textit{Chương 3: Thực nghiệm và Đánh giá kết quả:} Trình bày kết quả huấn luyện, các chỉ số định lượng trên tập kiểm thử và trực quan hóa kết quả dự đoán.
+        \item \textit{Chương 1: Mô tả bài toán và Cơ sở lý thuyết:} Trình bày mô tả bài toán, kiến trúc ứng dụng Web cùng nguyên lý CNN, DTD gốc, EfficientNet-B0, biến đổi BlockDCT, mô-đun chú ý scSE, học đa nhiệm và các độ đo đánh giá.
+        \item \textit{Chương 2: Thiết kế và Cài đặt giải pháp:} Chi tiết kiến trúc LightweightDTD ở độ phân giải $588 \times 588$, nhánh không gian, nhánh tần số, bộ giải mã LiteMID, hàm mất mát đa nhiệm và xử lý tập dữ liệu TFR.
+        \item \textit{Chương 3: Kiểm thử và Đánh giá:} Trình bày giao diện Web Demo, môi trường thực nghiệm, kết quả định lượng, trực quan hóa, thí nghiệm cắt bỏ thành phần và so sánh backbone.
     \end{itemize}
-    \item \textbf{Phần III: Phần kết luận và Hướng phát triển:} Tổng kết các đóng góp, phân tích hạn chế và đề xuất hướng mở rộng trong tương lai.
+    \item \textbf{Phần III: Phần kết luận:} Tổng kết các đóng góp, phân tích hạn chế và đề xuất hướng nghiên cứu tiếp theo.
 \end{itemize}

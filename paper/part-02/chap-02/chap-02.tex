@@ -4,99 +4,101 @@
 \subsection{1. Thiết kế kiến trúc mô hình LightweightDTD}
 
 \subsubsection{1.1. Tổng quan kiến trúc hai nhánh Không gian -- Tần số}
-\indent\indent Kế thừa tư tưởng kết hợp hai nhánh không gian -- tần số cùng cơ chế giải mã lặp đa góc nhìn (MID) của mô hình \textbf{DTD} \cite{qu2023towards}, kiến trúc đề xuất \textbf{LightweightDTD} tinh gọn hóa cấu trúc bằng backbone \textbf{EfficientNet-B0}, thay thế phụ thuộc bảng lượng tử hóa JPEG bằng biến đổi \textbf{BlockDCT $8 \times 8$} trực chuẩn, thiết kế bộ giải mã nhẹ \textbf{LiteMID} và mở rộng thành bài toán học đa nhiệm (phân đoạn pixel song song phân loại 6 đặc trưng vi mô).\vspace{0.3cm}
+\indent\indent Kế thừa tư tưởng kết hợp hai nhánh không gian -- tần số cùng cơ chế giải mã lặp đa góc nhìn (MID) của mô hình \textbf{DTD} \cite{qu2023towards}, kiến trúc đề xuất \textbf{LightweightDTD} tinh gọn hóa cấu trúc bằng backbone \textbf{EfficientNet-B0}, thay thế phụ thuộc bảng lượng tử hóa JPEG bằng biến đổi \textbf{BlockDCT $8 \times 8$} trực chuẩn, thiết kế bộ giải mã nhẹ \textbf{LiteMID} và mở rộng thành bài toán học đa nhiệm (phân đoạn pixel song song phân loại đa nhãn 6 đặc trưng vi mô).
 
-Với đầu vào là tensor ảnh RGB đã chuẩn hóa kích thước $X \in \mathbb{R}^{B \times 3 \times H \times W}$ (trong đó $H = W = 224$ khi huấn luyện/kiểm thử trên tập TFR và $588 \times 588$ khi suy luận trực tuyến), tổng thể mô hình gồm hai nhánh trích xuất đặc trưng chạy song song:\vspace{-0.1cm}
+Với đầu vào là tensor ảnh RGB đã chuẩn hóa kích thước $X \in \mathbb{R}^{B \times 3 \times H \times W}$ (trong đó $H = W = 588$ đồng nhất cho cả huấn luyện, kiểm định, kiểm thử trên tập TFR lẫn suy luận trực tuyến trên ứng dụng Web), tổng thể mô hình gồm hai nhánh trích xuất đặc trưng chạy song song:
 \begin{enumerate}
-    \item \textbf{Nhánh không gian (Spatial Feature Extraction):} Sử dụng các khối MBConv của backbone \textbf{EfficientNet-B0} (khởi tạo từ trọng số tiền huấn luyện ImageNet) để trích xuất biểu diễn ngữ cảnh qua 4 tầng trung gian tại các chỉ số khối (stage) 2, 3, 5 và 8 của bộ mã hóa:
+    \item \textbf{Nhánh không gian (Spatial Feature Extraction):} Sử dụng các khối MBConv của backbone \textbf{EfficientNet-B0} (khởi tạo từ trọng số tiền huấn luyện ImageNet, chỉ lấy phần trích xuất đặc trưng \texttt{features}) để trích xuất biểu diễn ngữ cảnh qua 4 tầng trung gian tại các chỉ số khối (stage) 2, 3, 5 và 8 của bộ mã hóa:
     \begin{itemize}[label={--}, itemsep=1pt]
-        \item $f_0 \in \mathbb{R}^{B \times 24 \times \frac{H}{4} \times \frac{W}{4}}$ (Stage 2): Đặc trưng nông độ phân giải cao, bảo toàn biên nét chữ và vết cắt ghép cục bộ.
-        \item $f_1 \in \mathbb{R}^{B \times 40 \times \frac{H}{8} \times \frac{W}{8}}$ (Stage 3): Đặc trưng hình học nét chữ và cấu trúc cục bộ ở tỉ lệ $1/8$, khớp trực tiếp với lưới khối DCT.
-        \item $f_2 \in \mathbb{R}^{B \times 112 \times \frac{H}{16} \times \frac{W}{16}}$ (Stage 5): Đặc trưng cụm từ và độ đồng nhất phông chữ trong vùng lân cận.
-        \item $f_3 \in \mathbb{R}^{B \times 1280 \times \frac{H}{32} \times \frac{W}{32}}$ (Stage 8): Đặc trưng ngữ nghĩa toàn cục với trường tiếp nhận rộng nhất.
+        \item $f_0 \in \mathbb{R}^{B \times 24 \times 147 \times 147}$ (Stage 2, stride 4): Đặc trưng nông độ phân giải cao, bảo toàn biên nét chữ và vết cắt ghép cục bộ.
+        \item $f_1 \in \mathbb{R}^{B \times 40 \times 74 \times 74}$ (Stage 3, stride 8): Đặc trưng hình học nét chữ và cấu trúc cục bộ ở tỉ lệ $\approx 1/8$, khớp trực tiếp với lưới khối DCT.
+        \item $f_2 \in \mathbb{R}^{B \times 112 \times 37 \times 37}$ (Stage 5, stride 16): Đặc trưng cụm từ và độ đồng nhất phông chữ trong vùng lân cận.
+        \item $f_3 \in \mathbb{R}^{B \times 1280 \times 19 \times 19}$ (Stage 8, stride 32): Đặc trưng ngữ nghĩa toàn cục với trường tiếp nhận rộng nhất.
     \end{itemize}
-    \item \textbf{Nhánh tần số (Frequency Analysis Branch):} Tensor đầu vào $X$ được khử chuẩn hóa ImageNet về dải $[0, 1]$, chuyển sang kênh độ chói $Y = 0.299R + 0.587G + 0.114B$ và bù biên \textit{replicate padding} nếu kích thước không chia hết cho 8. Mô-đun \textbf{BlockDCT} thực hiện biến đổi DCT-II trực chuẩn $8 \times 8$ ở độ chính xác đơn \texttt{FP32} kèm nén logarit có dấu $\text{sign}(c)\ln(1 + 8|c|)$, thu được tensor phổ 64 kênh $\mathbf{F}_{\text{dct}} \in \mathbb{R}^{B \times 64 \times \frac{H}{8} \times \frac{W}{8}}$ (1 thành phần DC và 63 thành phần tần số cao AC). Tiếp đó, khối \texttt{LightweightFrequencyHead} chiếu 64 kênh về 32 kênh qua tích chập $1 \times 1$ (\texttt{BN + ReLU}), tinh chỉnh bằng một khối \texttt{DepthwiseSeparableBlock(32, 32)} và mô-đun chú ý \texttt{scSE(32)} để thu được $\mathbf{F}_{\text{freq}} \in \mathbb{R}^{B \times 32 \times \frac{H}{8} \times \frac{W}{8}}$.
-\end{enumerate}\vspace{0.3cm}
+    \item \textbf{Nhánh tần số (Frequency Analysis Branch):} Tensor đầu vào $X$ được khử chuẩn hóa ImageNet về dải $[0, 1]$, chuyển sang kênh độ chói $Y = 0.299R + 0.587G + 0.114B$ và tự động bù biên \textit{replicate padding} nếu kích thước không chia hết cho 8 (với $588 \times 588$, ảnh được đệm thêm 4 pixel ở cạnh dưới và cạnh phải thành $592 \times 592$). Mô-đun \textbf{BlockDCT} thực hiện biến đổi DCT-II trực chuẩn $8 \times 8$ ở độ chính xác đơn \texttt{FP32} kèm nén logarit có dấu $\text{sign}(c)\ln(1 + 8|c|)$, thu được tensor phổ 64 kênh $\mathbf{F}_{\text{dct}} \in \mathbb{R}^{B \times 64 \times 74 \times 74}$ (1 thành phần DC và 63 thành phần AC). Tiếp đó, khối \texttt{LightweightFrequencyHead} chiếu 64 kênh về 32 kênh qua tích chập $1 \times 1$ (\texttt{BN + ReLU}) rồi tinh chỉnh bằng một khối \texttt{DepthwiseSeparableBlock(32, 32)} (không sử dụng thêm khối chú ý \texttt{scSE} tại nhánh này) để thu được $\mathbf{F}_{\text{freq}} \in \mathbb{R}^{B \times 32 \times 74 \times 74}$.
+\end{enumerate}
 
 \subsubsection{1.2. Cơ chế hợp nhất tần số tại độ phân giải $1/8$}
-\indent\indent Do phép chia lưới $8 \times 8$ của BlockDCT tự nhiên tạo ra bản đồ đặc trưng ở tỉ lệ $1/8$ so với ảnh gốc, tầng đặc trưng không gian $f_1$ ($40$ kênh) và đặc trưng tần số $\mathbf{F}_{\text{freq}}$ ($32$ kênh) được ghép kênh trực tiếp (\textit{concatenation}) thành tensor 72 kênh:
+\indent\indent Do phép chia lưới $8 \times 8$ của BlockDCT (sau bù biên khi cần) tạo ra bản đồ đặc trưng ở lưới $74 \times 74$, khớp trực tiếp với bản đồ $f_1$ ở stride 8 của nhánh không gian (đồng thời giữ bước nội suy căn chỉnh phòng trường hợp đầu vào có kích thước khác), tầng đặc trưng không gian $f_1$ ($40$ kênh) và đặc trưng tần số $\mathbf{F}_{\text{freq}}$ ($32$ kênh) được ghép kênh trực tiếp (\textit{concatenation}) thành tensor 72 kênh:
 \begin{equation}
-\mathbf{F}_{\text{fused\_raw}} = [f_1 \,\|\, \mathbf{F}_{\text{freq}}] \in \mathbb{R}^{B \times 72 \times \frac{H}{8} \times \frac{W}{8}}
+\mathbf{F}_{\text{fused\_raw}} = [f_1 \,\|\, \mathbf{F}_{\text{freq}}] \in \mathbb{R}^{B \times 72 \times 74 \times 74}
 \end{equation}
-Tensor 72 kênh này đi qua khối chú ý không gian -- kênh đồng thời \textbf{scSE(72)} (với hệ số nén kênh $r = 8$) để tự động tái trọng số các kênh tần số cao nhạy bén với vết chỉnh sửa và làm nổi bật các vùng không gian bất thường. Cuối cùng, lớp tích chập $1 \times 1$ kèm chuẩn hóa BatchNorm và kích hoạt ReLU chiếu tensor về lại 40 kênh chuẩn trước khi đưa vào bộ giải mã:
+Tensor 72 kênh này đi qua khối chú ý không gian -- kênh đồng thời \textbf{scSE(72)} (với hệ số nén kênh $r = 8$, tầng ẩn $9$) để tự động tái trọng số các kênh nhạy bén với vết chỉnh sửa và làm nổi bật các vùng không gian bất thường. Cuối cùng, lớp tích chập $1 \times 1$ kèm chuẩn hóa BatchNorm và kích hoạt ReLU chiếu tensor về lại 40 kênh chuẩn trước khi đưa vào bộ giải mã:
 \begin{equation}
-f_1^* = \text{ReLU}\left(\text{BN}\left(\text{Conv}_{1 \times 1}\left(\text{scSE}(\mathbf{F}_{\text{fused\_raw}})\right)\right)\right) \in \mathbb{R}^{B \times 40 \times \frac{H}{8} \times \frac{W}{8}}
-\end{equation}\vspace{0.3cm}
+f_1^* = \text{ReLU}\left(\text{BN}\left(\text{Conv}_{1 \times 1}\left(\text{scSE}(\mathbf{F}_{\text{fused\_raw}})\right)\right)\right) \in \mathbb{R}^{B \times 40 \times 74 \times 74}
+\end{equation}
 
 \subsubsection{1.3. Bộ giải mã lặp đa góc nhìn LiteMID (Lightweight Multi-view Iterative Decoder)}
-\indent\indent Để tổng hợp đặc trưng đa tỉ lệ mà vẫn giữ tổng tham số dưới ngưỡng 5 triệu, bộ giải mã \textbf{LiteMID} thay thế các phép tích chập $3 \times 3$ dày đặc bằng khối tích chập tách biệt chiều sâu \texttt{DepthwiseSeparableBlock} (DSB). Mỗi khối DSB gồm ba tầng liên tiếp: tích chập $1 \times 1$ (\textit{pointwise}) điều chỉnh số kênh, tích chập $3 \times 3$ độc lập từng kênh (\textit{depthwise}, \texttt{groups = out\_channels}), và tích chập $1 \times 1$ trộn lại thông tin liên kênh, mỗi tầng đều đi kèm \texttt{BatchNorm} và \texttt{ReLU}.\vspace{0.3cm}
+\indent\indent Để tổng hợp đặc trưng đa tỉ lệ mà vẫn giữ tổng tham số dưới ngưỡng 5 triệu, bộ giải mã \textbf{LiteMID} thay thế các phép tích chập $3 \times 3$ dày đặc bằng khối tích chập tách biệt chiều sâu \texttt{DepthwiseSeparableBlock} (DSB). Mỗi khối DSB gồm ba tầng liên tiếp: tích chập $1 \times 1$ (\textit{pointwise}) điều chỉnh số kênh, tích chập $3 \times 3$ độc lập từng kênh (\textit{depthwise}, \texttt{groups = out\_channels}), và tích chập $1 \times 1$ trộn lại thông tin liên kênh, mỗi tầng đều đi kèm \texttt{BatchNorm} và \texttt{ReLU}.
 
-Quá trình giải mã trong LiteMID sử dụng độ rộng kênh thống nhất $W_{\text{dec}} = 48$ và diễn ra qua bốn bước:\vspace{-0.1cm}
+Quá trình giải mã trong LiteMID sử dụng độ rộng kênh thống nhất $W_{\text{dec}} = 48$ (với phép nội suy song tuyến tính \text{Up} căn chỉnh trực tiếp về đúng kích thước không gian của tensor đích: $37 \times 37$, $74 \times 74$ và $147 \times 147$) và diễn ra qua bốn bước:
 \begin{itemize}[label={--}, itemsep=2pt]
     \item \textbf{Chiếu đồng nhất kênh:} Bốn tầng đặc trưng $(f_0, f_1^*, f_2, f_3)$ có số kênh $(24, 40, 112, 1280)$ được chiếu về cùng độ rộng $48$ kênh qua các khối $1 \times 1$ Conv + BatchNorm + ReLU, tạo ra $(p_0, p_1, p_2, p_3)$. Bước này ngăn không cho tầng sâu $f_3$ ($1280$ kênh) áp đảo các tầng nông khi ghép kênh.
     \item \textbf{Góc nhìn 1 (View 1 -- Hợp nhất các cặp tỉ lệ liền kề):} Nội suy song tuyến tính (\text{Up}) tầng sâu về cùng kích thước với tầng liền kề, ghép kênh ($96 \to 48$) và đưa qua khối DSB:
     \begin{align}
-    x_{00} &= \text{DSB}([\text{Up}(p_3, p_2) \,\|\, p_2]) \in \mathbb{R}^{B \times 48 \times \frac{H}{16} \times \frac{W}{16}} \\
-    x_{11} &= \text{DSB}([\text{Up}(p_2, p_1) \,\|\, p_1]) \in \mathbb{R}^{B \times 48 \times \frac{H}{8} \times \frac{W}{8}} \\
-    x_{22} &= \text{DSB}([\text{Up}(p_1, p_0) \,\|\, p_0]) \in \mathbb{R}^{B \times 48 \times \frac{H}{4} \times \frac{W}{4}}
+    x_{00} &= \text{DSB}([\text{Up}(p_3, p_2) \,\|\, p_2]) \in \mathbb{R}^{B \times 48 \times 37 \times 37} \\
+    x_{11} &= \text{DSB}([\text{Up}(p_2, p_1) \,\|\, p_1]) \in \mathbb{R}^{B \times 48 \times 74 \times 74} \\
+    x_{22} &= \text{DSB}([\text{Up}(p_1, p_0) \,\|\, p_0]) \in \mathbb{R}^{B \times 48 \times 147 \times 147}
     \end{align}
     \item \textbf{Góc nhìn 2 (View 2 -- Tích hợp kết nối tắt từ Encoder):} Ghép đầu ra từ Góc nhìn 1 với đặc trưng gốc đã chiếu ($p_1, p_0$) ($144 \to 48$ kênh):
     \begin{align}
-    x_{01} &= \text{DSB}([\text{Up}(x_{00}, x_{11}) \,\|\, x_{11} \,\|\, p_1]) \in \mathbb{R}^{B \times 48 \times \frac{H}{8} \times \frac{W}{8}} \\
-    x_{12} &= \text{DSB}([\text{Up}(x_{11}, x_{22}) \,\|\, x_{22} \,\|\, p_0]) \in \mathbb{R}^{B \times 48 \times \frac{H}{4} \times \frac{W}{4}}
+    x_{01} &= \text{DSB}([\text{Up}(x_{00}, x_{11}) \,\|\, x_{11} \,\|\, p_1]) \in \mathbb{R}^{B \times 48 \times 74 \times 74} \\
+    x_{12} &= \text{DSB}([\text{Up}(x_{11}, x_{22}) \,\|\, x_{22} \,\|\, p_0]) \in \mathbb{R}^{B \times 48 \times 147 \times 147}
     \end{align}
-    \item \textbf{Góc nhìn 3 (View 3 -- Tổng hợp lặp cuối và hiệu chuẩn scSE):} Hợp nhất toàn bộ nhánh giải mã tại độ phân giải cao nhất $H/4 \times W/4$ ($192 \to 48$ kênh) và tinh chỉnh qua \texttt{scSE(48)}:
+    \item \textbf{Góc nhìn 3 (View 3 -- Tổng hợp lặp cuối và hiệu chuẩn scSE):} Hợp nhất toàn bộ nhánh giải mã tại độ phân giải cao nhất $147 \times 147$ ($192 \to 48$ kênh) và tinh chỉnh qua \texttt{scSE(48)}:
     \begin{equation}
     \begin{aligned}
     x_{02} &= \text{scSE}\!\left(\text{DSB}\!\left([\text{Up}(x_{01}, x_{22}) \,\|\, x_{12} \,\|\, x_{22} \,\|\, p_0]\right)\right) \\
-           &\in \mathbb{R}^{B \times 48 \times \frac{H}{4} \times \frac{W}{4}}
+           &\in \mathbb{R}^{B \times 48 \times 147 \times 147}
     \end{aligned}
     \end{equation}
-\end{itemize}\vspace{0.3cm}
+\end{itemize}
 
-Bảng \ref{tab:lightweightdtd_shapes} tổng hợp luồng kích thước tensor qua từng khối chức năng của kiến trúc \textbf{LightweightDTD} với kích thước ảnh đầu vào chuẩn $224 \times 224$:
+Bảng \ref{tab:lightweightdtd_shapes} tổng hợp luồng kích thước tensor qua từng khối chức năng của kiến trúc \textbf{LightweightDTD} với kích thước ảnh đầu vào chuẩn $588 \times 588$:
 \begin{table}[H]
     \centering
-    \caption{Tổng hợp kích thước tensor qua các khối chức năng của LightweightDTD ($224 \times 224$)}
+    \caption{Tổng hợp kích thước tensor qua các khối chức năng của LightweightDTD ($588 \times 588$)}
     \label{tab:lightweightdtd_shapes}
     \vspace{0.2cm}
     \renewcommand{\arraystretch}{1.2}
-    \begin{tabular}{|m{3.1cm}|m{4.1cm}|m{3.1cm}|m{3.1cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}m{2.6cm}|>{\raggedright\arraybackslash}m{3.8cm}|>{\raggedright\arraybackslash}m{3.9cm}|>{\raggedright\arraybackslash}m{2.8cm}|}
         \hline
         \textbf{Thành phần} & \textbf{Khối / Phép biến đổi} & \textbf{Kích thước đầu ra} & \textbf{Vai trò chính} \\
         \hline
-        Đầu vào & Ảnh RGB chuẩn hóa & $[B, 3, 224, 224]$ & Tín hiệu ảnh tài liệu \\
+        Đầu vào & Ảnh RGB chuẩn hóa & $[B, 3, 588, 588]$ & Tín hiệu ảnh tài liệu \\
         \hline
-        Nhánh không gian & EfficientNet-B0 ($f_0, f_1, f_2, f_3$) & $56^2, 28^2, 14^2, 7^2$ & Đặc trưng thị giác đa tầng \\
+        Nhánh không gian & EfficientNet-B0 ($f_0..f_3$) & $[B,24,147^2]$, $[B,40,74^2]$, $[B,112,37^2]$, $[B,1280,19^2]$ & Đặc trưng thị giác đa tầng \\
         \hline
-        Nhánh tần số & BlockDCT $8\times 8$ + FreqHead & $[B, 32, 28, 28]$ & Phổ tần số nén JPEG \\
+        Nhánh tần số & BlockDCT $8\times 8$ + FreqHead & $[B, 32, 74, 74]$ & Phổ tần số cục bộ \\
         \hline
-        Hợp nhất $1/8$ & Concat + scSE(72) + Conv $1\times 1$ & $[B, 40, 28, 28]$ & Hòa trộn Không gian -- Tần số \\
+        Hợp nhất $1/8$ & Concat + scSE(72) + Conv $1\times 1$ & $[B, 40, 74, 74]$ & Hòa trộn Không gian -- Tần số \\
         \hline
-        Giải mã LiteMID & 3 góc nhìn lặp + scSE(48) & $[B, 48, 56, 56]$ & Tổng hợp ngữ cảnh đa tỉ lệ \\
+        Giải mã LiteMID & 3 góc nhìn lặp + scSE(48) & $[B, 48, 147, 147]$ & Tổng hợp ngữ cảnh đa tỉ lệ \\
         \hline
-        Đầu phân đoạn & Conv $1\times 1$ + Upsample $4\times$ & $[B, 1, 224, 224]$ & Mặt nạ pixel vùng làm giả \\
+        Đầu phân đoạn & Conv $1\times 1$ + Upsample $4\times$ & $[B, 1, 588, 588]$ & Mặt nạ pixel vùng làm giả \\
         \hline
-        Đầu phân loại & AvgPool + Dropout + Linear & $[B, 6]$ & Logit 6 thuộc tính vi mô \\
+        Đầu phân loại & (GAP $\parallel$ GMP) + Dropout + MLP & $[B, 6]$ & Logit 6 thuộc tính vi mô \\
         \hline
     \end{tabular}
-\end{table}\vspace{0.3cm}
+\end{table}
 
 \paragraph{Khối giải mã lặp lại và luồng thông tin đa tỉ lệ.}
-LiteMID trước hết chiếu bốn tầng encoder về cùng 48 kênh để phép ghép nối không bị tầng $f_3$ 1280 kênh áp đảo về kích thước. Ở góc nhìn đầu, các tầng kề nhau được đưa về cùng lưới không gian rồi ghép kênh; các khối Depthwise Separable học cách kết hợp tín hiệu chi tiết với tín hiệu ngữ cảnh. Ở góc nhìn kế tiếp, đầu ra giải mã trước đó lại được ghép với skip feature từ encoder. Nhờ vậy, đặc trưng thô không phải đi qua toàn bộ chuỗi biến đổi mới tới đầu ra, còn thông tin ngữ nghĩa sâu được đưa dần về lưới có độ phân giải cao.\vspace{0.3cm}
+LiteMID trước hết chiếu bốn tầng encoder về cùng 48 kênh để phép ghép nối không bị tầng $f_3$ 1280 kênh áp đảo về kích thước. Ở góc nhìn đầu, các tầng kề nhau được đưa về cùng lưới không gian rồi ghép kênh; các khối Depthwise Separable học cách kết hợp tín hiệu chi tiết với tín hiệu ngữ cảnh. Ở góc nhìn kế tiếp, đầu ra giải mã trước đó lại được ghép với skip feature từ encoder. Nhờ vậy, đặc trưng thô không phải đi qua toàn bộ chuỗi biến đổi mới tới đầu ra, còn thông tin ngữ nghĩa sâu được đưa dần về lưới có độ phân giải cao.
 
-Nội suy song tuyến tính được dùng để căn chỉnh kích thước bản đồ trước phép nối. Phép nội suy làm mượt giá trị giữa các ô và không tạo ra chi tiết mới; phần thông tin biên phải được cung cấp bởi skip connection ở tầng nông. Sau lần tổng hợp cuối, scSE hiệu chỉnh đặc trưng không gian để tạo bản đồ $x_{02}$ ở độ phân giải $H/4$. Đầu phân đoạn tiếp tục nội suy logit lên kích thước đầu vào, trong khi đầu phân loại gom đặc trưng theo không gian để tạo biểu diễn toàn ảnh. Đây là hai cách đọc khác nhau trên cùng một tensor: định vị ở mức pixel và nhận diện thuộc tính ở mức mẫu.\vspace{0.3cm}
+Nội suy song tuyến tính được dùng để căn chỉnh kích thước bản đồ trước phép nối. Phép nội suy làm mượt giá trị giữa các ô và không tạo ra chi tiết mới; phần thông tin biên phải được cung cấp bởi skip connection ở tầng nông. Sau lần tổng hợp cuối, scSE hiệu chỉnh đặc trưng không gian để tạo bản đồ $x_{02}$ ở lưới $147 \times 147$ ($H/4$). Đầu phân đoạn tiếp tục nội suy logit lên kích thước đầu vào $588 \times 588$, trong khi đầu phân loại gom đặc trưng theo không gian để tạo biểu diễn toàn ảnh. Đây là hai cách đọc khác nhau trên cùng một tensor: định vị ở mức pixel và nhận diện thuộc tính ở mức mẫu.
 
-Thiết kế đa góc nhìn của LiteMID kế thừa ý tưởng tổng hợp lặp của MID nhưng sử dụng độ rộng kênh cố định và các tích chập tách biệt để hạn chế chi phí. Dù có kết nối đa tỉ lệ, LiteMID không đảm bảo khôi phục mọi chi tiết đã mất do resize ảnh về $224\times224$; các dấu vết nhỏ hơn độ phân giải biểu diễn có thể bị làm mờ. Đây là giới hạn của đầu vào và lấy mẫu, không thể khắc phục chỉ bằng tăng số bước nội suy.\vspace{0.3cm}
+Thiết kế đa góc nhìn của LiteMID kế thừa ý tưởng tổng hợp lặp của MID nhưng sử dụng độ rộng kênh cố định và các tích chập tách biệt để hạn chế chi phí. Dù có kết nối đa tỉ lệ và làm việc ở độ phân giải $588 \times 588$, các dấu vết nhỏ hơn lưới biểu diễn $147 \times 147$ hoặc các tài liệu khổ lớn bị thu nhỏ khi chuẩn hóa vẫn có thể bị làm mờ ranh giới. Đây là giới hạn của đầu vào và độ phân giải lấy mẫu, không thể khắc phục chỉ bằng tăng số bước nội suy.
 
 \subsubsection{1.4. Đầu ra đa nhiệm và Hàm mất mát kết hợp MultiTaskTamperLoss}
-\indent\indent Từ tensor đặc trưng dùng chung $x_{02}$ của LiteMID, mô hình phân nhánh thành hai đầu ra:
+\indent\indent Từ tensor đặc trưng dùng chung $x_{02} \in \mathbb{R}^{B \times 48 \times 147 \times 147}$ của LiteMID, mô hình phân nhánh trực tiếp thành hai đầu ra:
 \begin{enumerate}
-    \item \textbf{Nhánh phân đoạn mặt nạ (Pixel Segmentation Head):} Đưa $x_{02}$ qua tích chập $1 \times 1$ chiếu về 1 kênh và áp dụng phép nội suy song tuyến tính (Bilinear Upsample) $4 \times$ để khôi phục kích thước ảnh gốc $[B, 1, 224, 224]$.
-    \item \textbf{Nhánh phân loại thuộc tính vi mô (Multi-label Classification Head):} Đưa $x_{02}$ qua lớp Adaptive Average Pooling về kích thước $1 \times 1$, làm phẳng (flatten), qua lớp Dropout ($p=0.2$) và lớp tuyến tính $\text{Linear}(48, 6)$ để xuất ra vector logit 6 chiều đại diện cho 6 nhãn làm giả.
-\end{enumerate}\vspace{0.3cm}
+    \item \textbf{Nhánh phân đoạn mặt nạ (Pixel Segmentation Head):} Đưa $x_{02}$ trực tiếp qua một lớp tích chập $\text{Conv}_{1 \times 1}(48 \to 1)$ (không qua khối \texttt{DSB}) và áp dụng phép nội suy song tuyến tính (Bilinear Upsample) $4\times$ để khôi phục kích thước ảnh chuẩn $[B, 1, 588, 588]$.
+    \item \textbf{Nhánh phân loại thuộc tính vi mô (Multi-label Classification Head):} Gộp song song với \texttt{AdaptiveAvgPool2d(1)} (GAP) và \texttt{AdaptiveMaxPool2d(1)} (GMP) lên $x_{02}$ rồi ghép nối theo kênh tạo vector đặc trưng 96 chiều ($48 \times 2$, nắm bắt cả ngữ cảnh nền toàn ảnh lẫn tín hiệu bất thường cực đại cục bộ), làm phẳng (flatten), đi qua lớp \texttt{Dropout} ($p=0.2$), lớp tuyến tính $\text{Linear}(96, 128)$ kèm \texttt{ReLU} và lớp tuyến tính cuối $\text{Linear}(128, 6)$ để xuất ra vector logit 6 chiều đại diện cho 6 nhãn làm giả.
+\end{enumerate}
 
-Toàn bộ mô hình có chính xác \textbf{4,155,796 tham số}. Hàm mất mát đa nhiệm được tối ưu đồng thời:
+Toàn bộ mô hình có chính xác \textbf{4,155,796 tham số} (làm tròn \textbf{4.16M}). Cần lưu ý về sự khác biệt giữa con số 5.29M ($\approx 5.3\text{M}$) của mô hình phân loại \texttt{EfficientNet-B0} chuẩn trên ImageNet và 4.16M của toàn bộ \textbf{LightweightDTD}: \texttt{EfficientNet-B0} đầy đủ gồm 4,007,548 tham số ở phần trích xuất đặc trưng (\texttt{features}) và 1,281,000 tham số ở đầu phân loại 1,000 lớp ImageNet (\texttt{Linear(1280, 1000)}). Khi loại bỏ đầu phân loại ImageNet và chỉ giữ lại khối \texttt{features} (4,007,548 tham số), bổ sung thêm nhánh tần số \texttt{Lightweight-\allowbreak FrequencyHead} (4,640), khối hợp nhất \texttt{scSE(72) + Conv 1×1} (4,410), bộ giải mã \texttt{LiteMID} (125,959), nhánh phân đoạn (49) và nhánh phân loại đa nhãn (13,190), tổng số tham số của mô hình đề xuất chỉ còn \textbf{4,155,796} (\textbf{4.16M}).
+
+Hàm mất mát đa nhiệm được tối ưu đồng thời:
 \begin{equation}
 \mathcal{L}_{\text{total}} = \mathcal{L}_{\text{seg}} + \lambda_{\text{cls}} \mathcal{L}_{\text{cls}}
 \end{equation}
@@ -105,52 +107,57 @@ trong đó:
 \mathcal{L}_{\text{seg}} &= \text{BCEWithLogits}(\hat{M}, M) + \lambda_{\text{dice}} \left( 1 - \frac{2 \sum \hat{M}_{\sigma} \cdot M + \epsilon}{\sum \hat{M}_{\sigma} + \sum M + \epsilon} \right) \\
 \mathcal{L}_{\text{cls}} &= \text{BCEWithLogits}(\hat{\mathbf{y}}, \mathbf{y})
 \end{align}
-với $\hat{M}_{\sigma} = \sigma(\hat{M})$, $\epsilon = 10^{-6}$ tránh chia cho 0, và trọng số thiết lập $\lambda_{\text{dice}} = 1.0$, $\lambda_{\text{cls}} = 1.0$.\vspace{0.3cm}
+với $\hat{M}_{\sigma} = \sigma(\hat{M})$, hằng số làm mịn $\epsilon = 1.0$ trong hàm mất mát Soft Dice (khác với giá trị $\varepsilon = 10^{-6}$ dùng trong độ đo đánh giá rời rạc \textit{Macro Dice}), và trọng số thiết lập $\lambda_{\text{dice}} = 1.0$, $\lambda_{\text{cls}} = 1.0$.
 
 \subsection{2. Xử lý tập dữ liệu và Cài đặt tiền xử lý}
 
 \subsubsection{2.1. Tập dữ liệu TFR và Phân bố mẫu}
-\indent\indent Tập dữ liệu thực nghiệm được xây dựng từ tập chuẩn \textbf{TFR (Text Forensics Reasoning)} \cite{qu2026textshieldr1} và DTD-lightweight, bao gồm các cặp ảnh tài liệu định dạng PNG/JPG, mặt nạ nhị phân ground-truth kích thước tương ứng và các nhãn thuộc tính làm giả được lưu trữ dưới định dạng JSON Lines (\texttt{.jsonl}):
+\indent\indent Tập dữ liệu thực nghiệm được trích xuất và chuẩn hóa từ bộ dữ liệu chuẩn \textbf{TFR} (\textit{Text Forensics Reasoning}) \cite{qu2026textshieldr1} (hai tập con \texttt{DOC\_ALLS\_\allowbreak 9705} và \texttt{DOC\_ALLS\_2518}), gồm các cặp ảnh tài liệu kích thước chuẩn $588 \times 588$, mặt nạ nhị phân ground-truth tương ứng và các nhãn thuộc tính làm giả được lưu trữ dưới định dạng JSON Lines (\texttt{.jsonl}):
 \begin{itemize}[label={--}, itemsep=2pt]
-    \item \textbf{Tập dữ liệu huấn luyện và kiểm định (\texttt{train\_datas.jsonl}):} Bao gồm tổng cộng \textbf{10,323 cặp mẫu} ảnh và mặt nạ. Tập này được phân chia ngẫu nhiên (với cố định seed ngẫu nhiên $1337$) theo tỷ lệ $90:10$, tương ứng với \textbf{9,290 mẫu huấn luyện (Train)} và \textbf{1,033 mẫu kiểm định (Validation)}.
-    \item \textbf{Tập dữ liệu kiểm thử độc lập (\texttt{test\_datas.jsonl}):} Bao gồm chính xác \textbf{2,000 mẫu kiểm thử chuẩn} (\textbf{TFR TestSet}), được gom thành 500 batches đánh giá chuẩn (với kích thước batch là 4) nhằm đo lường năng lực tổng quát hóa cuối cùng.
+    \item \textbf{Tập dữ liệu huấn luyện và kiểm định (\texttt{train\_datas.jsonl}):} Bao gồm tổng cộng \textbf{10,323 cặp mẫu} ảnh và mặt nạ (gồm nguồn huấn luyện gốc và phần mẫu được tái cân bằng từ tập kiểm thử ban đầu). Tập này được phân chia ngẫu nhiên (với cố định seed ngẫu nhiên $1337$) theo tỷ lệ $90:10$, tương ứng với \textbf{9,290 mẫu huấn luyện (Train)} và \textbf{1,033 mẫu kiểm định (Validation)}.
+    \item \textbf{Tập dữ liệu kiểm thử độc lập (\texttt{test\_datas.jsonl}):} Bao gồm chính xác \textbf{2,000 mẫu kiểm thử chuẩn} (\textbf{TFR TestSet}) được tái cân bằng phân bố nhãn để phản ánh đúng tỷ lệ tự nhiên của toàn tập dữ liệu, gom thành 500 batches đánh giá chuẩn (với kích thước batch là 4) nhằm đo lường năng lực tổng quát hóa cuối cùng.
 \end{itemize}
 
-Bảng \ref{tab:class_distribution} thể hiện chi tiết phân bố 6 nhãn đặc trưng pháp y vi mô trên tập huấn luyện (9,290 mẫu):
+Bảng \ref{tab:class_distribution} thể hiện chi tiết phân bố 6 nhãn đặc trưng pháp y vi mô trên tập huấn luyện (9,290 mẫu) và tập kiểm thử độc lập (2,000 mẫu):
 \begin{table}[H]
     \centering
-    \caption{Phân bố 6 nhãn đặc trưng pháp y vi mô trên tập dữ liệu huấn luyện TFR}
+    \caption{Phân bố 6 nhãn đặc trưng pháp y vi mô trên tập dữ liệu TFR}
     \label{tab:class_distribution}
     \vspace{0.2cm}
     \renewcommand{\arraystretch}{1.2}
-    \begin{tabular}{|m{1cm}|m{6cm}|m{3cm}|m{3cm}|}
+    \begin{tabular}{|m{1cm}|m{5.2cm}|m{3.3cm}|m{3.3cm}|}
         \hline
-        \textbf{STT} & \textbf{Đặc trưng làm giả (Artifact Class)} & \textbf{Số lượng mẫu} & \textbf{Tỷ lệ (\%)} \\
+        \textbf{STT} & \textbf{Đặc trưng làm giả (Artifact Class)} & \textbf{Tập Train (n = 9,290)} & \textbf{Tập Test (n = 2,000)} \\
         \hline
-        1 & \texttt{lack\_of\_integration} & 7,892 & 85.0\% \\
+        1 & \texttt{lack\_of\_integration} & 7,892 (85.0\%) & 1,693 (84.7\%) \\
         \hline
-        2 & \texttt{edge\_artifacts} & 7,073 & 76.1\% \\
+        2 & \texttt{edge\_artifacts} & 7,073 (76.1\%) & 1,499 (75.0\%) \\
         \hline
-        3 & \texttt{inconsistent\_alignment} & 3,880 & 41.8\% \\
+        3 & \texttt{inconsistent\_alignment} & 3,880 (41.8\%) & 813 (40.7\%) \\
         \hline
-        4 & \texttt{unnatural\_texture} & 2,219 & 23.9\% \\
+        4 & \texttt{unnatural\_texture} & 2,219 (23.9\%) & 490 (24.5\%) \\
         \hline
-        5 & \texttt{inconsistent\_font} & 2,001 & 21.5\% \\
+        5 & \texttt{inconsistent\_font} & 2,001 (21.5\%) & 437 (21.9\%) \\
         \hline
-        6 & \texttt{text\_incoherence} & 526 & 5.7\% \\
+        6 & \texttt{text\_incoherence} & 526 (5.7\%) & 116 (5.8\%) \\
         \hline
     \end{tabular}
 \end{table}
 
-Số liệu trên cho thấy sự mất cân bằng dữ liệu (class imbalance) rất rõ nét giữa các thuộc tính: trong khi các dấu vết hình học và ghép nền (\textit{lack\_of\_integration}, \textit{edge\_artifacts}) xuất hiện ở phần lớn các mẫu thì dấu vết mâu thuẫn ngữ nghĩa (\textit{text\_incoherence}) chỉ chiếm 5.7\%. Đây là một thách thức thực tế lớn đối với nhánh phân loại đa nhãn.
+Số liệu trên cho thấy phân bố nhãn giữa tập huấn luyện và tập kiểm thử rất đồng nhất, đồng thời bộc lộ sự mất cân bằng dữ liệu (class imbalance) rõ nét giữa các thuộc tính: trong khi các dấu vết hình học và ghép nền (\textit{lack\_of\_integration}, \textit{edge\_artifacts}) xuất hiện ở phần lớn các mẫu thì dấu vết mâu thuẫn ngữ nghĩa (\textit{text\_incoherence}) chỉ chiếm 5.7\%--5.8\%. Đây là một thách thức thực tế lớn đối với nhánh phân loại đa nhãn.
 
 \subsubsection{2.2. Thuật toán phân tích nhãn và Lọc cụm từ phủ định}
-\indent\indent Trong các tập dữ liệu chú thích văn bản, nhiều mẫu xuất hiện các câu mô tả ngữ cảnh phủ định (ví dụ: \textit{``no obvious edge artifacts'', ``not cause inconsistent font'', ``should be deleted''}). Để tránh gán nhầm nhãn dương tính ($1$), thuật toán trích xuất vector nhãn sử dụng danh sách các cụm từ loại trừ:
+\indent\indent Trong các tập dữ liệu chú thích suy luận văn bản (thẻ \texttt{<think>...</think>}), nhiều mẫu xuất hiện các câu mô tả ngữ cảnh phủ định (như \textit{``no obvious edge artifacts''}, \textit{``not cause inconsistent font''}, \textit{``should be deleted''}, \textit{``delete this item''}, \textit{``contradicts''}, \textit{``no such artifacts''}). Để tránh gán nhầm nhãn dương tính ($1$), thuật toán trích xuất vector nhãn (\texttt{extract\_label\_vector}) đối chiếu 6 biểu thức chính quy tương ứng từng đầu mục thuộc tính trong \texttt{LABEL\_PATTERNS} và loại trừ bằng danh sách 6 cụm từ phủ định \texttt{NEGATIVE\_PHRASES} như minh họa ở Listing \ref{lst:label_extract} (đồng thời xử lý tương thích khóa viết thiếu ký tự \texttt{inconsisten\_alignment} trong tệp JSONL khi nạp dữ liệu):
 
 \vspace{0.2cm}
 \noindent
 \begin{minipage}{\linewidth}
-\begin{lstlisting}[caption={Thuật toán trích xuất vector nhãn 6 chiều}]
+\begin{lstlisting}[caption={Thuật toán trích xuất vector nhãn 6 chiều}, label={lst:label_extract}]
+NEGATIVE_PHRASES = [
+    "delete this item", "not cause", "no obvious",
+    "contradicts", "no such artifacts", "should be deleted",
+]
+
 def extract_label_vector(content):
     vec = []
     for k in LABELS:
@@ -168,19 +175,17 @@ def extract_label_vector(content):
 \end{minipage}
 \vspace{0.2cm}
 
-\subsubsection{2.3. Pipeline tăng cường dữ liệu đồng bộ ảnh -- mặt nạ}
-\indent\indent Do đặc thù bài toán phân đoạn pixel, các phép biến đổi hình học phải được áp dụng đồng bộ cho cả ảnh đầu vào và mặt nạ ground-truth:
+\subsubsection{2.3. Pipeline tiền xử lý và chuẩn hóa đồng bộ ảnh -- mặt nạ}
+\indent\indent Trong quá trình thực nghiệm huấn luyện và kiểm thử mô hình trên tập TFR, toàn bộ mẫu ảnh đầu vào đã được chuẩn hóa sẵn về kích thước $588 \times 588$ pixel. Quy trình tiền xử lý trong mã nguồn thực thi được thiết kế tinh gọn nhằm bảo toàn nguyên vẹn dấu vết tần số vi mô:
 \begin{enumerate}
-    \item \textbf{Biến đổi hình học đồng thời (Coupled Geometric Transforms):} Áp dụng phép lật ngang ngẫu nhiên (\texttt{RandomHorizontalFlip}, $p=0.5$) và xoay nhẹ (\texttt{RandomRotation} trong khoảng $\pm 10^\circ$) đồng thời cho cả ảnh và mặt nạ.
-    \item \textbf{Biến đổi quang học (Photometric Transforms):} Áp dụng \texttt{ColorJitter} (độ sáng, độ tương phản $\pm 0.1$) chỉ riêng cho ảnh đầu vào, giữ nguyên mặt nạ nhị phân.
-    \item \textbf{Chuẩn hóa ImageNet:} Chuẩn hóa kênh màu ảnh theo $\mu = [0.485, 0.456, 0.406]$ và $\sigma = [0.229, 0.224, 0.225]$. Lưu ý rằng khi đưa vào mô-đun BlockDCT, ảnh được chuyển đổi ngược về dạng xám trong dải $[0, 1]$ trước khi tính toán phổ tần số để đảm bảo tính ổn định số học.
-\end{enumerate}\vspace{0.3cm}
+    \item \textbf{Chuyển đổi không gian màu và nhị phân hóa mặt nạ:} Ảnh đầu vào được đọc ở chế độ \texttt{RGB}, chuyển đổi sang tensor trong dải $[0, 1]$ thông qua \texttt{transforms.ToTensor()}; mặt nạ ground-truth được đọc ở chế độ ảnh xám (\texttt{L}), chuyển sang tensor và nhị phân hóa chặt theo ngưỡng $> 0.5$.
+    \item \textbf{Chuẩn hóa ImageNet cho nhánh không gian:} Chuẩn hóa 3 kênh màu RGB theo trung bình $\mu = [0.485, 0.456, 0.406]$ và độ lệch chuẩn $\sigma = [0.229, 0.224, 0.225]$. Khi đi vào mô-đun \texttt{BlockDCT}, tensor này được giải chuẩn hóa ngược về dải $[0, 1]$ và chuyển sang kênh độ chói $Y$ trước khi tính toán biến đổi DCT ở độ chính xác FP32.
+    \item \textbf{Bảo toàn cấu trúc ảnh gốc (Không áp dụng tăng cường biến dạng):} Pipeline huấn luyện thực tế không áp dụng phép xoay ngẫu nhiên, lật ảnh hay biến đổi màu sắc (\textit{ColorJitter}, \textit{RandomRotation}, \textit{RandomHorizontalFlip}). Việc giữ nguyên lưới pixel gốc giúp không làm xáo trộn lưới khối $8 \times 8$ và sai lệch dấu vết nội suy của vùng văn bản giả mạo.
+\end{enumerate}
 
-\subsubsection{2.4. Ý nghĩa của chuẩn hóa và tăng cường dữ liệu đối với hai đầu ra}
-\indent\indent Ảnh đầu vào được đưa về kích thước cố định $224\times224$ để tạo batch đồng nhất và giới hạn chi phí tính toán. Mặt nạ được resize bằng phép nội suy phù hợp cho nhãn rời rạc rồi nhị phân hóa; việc dùng cùng biến đổi hình học cho ảnh và mask bảo đảm tọa độ vùng can thiệp vẫn khớp. Nếu chỉ lật hoặc xoay ảnh mà không biến đổi mask đồng bộ, nhánh phân đoạn sẽ nhận cặp đầu vào--mục tiêu sai lệch và học tín hiệu giám sát nhiễu. Với phép xoay, vùng ngoài ảnh được lấp bằng giá trị nền theo cấu hình transform; nội suy mask cần tránh tạo giá trị xám trung gian, do mask cuối cùng là nhãn nhị phân.\vspace{0.3cm}
+\subsubsection{2.4. Ý nghĩa của chuẩn hóa dữ liệu đối với hai đầu ra và giới hạn suy rộng}
+\indent\indent Việc sử dụng trực tiếp kích thước chuẩn $588 \times 588$ mà không co giãn về $224 \times 224$ giúp bảo toàn độ nét ký tự, giữ khoảng cách dòng và đặc biệt là tránh làm nhiễu phổ tần số cao do phép nội suy ảnh gây ra. Đối với bài toán đa nhiệm, ảnh có độ phân giải $588 \times 588$ cho phép lưới $1/4$ của \texttt{LiteMID} duy trì kích thước $147 \times 147$ và lưới $1/8$ của \texttt{BlockDCT} duy trì kích thước $74 \times 74$, đủ chi tiết để phân biệt ranh giới từng ký tự bị cắt ghép lẫn các đặc trưng bề mặt cục bộ.
 
-Các biến đổi màu như ColorJitter chỉ tác động lên ảnh, vì nhãn pixel mô tả vị trí chứ không phải màu sắc. Tăng giảm nhẹ độ sáng và tương phản khuyến khích mô hình không phụ thuộc tuyệt đối vào một mức phơi sáng; tuy nhiên, các biến đổi quá mạnh có thể phá hủy chính dấu vết màu và kết cấu cần nhận biết. Lật ngang và xoay nhỏ mô phỏng một phần sai lệch hướng khi quét/chụp, nhưng không mô phỏng đầy đủ phối cảnh, nhòe chuyển động, bóng đổ hoặc nén lặp nhiều lần. Do đó, augmentation hiện tại nên được hiểu là phép tăng đa dạng có kiểm soát, không phải đại diện toàn bộ phân bố ảnh triển khai.\vspace{0.3cm}
-
-Resize toàn ảnh về $224\times224$ tạo ra đánh đổi giữa ngữ cảnh toàn trang và độ phân giải nét chữ. Mô hình nhìn được bố cục chung nhưng ký tự nhỏ hoặc vết ghép mảnh có thể chỉ còn vài pixel. Điều này ảnh hưởng đồng thời đến mask và nhãn: nhánh mask có thể mất ranh giới chính xác, còn nhãn như alignment cần quan sát khoảng cách giữa các dòng mà resize làm thay đổi. Vì thế, các kết quả trong paper chỉ xác nhận hiệu năng ở pipeline kích thước cố định này; suy rộng sang ảnh độ phân giải cao hoặc đầu vào web khác cần được kiểm chứng riêng.\vspace{0.3cm}
+Tuy nhiên, việc không sử dụng tăng cường dữ liệu (data augmentation) hình học và quang học cũng tạo ra đánh đổi rõ rệt: mô hình giữ được độ nhạy tối đa với dấu vết tần số nguyên bản trên phân bố TFR, nhưng đổi lại sẽ kém bền vững hơn trước các trường hợp tài liệu thực tế bị xoay nghiêng mạnh, chụp lệch góc phối cảnh, thay đổi ánh sáng cực đoan hoặc nén lặp nhiều lần. Đây là cơ sở lý giải trực tiếp cho một số ca lỗi trên văn bản xoay dọc được phân tích ở Chương 3 và là hướng cải tiến quan trọng trong phần phát triển tiếp theo.
 
 

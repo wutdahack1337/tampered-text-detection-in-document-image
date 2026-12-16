@@ -9,7 +9,7 @@
 \contentsline {subsection}{\numberline {\hspace {-0.5cm}}3. Mục tiêu đề tài}{4}{subsection.6.0.3}%
 \contentsline {subsection}{\numberline {\hspace {-0.5cm}}4. Đối tượng và phạm vi nghiên cứu}{5}{subsection.6.0.4}%
 \contentsline {subsection}{\numberline {\hspace {-0.5cm}}5. Phương pháp nghiên cứu}{5}{subsection.6.0.5}%
-\contentsline {subsection}{\numberline {\hspace {-0.5cm}}6. Ý nghĩa khoa học, thực tiễn và Bố cục luận văn}{7}{subsection.6.0.6}%
+\contentsline {subsection}{\numberline {\hspace {-0.5cm}}6. Ý nghĩa khoa học, thực tiễn và Bố cục niên luận}{7}{subsection.6.0.6}%
 \contentsline {chapter}{\numberline {}II. PHẦN NỘI DUNG}{9}{chapter.7}%
 \contentsline {section}{\numberline {\hspace {-0.4cm}}CHƯƠNG 1. MÔ TẢ BÀI TOÁN VÀ CƠ SỞ LÝ THUYẾT}{9}{section.7.1}%
 \contentsline {subsection}{\numberline {\hspace {-0.5cm}}1. Mô tả chi tiết bài toán}{9}{subsection.7.1.1}%
@@ -26,10 +26,10 @@
 \contentsline {paragraph}{Liên hệ giữa MBConv và yêu cầu pháp y tài liệu.}{18}{section*.18}%
 \contentsline {paragraph}{Các mức đặc trưng và trường tiếp nhận.}{18}{section*.19}%
 \contentsline {paragraph}{Ý nghĩa và giới hạn của tiền huấn luyện.}{19}{section*.20}%
-\contentsline {subsubsection}{2.4. Phép biến đổi Cosin rời rạc theo khối (BlockDCT $8 \times 8$)}{19}{section*.22}%
+\contentsline {subsubsection}{2.4. Phép biến đổi Cosin rời rạc theo khối (BlockDCT $8 \times 8$)}{20}{section*.22}%
 \contentsline {paragraph}{Biểu diễn tần số tách các mức biến thiên.}{20}{section*.23}%
 \contentsline {subsubsection}{2.5. Mô-đun chú ý không gian và kênh đồng thời (scSE Module)}{21}{section*.25}%
-\contentsline {paragraph}{Vai trò của hai phép chú ý trong hợp nhất đặc trưng.}{21}{section*.26}%
+\contentsline {paragraph}{Vai trò của hai phép chú ý trong hợp nhất đặc trưng.}{22}{section*.26}%
 \contentsline {subsubsection}{2.6. Cơ chế học đa nhiệm và hàm mất mát liên hợp}{22}{section*.28}%
 \contentsline {subsubsection}{2.7. Các độ đo đánh giá mô hình đa nhiệm}{23}{section*.30}%
 \contentsline {subsubsection}{2.8. Nền tảng triển khai Web FastAPI và giao diện tương tác}{25}{section*.31}%
@@ -45,9 +45,9 @@
 \contentsline {subsubsection}{1.4. Đầu ra đa nhiệm và Hàm mất mát kết hợp MultiTaskTamperLoss}{30}{section*.40}%
 \contentsline {subsection}{\numberline {\hspace {-0.5cm}}2. Xử lý tập dữ liệu và Cài đặt tiền xử lý}{31}{subsection.7.2.2}%
 \contentsline {subsubsection}{2.1. Tập dữ liệu TFR và Phân bố mẫu}{31}{section*.41}%
-\contentsline {subsubsection}{2.2. Thuật toán phân tích nhãn và Lọc cụm từ phủ định}{31}{section*.43}%
-\contentsline {subsubsection}{2.3. Pipeline tăng cường dữ liệu đồng bộ ảnh -- mặt nạ}{32}{section*.44}%
-\contentsline {subsubsection}{2.4. Ý nghĩa của chuẩn hóa và tăng cường dữ liệu đối với hai đầu ra}{32}{section*.45}%
+\contentsline {subsubsection}{2.2. Thuật toán phân tích nhãn và Lọc cụm từ phủ định}{32}{section*.43}%
+\contentsline {subsubsection}{2.3. Pipeline tiền xử lý và chuẩn hóa đồng bộ ảnh -- mặt nạ}{32}{section*.44}%
+\contentsline {subsubsection}{2.4. Ý nghĩa của chuẩn hóa dữ liệu đối với hai đầu ra và giới hạn suy rộng}{33}{section*.45}%
 \contentsline {section}{\numberline {\hspace {-0.4cm}}CHƯƠNG 3. KIỂM THỬ VÀ ĐÁNH GIÁ}{34}{section.7.3}%
 \contentsline {subsection}{\numberline {\hspace {-0.5cm}}1. Giao diện sản phẩm Web Demo}{34}{subsection.7.3.1}%
 \contentsline {subsection}{\numberline {\hspace {-0.5cm}}2. Môi trường thực nghiệm và Thiết lập huấn luyện}{36}{subsection.7.3.2}%
@@ -56,8 +56,8 @@
 \contentsline {paragraph}{Tiêu chí chọn checkpoint và cách đọc các đường cong học.}{37}{section*.51}%
 \contentsline {subsection}{\numberline {\hspace {-0.5cm}}3. Kết quả thực nghiệm và Đánh giá}{37}{subsection.7.3.3}%
 \contentsline {subsubsection}{3.1. Kết quả định lượng trên tập kiểm thử TFR TestSet}{37}{section*.52}%
-\contentsline {subsubsection}{3.2. Trực quan hóa kết quả dự đoán suy luận (Inference Visualization)}{42}{section*.58}%
-\contentsline {subsubsection}{3.3. Thí nghiệm cắt bỏ thành phần (Ablation Study)}{46}{section*.63}%
+\contentsline {subsubsection}{3.2. Trực quan hóa kết quả dự đoán suy luận (Inference Visualization)}{41}{section*.58}%
+\contentsline {subsubsection}{3.3. Thí nghiệm cắt bỏ thành phần (Ablation Study)}{45}{section*.63}%
 \contentsline {subsubsection}{3.4. So sánh các kiến trúc Backbone khác ngoài EfficientNet-B0}{48}{section*.66}%
 \contentsline {subsection}{\numberline {\hspace {-0.5cm}}4. Thảo luận và Đánh giá chuyên sâu}{50}{subsection.7.3.4}%
 \contentsline {chapter}{\numberline {}III. PHẦN KẾT LUẬN}{53}{chapter.8}%
@@ -65,4 +65,4 @@
 \contentsline {subsection}{\numberline {\hspace {-0.5cm}}2. Hạn chế và Hướng phát triển}{54}{subsection.8.0.2}%
 \contentsline {subsubsection}{2.1. Hạn chế của đề tài}{54}{section*.70}%
 \contentsline {subsubsection}{2.2. Hướng nghiên cứu và phát triển tiếp theo}{54}{section*.71}%
-\contentsline {chapter}{\numberline {}TÀI LIỆU THAM KHẢO}{55}{chapter.9}%
+\contentsline {chapter}{\numberline {}TÀI LIỆU THAM KHẢO}{56}{chapter.9}%

@@ -2,18 +2,18 @@
 
 \subsection{1. Kết quả đạt được}
 
-\indent\indent Đề tài \textbf{``Phát hiện và phân loại đa lớp chữ bị làm giả trong ảnh tài liệu sử dụng mô hình học sâu đa nhiệm EfficientNet-B0''} đã hoàn thành toàn diện các mục tiêu đề ra với những đóng góp cụ thể:
+\indent\indent Đề tài \textbf{``Phát hiện và phân loại đa nhãn chữ bị làm giả trong ảnh tài liệu''} đã hoàn thành các mục tiêu đề ra với những đóng góp cụ thể:
 
 \begin{itemize}[label={--}, itemsep=3pt]
-    \item \textbf{Đề xuất thành công kiến trúc đa nhiệm gọn nhẹ LightweightDTD:} Xây dựng mô hình với tổng số chỉ \textbf{4,155,796 tham số (~4.15M)}, kết hợp hài hòa giữa nhánh không gian EfficientNet-B0 và nhánh tần số biến đổi trực chuẩn BlockDCT $8 \times 8$.
-    \item \textbf{Thiết kế bộ giải mã LiteMID và khối chú ý scSE tối ưu:} Ứng dụng tích chập tách biệt chiều sâu (Depthwise Separable Convolutions) và điều tiết kênh ở mức 48 để lồng ghép hiệu quả các biểu diễn đa tỉ lệ từ $H/4$ đến $H/32$, giúp định vị và phục hồi mặt nạ phân đoạn sắc nét với chi phí tính toán thấp.
+    \item \textbf{Đề xuất thành công kiến trúc đa nhiệm gọn nhẹ LightweightDTD:} Xây dựng mô hình với tổng số chỉ \textbf{4,155,796 tham số (khoảng 4.16M)}, kết hợp hài hòa giữa nhánh không gian EfficientNet-B0 (khoảng 4.01M tham số trích xuất đặc trưng) và nhánh tần số biến đổi trực chuẩn BlockDCT $8 \times 8$.
+    \item \textbf{Thiết kế bộ giải mã LiteMID và khối chú ý scSE tối ưu:} Ứng dụng tích chập tách biệt chiều sâu (Depthwise Separable Convolutions) và điều tiết kênh ở mức 48 để lồng ghép hiệu quả các biểu diễn đa tỉ lệ từ $H/4$ đến $H/32$, giúp định vị và phục hồi mặt nạ phân đoạn ở kích thước chuẩn $588 \times 588$ với chi phí tham số thấp.
     \item \textbf{Cơ chế học đa nhiệm toàn diện:} Mô hình đồng thời thực hiện hai nhiệm vụ trên một mạng chia sẻ đặc trưng: phân đoạn chính xác vùng điểm ảnh bị làm giả và phân loại đa nhãn 6 đặc trưng pháp y vi mô (\textit{edge\_artifacts}, \textit{unnatural\_texture}, \textit{inconsistent\_alignment}, \textit{inconsistent\_font}, \textit{lack\_of\_integration}, \textit{text\_incoherence}).
-    \item \textbf{Đạt các chỉ số thực nghiệm xuất sắc trên TFR TestSet (2,000 ảnh kiểm thử độc lập):}
+    \item \textbf{Đạt các chỉ số thực nghiệm tích cực trên TFR TestSet (2,000 ảnh kiểm thử độc lập ở $588 \times 588$):}
     \begin{itemize}[label={+}, itemsep=1pt]
         \item \textbf{Ở nhiệm vụ phân đoạn mặt nạ pixel:} Độ chính xác điểm ảnh (\textbf{Pixel Accuracy}) đạt \textbf{99.79\%}, độ chuẩn xác (\textbf{Precision Micro}) đạt \textbf{90.09\%}, độ bao phủ (\textbf{Recall Micro}) đạt \textbf{77.93\%}, độ trùng khớp (\textbf{IoU Micro}) đạt \textbf{71.78\%} và \textbf{Macro Dice} đạt \textbf{62.18\%}.
-        \item \textbf{Ở nhiệm vụ phân loại đa nhãn đặc trưng vi mô:} \textbf{Micro F1} đạt \textbf{77.49\%}, \textbf{Macro F1} đạt \textbf{58.60\%}, \textbf{mAP (PR-AUC)} đạt \textbf{61.02\%} và chỉ số sai lệch \textbf{Hamming Loss} chỉ dừng ở mức \textbf{0.1942}.
+        \item \textbf{Ở nhiệm vụ phân loại đa nhãn đặc trưng vi mô:} \textbf{Micro F1} đạt \textbf{77.49\%}, \textbf{Macro F1} đạt \textbf{58.60\%}, \textbf{mAP (PR-AUC)} đạt \textbf{61.02\%} ($61.05\%$ theo tích phân PR từng bước) và chỉ số sai lệch \textbf{Hamming Loss} ở mức \textbf{0.1942}.
     \end{itemize}
-    \item \textbf{Kiểm chứng thiết kế qua thực nghiệm cắt bỏ thành phần và so sánh Backbone (15 epochs trên RTX 3090):} Khảo sát đối chứng cho thấy \textbf{EfficientNet-B0} ($4.16\text{M}$ tham số, $7.11\text{ ms}$/ảnh) đạt điểm cân bằng tối ưu giữa kích thước gọn nhẹ và độ chính xác ($\text{IoU} = 72.81\%$, $\text{Micro F1} = 78.05\%$) khi đặt cạnh \textbf{MobileNetV3-Large} ($3.10\text{M}$, $\text{IoU} = 69.97\%$), \textbf{EfficientNet-B2} ($7.86\text{M}$, $\text{IoU} = 74.99\%$), \textbf{ResNet-34} ($21.43\text{M}$, $\text{IoU} = 58.79\%$) và \textbf{ConvNeXt-Tiny} ($28.02\text{M}$, $\text{IoU} = 56.70\%$).
+    \item \textbf{Kiểm chứng thiết kế qua thực nghiệm cắt bỏ thành phần và so sánh Backbone (15 epochs, Batch Size = 32 trên RTX 3090):} Khảo sát đối chứng cho thấy \textbf{EfficientNet-B0} ($4.16\text{M}$ tham số, độ trễ forward $7.11\text{ ms}$/ảnh ở $224 \times 224$) đạt điểm cân bằng hợp lý nhất dưới ngưỡng 5M tham số ($\text{IoU} = 72.81\%$, $\text{Micro F1} = 78.05\%$, $\text{Hamming Loss} = 0.1868$) khi đặt cạnh \textbf{MobileNetV3-Large} ($3.10\text{M}$, $\text{IoU} = 69.97\%$), \textbf{EfficientNet-B2} ($7.86\text{M}$, $\text{IoU} = 74.99\%$), \textbf{ResNet-34} ($21.43\text{M}$, $\text{IoU} = 58.79\%$) và \textbf{ConvNeXt-Tiny} ($28.02\text{M}$, $\text{IoU} = 56.70\%$).
 \end{itemize}
 
 \subsection{2. Hạn chế và Hướng phát triển}
@@ -21,17 +21,17 @@
 \subsubsection{2.1. Hạn chế của đề tài}
 \begin{itemize}[label={--}, itemsep=2pt]
     \item \textbf{Mất cân bằng dữ liệu giữa các thuộc tính vi mô:} Tồn tại sự chênh lệch lớn về số lượng mẫu giữa các lớp (ví dụ: \textit{lack\_of\_integration} chiếm 85\% trong khi \textit{text\_incoherence} chỉ chiếm 5.7\%). Việc sử dụng ngưỡng cố định 0.5 khiến các nhãn thiểu số chưa đạt được độ nhạy phân loại tối ưu.
-    \item \textbf{Giới hạn nhận biết ngữ nghĩa văn bản cấp độ câu:} Dấu vết phi ngữ nghĩa (\textit{text\_incoherence}) đòi hỏi khả năng hiểu ngôn ngữ tự nhiên (NLP) sâu sắc, vượt khỏi giới hạn trích xuất đặc trưng pixel thuần túy của các mạng tích chập thị giác.
-    \item \textbf{Độ phân giải cố định:} Mô hình hiện tại huấn luyện trên ảnh kích thước chuẩn $224 \times 224$ pixel. Khi áp dụng cho các trang tài liệu khổ lớn A4 độ phân giải cao ($2000 \times 3000$ pixel), cần phải cắt nhỏ thành các khối (patches) để xử lý.
-    \item \textbf{Độ nhạy với ảnh nén mất mát cực độ:} Trong các trường hợp tài liệu chụp qua camera điện thoại bị mờ rung mạnh hoặc chuyển tiếp nhiều lần qua mạng xã hội với chất lượng nén rất thấp ($Q < 30$), tín hiệu tần số DCT có thể bị suy biến.
+    \item \textbf{Giới hạn nhận biết ngữ nghĩa văn bản và bố cục toàn trang:} Dấu vết phi ngữ nghĩa (\textit{text\_incoherence}) đòi hỏi khả năng hiểu ngôn ngữ tự nhiên (NLP) sâu sắc, trong khi dấu vết lệch căn dòng (\textit{inconsistent\_alignment}) bị ảnh hưởng khi đặc trưng không gian bị gộp toàn cục (\texttt{GAP} $\parallel$ \texttt{GMP}) trước đầu phân loại.
+    \item \textbf{Độ phân giải cố định và thiếu tăng cường dữ liệu:} Mô hình hiện tại huấn luyện trên ảnh kích thước chuẩn $588 \times 588$ pixel và chưa áp dụng tăng cường biến dạng hình học/quang học khi huấn luyện; do đó khi áp dụng cho các trang tài liệu khổ lớn A4 độ phân giải cao ($2000 \times 3000$ pixel) hoặc văn bản chụp xoay nghiêng mạnh, cần cắt khối (patches) hoặc bổ sung tăng cường dữ liệu phù hợp.
+    \item \textbf{Độ nhạy với ảnh nén mất mát cực độ và chưa có đối chứng SOTA trực tiếp:} Trong các trường hợp tài liệu chụp qua camera điện thoại bị mờ rung mạnh hoặc chuyển tiếp nhiều lần với chất lượng nén rất thấp ($Q < 30$), tín hiệu tần số DCT có thể bị suy biến; ngoài ra, phạm vi niên luận mới thực hiện đối chứng nội bộ các biến thể và backbone trên TFR mà chưa tái huấn luyện, so sánh trực tiếp với mô hình DTD gốc hay các mô hình SOTA khác trên cùng bộ dữ liệu này.
 \end{itemize}
 
 \subsubsection{2.2. Hướng nghiên cứu và phát triển tiếp theo}
 \begin{itemize}[label={--}, itemsep=2pt]
-    \item \textbf{Tối ưu hóa hàm mất mát và Ngưỡng động cho dữ liệu mất cân bằng:} Ứng dụng các hàm mất mát nâng cao như Focal Loss, Asymmetric Loss hoặc thuật toán tối ưu ngưỡng phân loại độc lập cho từng nhãn (Per-class Threshold Tuning) để nâng cao chỉ số Macro F1 cho các nhãn hiếm.
+    \item \textbf{Tối ưu hóa hàm mất mát, Tăng cường dữ liệu và Ngưỡng động:} Ứng dụng Focal Loss, Asymmetric Loss, chọn ngưỡng từng nhãn trên tập validation (Validation Per-class Threshold Tuning) kết hợp tăng cường dữ liệu xoay/quang học có kiểm soát để nâng cao Macro F1 và độ bền vững trên ảnh thực tế.
     \item \textbf{Tích hợp mô hình đa phương thức (Multimodal Vision-Language):} Kết hợp mạng thị giác LightweightDTD với các mô hình ngôn ngữ nhỏ (Small Language Models / OCR-Transformer) để kiểm tra chéo tính mạch lạc ngữ nghĩa của văn bản.
-    \item \textbf{Mở rộng cơ chế End-to-End toàn trang tài liệu:} Phát triển mô-đun phát hiện vùng văn bản nghi vấn toàn trang dựa trên mạng trượt cửa sổ thích ứng (Sliding Window / Patch aggregation) để tự động hóa hoàn toàn quy trình xử lý.
-    \item \textbf{Tích hợp suy luận biên trên thiết bị di động:} Ứng dụng các kỹ thuật lượng tử hóa (INT8 Quantization, ONNX Runtime, TensorRT) để triển khai trực tiếp mô hình vào các ứng dụng máy quét trên điện thoại thông minh phục vụ người dùng cuối.
+    \item \textbf{Đối chứng chuẩn với DTD gốc và mở rộng toàn trang:} Đánh giá định lượng trực tiếp LightweightDTD với DTD gốc \cite{qu2023towards} và các mô hình pháp y mới trên cùng tập TFR TestSet, đồng thời phát triển cơ chế trượt cửa sổ thích ứng (Sliding Window / Patch aggregation) cho tài liệu khổ lớn.
+    \item \textbf{Tích hợp suy luận biên trên thiết bị di động:} Ứng dụng các kỹ thuật lượng tử hóa (INT8 Quantization, ONNX Runtime, TensorRT) để tối ưu thời gian xử lý đầu cuối cho kích thước $588 \times 588$ trên thiết bị di động và máy quét văn bản.
     \item \textbf{Đa dạng hóa tập dữ liệu văn bản tiếng Việt:} Thu thập và mở rộng tập dữ liệu cho các tài liệu hành chính tại Việt Nam như căn cước công dân gắn chip, sao kê ngân hàng và hóa đơn giá trị gia tăng điện tử.
 \end{itemize}
 

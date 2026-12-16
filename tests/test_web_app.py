@@ -88,3 +88,18 @@ def test_predict_rejects_invalid_inputs_and_blocks_traversal():
 
         resp_traversal = client.get("/api/samples/..%2F..%2Ftrain_datas.jsonl")
         assert resp_traversal.status_code == 404
+
+
+def test_curated_samples_order_and_availability():
+    with TestClient(app) as client:
+        resp = client.get("/api/samples")
+        assert resp.status_code == 200
+        samples = resp.json()["samples"]
+        names = [s["name"] for s in samples]
+        assert names == ["1108.jpg", "10.jpg", "10010.jpg", "13721.jpg", "real_test.jpg"]
+        assert samples[-1]["label"] == "real_test.jpg (ảnh thật)"
+
+        for sample in samples:
+            img_resp = client.get(sample["url"])
+            assert img_resp.status_code == 200
+            assert len(img_resp.content) > 0

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.15)  16 DEC 2026 20:18
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.15)  17 DEC 2026 00:22
 entering extended mode
  \write18 enabled.
  %&-line parsing enabled.
@@ -1420,6 +1420,7 @@ Package hyperref Info: Link coloring OFF on input line 20.
 \@outlinefile=\write6
 \openout6 = `main.out'.
 
+Package hyperref Info: Option `pageanchor' set `false' on input line 23.
 \openout2 = `minor-pages/outer-cover.aux'.
 
  (./minor-pages/outer-cover.tex
@@ -1466,24 +1467,14 @@ File: images/logo.png Graphic file (type png)
 <use images/logo.png>
 Package pdftex.def Info: images/logo.png  used on input line 23.
 (pdftex.def)             Requested size: 68.28644pt x 68.28667pt.
-
-pdfTeX warning (ext4): destination with the same identifier (name{page.}) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.52 \end{titlepage}
-                     [1
+ [1
 
 
 
 ])
 \openout2 = `minor-pages/remark.aux'.
 
- (./minor-pages/remark.tex)
-pdfTeX warning (ext4): destination with the same identifier (name{page.}) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.27 \include{minor-pages/remark}
-                                  [1
+ (./minor-pages/remark.tex) [1
 
 
 
@@ -1491,47 +1482,13 @@ l.27 \include{minor-pages/remark}
 ]
 \openout2 = `minor-pages/thanks.aux'.
 
- (./minor-pages/thanks.tex
-Underfull \hbox (badness 10000) in paragraph at lines 6--10
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 11--16
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 17--21
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 22--26
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 27--28
-
- []
-
-)
-Overfull \hbox (15.0pt too wide) in paragraph at lines 1--29
-[][] 
- []
-
-
-pdfTeX warning (ext4): destination with the same identifier (name{page.}) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.29 \include{minor-pages/thanks}
-                                  [2
+ (./minor-pages/thanks.tex) [2
 
 
 
 
 ]
+Package hyperref Info: Option `pageanchor' set `true' on input line 36.
 \openout2 = `minor-pages/tocs.aux'.
 
  (./minor-pages/tocs.tex (./main.toc [1
@@ -1562,8 +1519,8 @@ Ch\uhorn \ohorn ng .
  (./minor-pages/lsttabs.tex
 Ch\uhorn \ohorn ng .
 (./main.lot
-Overfull \hbox (11.68263pt too wide) in paragraph at lines 9--9
- [][] [][]\T5/ptm/m/n/13 Têng hñp k½ch th÷îc ten-sor qua c¡c khèi chùc n«ng cõa Lightweight- 
+Underfull \hbox (badness 1728) in paragraph at lines 9--9
+ [][] [][]\T5/ptm/m/n/13 Têng hñp k½ch th÷îc ten-sor qua c¡c khèi chùc n«ng cõa 
  []
 
 )
@@ -1590,11 +1547,6 @@ Ch\uhorn \ohorn ng .
 
  (./minor-pages/abstract-en.tex
 Ch\uhorn \ohorn ng .
-
-Overfull \hbox (3.29851pt too wide) in paragraph at lines 4--5
-[]\T5/ptm/m/n/13 To ad-dress these lim-i-ta-tions, this study pro-poses \T5/ptm/b/n/13 Lightweight-DTD\T5/ptm/m/n/13 , a lightweight
- []
-
 ) [7
 
 
@@ -1625,70 +1577,73 @@ LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 71
  (c:/ProgramData/TinyTeX/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
-LaTeX Font Info:    Trying to load font information for T5+lmtt on input line 82.
+LaTeX Font Info:    Trying to load font information for T5+lmtt on input line 81.
  (c:/ProgramData/TinyTeX/texmf-dist/tex/latex/lm/t5lmtt.fd
 File: t5lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-) [5{c:/ProgramData/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-t5.enc}] [6] [7]) [8]
+) [5{c:/ProgramData/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-t5.enc}] [6]
+Underfull \hbox (badness 1478) in paragraph at lines 100--101
+\T5/ptm/m/n/13 6 ^^_°c tr÷ng (\T5/lmtt/m/n/13 AdaptiveAvgPool $\OMS/ztmcm/m/n/13 k$ \T5/lmtt/m/n/13 AdaptiveMaxPool $\OMS/ztmcm/m/n/13 !$ \T5/lmtt/m/n/13 Dropout
+ []
+
+
+Underfull \hbox (badness 2229) in paragraph at lines 100--101
+\T5/ptm/m/n/13 ^^_â $\OMS/ztmcm/m/n/13 L[] \OT1/ztmcm/m/n/13 = [] + \OML/ztmcm/m/it/13 ^^U[][]$ \T5/ptm/m/n/13 vîi $\OML/ztmcm/m/it/13 ^^U[] \OT1/ztmcm/m/n/13 = \OML/ztmcm/m/it/13 ^^U[] \OT1/ztmcm/m/n/13 = 1\OML/ztmcm/m/it/13 :\OT1/ztmcm/m/n/13 0$\T5/ptm/m/n/13 ,
+ []
+
+[7]) [8]
 \openout2 = `part-02/part-02.aux'.
 
  (./part-02/part-02.tex
 Ch\uhorn \ohorn ng .
-(./part-02/chap-01/chap-01.tex
-
-LaTeX Warning: Citation 'kelly2006scientific' on page 9 undefined on input line 16.
-
-
-LaTeX Warning: Citation 'farid2016photo' on page 9 undefined on input line 16.
-
-[9
+(./part-02/chap-01/chap-01.tex [9
 
 
 
 
 ]
-<images/part-02/chap-01/web_system_architecture.png, id=529, 714.56963pt x 336.95888pt>
+<images/part-02/chap-01/web_system_architecture.png, id=534, 714.56963pt x 336.95888pt>
 File: images/part-02/chap-01/web_system_architecture.png Graphic file (type png)
 <use images/part-02/chap-01/web_system_architecture.png>
 Package pdftex.def Info: images/part-02/chap-01/web_system_architecture.png  used on input line 33.
 (pdftex.def)             Requested size: 426.79135pt x 201.25655pt.
  [10 <./images/part-02/chap-01/web_system_architecture.png>]
-<images/part-02/chap-01/CNN.png, id=537, 853.1875pt x 281.05pt>
+<images/part-02/chap-01/CNN.png, id=543, 853.1875pt x 281.05pt>
 File: images/part-02/chap-01/CNN.png Graphic file (type png)
 <use images/part-02/chap-01/CNN.png>
 Package pdftex.def Info: images/part-02/chap-01/CNN.png  used on input line 53.
 (pdftex.def)             Requested size: 341.43437pt x 112.47375pt.
  [11 <./images/part-02/chap-01/CNN.png>] [12]
-<images/part-02/chap-01/DTD_overall_architecture.png, id=558, 1322.9425pt x 478.78876pt>
+<images/part-02/chap-01/DTD_overall_architecture.png, id=564, 1322.9425pt x 478.78876pt>
 File: images/part-02/chap-01/DTD_overall_architecture.png Graphic file (type png)
 <use images/part-02/chap-01/DTD_overall_architecture.png>
 Package pdftex.def Info: images/part-02/chap-01/DTD_overall_architecture.png  used on input line 84.
 (pdftex.def)             Requested size: 426.79135pt x 154.4575pt.
  [13]
-<images/part-02/chap-01/FrequencyPerceptionHead.png, id=568, 1117.17375pt x 614.295pt>
+<images/part-02/chap-01/FrequencyPerceptionHead.png, id=574, 1117.17375pt x 614.295pt>
 File: images/part-02/chap-01/FrequencyPerceptionHead.png Graphic file (type png)
 <use images/part-02/chap-01/FrequencyPerceptionHead.png>
 Package pdftex.def Info: images/part-02/chap-01/FrequencyPerceptionHead.png  used on input line 99.
 (pdftex.def)             Requested size: 392.64725pt x 215.89693pt.
  [14 <./images/part-02/chap-01/DTD_overall_architecture.png>]
-<images/part-02/chap-01/Multi-viewIterativeDecoder.png, id=577, 1402.23875pt x 815.045pt>
+<images/part-02/chap-01/Multi-viewIterativeDecoder.png, id=583, 1402.23875pt x 815.045pt>
 File: images/part-02/chap-01/Multi-viewIterativeDecoder.png Graphic file (type png)
 <use images/part-02/chap-01/Multi-viewIterativeDecoder.png>
 Package pdftex.def Info: images/part-02/chap-01/Multi-viewIterativeDecoder.png  used on input line 113.
 (pdftex.def)             Requested size: 392.64725pt x 228.22348pt.
  [15 <./images/part-02/chap-01/FrequencyPerceptionHead.png>] [16 <./images/part-02/chap-01/Multi-viewIterativeDecoder.png>]
-<images/part-02/chap-01/dtd_vs_lightweightdtd.png, id=593, 714.56963pt x 325.81725pt>
+<images/part-02/chap-01/dtd_vs_lightweightdtd.png, id=599, 714.56963pt x 325.81725pt>
 File: images/part-02/chap-01/dtd_vs_lightweightdtd.png Graphic file (type png)
 <use images/part-02/chap-01/dtd_vs_lightweightdtd.png>
 Package pdftex.def Info: images/part-02/chap-01/dtd_vs_lightweightdtd.png  used on input line 130.
 (pdftex.def)             Requested size: 426.79135pt x 194.60193pt.
  [17 <./images/part-02/chap-01/dtd_vs_lightweightdtd.png>] [18]
-<images/part-02/chap-01/efficientnet_mbconv.png, id=610, 714.56963pt x 336.95888pt>
+<images/part-02/chap-01/efficientnet_mbconv.png, id=617, 714.56963pt x 336.95888pt>
 File: images/part-02/chap-01/efficientnet_mbconv.png Graphic file (type png)
 <use images/part-02/chap-01/efficientnet_mbconv.png>
 Package pdftex.def Info: images/part-02/chap-01/efficientnet_mbconv.png  used on input line 167.
 (pdftex.def)             Requested size: 426.79135pt x 201.25655pt.
- [19 <./images/part-02/chap-01/efficientnet_mbconv.png>]
-<images/part-02/chap-01/blockdct_pipeline.png, id=620, 714.56963pt x 270.41025pt>
+ [19 <./images/part-02/chap-01/efficientnet_mbconv.png>] [20]
+<images/part-02/chap-01/blockdct_pipeline.png, id=636, 714.56963pt x 270.41025pt>
 File: images/part-02/chap-01/blockdct_pipeline.png Graphic file (type png)
 <use images/part-02/chap-01/blockdct_pipeline.png>
 Package pdftex.def Info: images/part-02/chap-01/blockdct_pipeline.png  used on input line 197.
@@ -1699,145 +1654,114 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 198.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 198.
- [20] [21 <./images/part-02/chap-01/blockdct_pipeline.png>]
-<images/part-02/chap-01/scse_block_diagram.png, id=643, 675.12225pt x 292.6935pt>
+ [21 <./images/part-02/chap-01/blockdct_pipeline.png>]
+<images/part-02/chap-01/scse_block_diagram.png, id=649, 675.12225pt x 292.6935pt>
 File: images/part-02/chap-01/scse_block_diagram.png Graphic file (type png)
 <use images/part-02/chap-01/scse_block_diagram.png>
 Package pdftex.def Info: images/part-02/chap-01/scse_block_diagram.png  used on input line 226.
 (pdftex.def)             Requested size: 405.45047pt x 175.7827pt.
-<images/part-02/chap-01/multitask_loss_diagram.png, id=645, 686.565pt x 281.55188pt>
+<images/part-02/chap-01/multitask_loss_diagram.png, id=651, 686.565pt x 281.55188pt>
 File: images/part-02/chap-01/multitask_loss_diagram.png Graphic file (type png)
 <use images/part-02/chap-01/multitask_loss_diagram.png>
 Package pdftex.def Info: images/part-02/chap-01/multitask_loss_diagram.png  used on input line 236.
 (pdftex.def)             Requested size: 426.79135pt x 175.02003pt.
- [22 <./images/part-02/chap-01/scse_block_diagram.png>] [23 <./images/part-02/chap-01/multitask_loss_diagram.png>] [24]
-Overfull \hbox (7.82005pt too wide) in paragraph at lines 314--315
-\T5/ptm/m/n/13 Khi nhªn ^^_÷ñc £nh hñp l» t¤i \T5/lmtt/m/n/13 POST /api/predict\T5/ptm/m/n/13 , ph÷ìng thùc \T5/lmtt/m/n/13 TamperDetector.
- []
-
-[25]) [26] (./part-02/chap-02/chap-02.tex [27] [28]
+ [22 <./images/part-02/chap-01/scse_block_diagram.png>] [23 <./images/part-02/chap-01/multitask_loss_diagram.png>] [24] [25]) [26] (./part-02/chap-02/chap-02.tex [27] [28]
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 64.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7.4> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 64.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 64.
-
-Underfull \hbox (badness 10000) in paragraph at lines 70--70
-[]|\T5/ptm/m/n/10 EfficientNet-B0
+ [29]
+LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line 99.
+ (c:/ProgramData/TinyTeX/texmf-dist/tex/latex/lm/ts1lmtt.fd
+File: ts1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+Underfull \hbox (badness 1024) in paragraph at lines 99--100
+\T5/lmtt/m/n/13 FrequencyHead \T5/ptm/m/n/13 (4,640), khèi hñp nh§t \T5/lmtt/m/n/13 scSE(72) + Conv 1\TS1/lmtt/m/n/13 Ö\T5/lmtt/m/n/13 1 \T5/ptm/m/n/13 (4,410), bë
  []
 
-
-Overfull \hbox (4.4762pt too wide) in paragraph at lines 64--83
- [][] 
- []
-
-[29] [30]
+[30{c:/ProgramData/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}]
 LaTeX Font Info:    Font shape `T5/lmtt/bx/n' in size <13> not available
-(Font)              Font shape `T5/lmtt/b/n' tried instead on input line 115.
-Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 153.
-LaTeX Font Info:    Font shape `T5/lmtt/bx/n' in size <8> not available
-(Font)              Font shape `T5/lmtt/b/n' tried instead on input line 154.
+(Font)              Font shape `T5/lmtt/b/n' tried instead on input line 117.
  [31]
-Overfull \hbox (6.83046pt too wide) in paragraph at lines 176--177
-[]\T5/ptm/b/n/13 Chu©n hâa Im-a-geNet: \T5/ptm/m/n/13 Chu©n hâa k¶nh m u £nh theo $\OML/ztmcm/m/it/13 ^^V \OT1/ztmcm/m/n/13 = [0\OML/ztmcm/m/it/13 :\OT1/ztmcm/m/n/13 485\OML/ztmcm/m/it/13 ; \OT1/ztmcm/m/n/13 0\OML/ztmcm/m/it/13 :\OT1/ztmcm/m/n/13 456\OML/ztmcm/m/it/13 ; \OT1/ztmcm/m/n/13 0\OML/ztmcm/m/it/13 :\OT1/ztmcm/m/n/13 406]$
- []
-
-[32]) [33] (./part-02/chap-03/chap-03.tex
-<images/part-02/chap-03/sec-01/TrangChu-1.png, id=754, 1927.2pt x 976.64874pt>
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 155.
+LaTeX Font Info:    Font shape `T5/lmtt/bx/n' in size <8> not available
+(Font)              Font shape `T5/lmtt/b/n' tried instead on input line 161.
+ [32]) [33] (./part-02/chap-03/chap-03.tex
+<images/part-02/chap-03/sec-01/TrangChu-1.png, id=768, 1927.2pt x 976.64874pt>
 File: images/part-02/chap-03/sec-01/TrangChu-1.png Graphic file (type png)
 <use images/part-02/chap-03/sec-01/TrangChu-1.png>
 Package pdftex.def Info: images/part-02/chap-03/sec-01/TrangChu-1.png  used on input line 13.
 (pdftex.def)             Requested size: 426.79135pt x 216.27911pt.
  [34 <./images/part-02/chap-03/sec-01/TrangChu-1.png>]
-<images/part-02/chap-03/sec-01/TrangChu-2.png, id=761, 1927.2pt x 977.6525pt>
+<images/part-02/chap-03/sec-01/TrangChu-2.png, id=775, 1927.2pt x 977.6525pt>
 File: images/part-02/chap-03/sec-01/TrangChu-2.png Graphic file (type png)
 <use images/part-02/chap-03/sec-01/TrangChu-2.png>
 Package pdftex.def Info: images/part-02/chap-03/sec-01/TrangChu-2.png  used on input line 22.
 (pdftex.def)             Requested size: 426.79135pt x 216.5014pt.
- [35 <./images/part-02/chap-03/sec-01/TrangChu-2.png>]
-Overfull \hbox (0.66957pt too wide) in paragraph at lines 60--61
-[]\T5/ptm/m/n/13 Nh¡nh tr½ch xu§t ^^_°c tr÷ng n·n t£ng (En-coder EfficientNet-B0): $[][] \OT1/ztmcm/m/n/13 =
- []
+ [35 <./images/part-02/chap-03/sec-01/TrangChu-2.png>] [36
 
-[36
-
-]
-Overfull \hbox (9.14719pt too wide) in paragraph at lines 89--106
- [][] 
- []
-
-[37]
-<images/part-02/chap-03/sec-02/seg_per_sample_distributions.png, id=778, 1005.21pt x 354.123pt>
+] [37]
+<images/part-02/chap-03/sec-02/seg_per_sample_distributions.png, id=793, 1005.21pt x 354.123pt>
 File: images/part-02/chap-03/sec-02/seg_per_sample_distributions.png Graphic file (type png)
 <use images/part-02/chap-03/sec-02/seg_per_sample_distributions.png>
 Package pdftex.def Info: images/part-02/chap-03/sec-02/seg_per_sample_distributions.png  used on input line 112.
 (pdftex.def)             Requested size: 426.79135pt x 150.35167pt.
- [38 <./images/part-02/chap-03/sec-02/seg_per_sample_distributions.png>] [39]
-Overfull \hbox (9.14719pt too wide) in paragraph at lines 129--148
- [][] 
- []
-
-
-Underfull \hbox (badness 1655) in paragraph at lines 159--160
-[]|\T5/ptm/b/n/10 Sè m¨u (Sup-
- []
-
-<images/part-02/chap-03/sec-02/cls_pr_curves.png, id=791, 629.406pt x 426.7215pt>
+ [38 <./images/part-02/chap-03/sec-02/seg_per_sample_distributions.png>]
+<images/part-02/chap-03/sec-02/cls_pr_curves.png, id=803, 629.406pt x 426.7215pt>
 File: images/part-02/chap-03/sec-02/cls_pr_curves.png Graphic file (type png)
 <use images/part-02/chap-03/sec-02/cls_pr_curves.png>
-Package pdftex.def Info: images/part-02/chap-03/sec-02/cls_pr_curves.png  used on input line 189.
+Package pdftex.def Info: images/part-02/chap-03/sec-02/cls_pr_curves.png  used on input line 188.
 (pdftex.def)             Requested size: 392.64725pt x 266.21193pt.
-[40
-
-] [41 <./images/part-02/chap-03/sec-02/cls_pr_curves.png>]
-<images/part-02/chap-03/sec-02/single_prediction_10043.png, id=802, 1581.9903pt x 359.1819pt>
+ [39] [40 <./images/part-02/chap-03/sec-02/cls_pr_curves.png>]
+<images/part-02/chap-03/sec-02/single_prediction_10043.png, id=816, 1581.9903pt x 359.1819pt>
 File: images/part-02/chap-03/sec-02/single_prediction_10043.png Graphic file (type png)
 <use images/part-02/chap-03/sec-02/single_prediction_10043.png>
-Package pdftex.def Info: images/part-02/chap-03/sec-02/single_prediction_10043.png  used on input line 224.
+Package pdftex.def Info: images/part-02/chap-03/sec-02/single_prediction_10043.png  used on input line 223.
 (pdftex.def)             Requested size: 426.79135pt x 96.8982pt.
- [42
+ [41
 
  <./images/part-02/chap-03/sec-02/single_prediction_10043.png>]
-<images/part-02/chap-03/sec-02/batch_predictions_vis.png, id=819, 1997.4625pt x 1995.455pt>
+<images/part-02/chap-03/sec-02/batch_predictions_vis.png, id=834, 1997.4625pt x 1995.455pt>
 File: images/part-02/chap-03/sec-02/batch_predictions_vis.png Graphic file (type png)
 <use images/part-02/chap-03/sec-02/batch_predictions_vis.png>
-Package pdftex.def Info: images/part-02/chap-03/sec-02/batch_predictions_vis.png  used on input line 234.
+Package pdftex.def Info: images/part-02/chap-03/sec-02/batch_predictions_vis.png  used on input line 233.
 (pdftex.def)             Requested size: 384.48987pt x 384.10344pt.
-<images/part-02/chap-03/sec-02/freq_blockdct_scse_visualization.png, id=821, 1271.6235pt x 770.004pt>
+<images/part-02/chap-03/sec-02/freq_blockdct_scse_visualization.png, id=836, 1271.6235pt x 770.004pt>
 File: images/part-02/chap-03/sec-02/freq_blockdct_scse_visualization.png Graphic file (type png)
 <use images/part-02/chap-03/sec-02/freq_blockdct_scse_visualization.png>
-Package pdftex.def Info: images/part-02/chap-03/sec-02/freq_blockdct_scse_visualization.png  used on input line 243.
+Package pdftex.def Info: images/part-02/chap-03/sec-02/freq_blockdct_scse_visualization.png  used on input line 242.
 (pdftex.def)             Requested size: 426.79135pt x 258.43759pt.
- [43
+ [42
 
  <./images/part-02/chap-03/sec-02/batch_predictions_vis.png (PNG copy)>]
-<images/part-02/chap-03/sec-02/qualitative_challenging_cases.png, id=830, 1250.928pt x 1112.958pt>
+<images/part-02/chap-03/sec-02/qualitative_challenging_cases.png, id=843, 1250.928pt x 1112.958pt>
 File: images/part-02/chap-03/sec-02/qualitative_challenging_cases.png Graphic file (type png)
 <use images/part-02/chap-03/sec-02/qualitative_challenging_cases.png>
-Package pdftex.def Info: images/part-02/chap-03/sec-02/qualitative_challenging_cases.png  used on input line 254.
+Package pdftex.def Info: images/part-02/chap-03/sec-02/qualitative_challenging_cases.png  used on input line 253.
 (pdftex.def)             Requested size: 426.79135pt x 379.70836pt.
- [44 <./images/part-02/chap-03/sec-02/freq_blockdct_scse_visualization.png>] [45 <./images/part-02/chap-03/sec-02/qualitative_challenging_cases.png>]
-<images/part-02/chap-03/sec-02/ablation_comparison.png, id=844, 702.4644pt x 354.123pt>
+ [43 <./images/part-02/chap-03/sec-02/freq_blockdct_scse_visualization.png>] [44 <./images/part-02/chap-03/sec-02/qualitative_challenging_cases.png>] [45
+
+]
+<images/part-02/chap-03/sec-02/ablation_comparison.png, id=862, 702.4644pt x 354.123pt>
 File: images/part-02/chap-03/sec-02/ablation_comparison.png Graphic file (type png)
 <use images/part-02/chap-03/sec-02/ablation_comparison.png>
-Package pdftex.def Info: images/part-02/chap-03/sec-02/ablation_comparison.png  used on input line 303.
+Package pdftex.def Info: images/part-02/chap-03/sec-02/ablation_comparison.png  used on input line 302.
 (pdftex.def)             Requested size: 426.79135pt x 215.15555pt.
- [46
-
-] [47 <./images/part-02/chap-03/sec-02/ablation_comparison.png>]
-<images/part-02/chap-03/sec-02/backbone_comparison.png, id=857, 975.645pt x 375.804pt>
+ [46 <./images/part-02/chap-03/sec-02/ablation_comparison.png>] [47]
+<images/part-02/chap-03/sec-02/backbone_comparison.png, id=875, 975.645pt x 375.804pt>
 File: images/part-02/chap-03/sec-02/backbone_comparison.png Graphic file (type png)
 <use images/part-02/chap-03/sec-02/backbone_comparison.png>
-Package pdftex.def Info: images/part-02/chap-03/sec-02/backbone_comparison.png  used on input line 356.
+Package pdftex.def Info: images/part-02/chap-03/sec-02/backbone_comparison.png  used on input line 355.
 (pdftex.def)             Requested size: 426.79135pt x 164.39664pt.
  [48
 
  <./images/part-02/chap-03/sec-02/backbone_comparison.png>] [49]
-<images/part-02/chap-03/sec-02/cls_threshold_tuning_analysis.png, id=875, 1048.9005pt x 383.688pt>
+<images/part-02/chap-03/sec-02/cls_threshold_tuning_analysis.png, id=893, 1048.9005pt x 383.688pt>
 File: images/part-02/chap-03/sec-02/cls_threshold_tuning_analysis.png Graphic file (type png)
 <use images/part-02/chap-03/sec-02/cls_threshold_tuning_analysis.png>
-Package pdftex.def Info: images/part-02/chap-03/sec-02/cls_threshold_tuning_analysis.png  used on input line 392.
+Package pdftex.def Info: images/part-02/chap-03/sec-02/cls_threshold_tuning_analysis.png  used on input line 391.
 (pdftex.def)             Requested size: 426.79135pt x 156.11876pt.
  [50
 
@@ -1846,62 +1770,48 @@ Package pdftex.def Info: images/part-02/chap-03/sec-02/cls_threshold_tuning_anal
 
  (./part-03/part-03.tex
 Ch\uhorn \ohorn ng .
-
-Underfull \hbox (badness 1043) in paragraph at lines 16--17
-\T5/ptm/b/n/13 MobileNetV3-Large \T5/ptm/m/n/13 ($\OT1/ztmcm/m/n/13 3\OML/ztmcm/m/it/13 :\OT1/ztmcm/m/n/13 10[]$\T5/ptm/m/n/13 , $[] \OT1/ztmcm/m/n/13 = 69\OML/ztmcm/m/it/13 :\OT1/ztmcm/m/n/13 97%$\T5/ptm/m/n/13 ), \T5/ptm/b/n/13 EfficientNet-B2 \T5/ptm/m/n/13 ($\OT1/ztmcm/m/n/13 7\OML/ztmcm/m/it/13 :\OT1/ztmcm/m/n/13 86[]$\T5/ptm/m/n/13 ,
- []
-
 [53
 
 
 
 
-]) [54]
+] [54]) [55]
 \openout2 = `minor-pages/refs.aux'.
 
  (./minor-pages/refs.tex
 Ch\uhorn \ohorn ng .
-[55
+[56
 
 
 
 
-]) [56]
-runsystem(latexminted cleantemp  --timestamp 20261216201835 FAD58DE7366495DB4650CFEFAC2FCD61)...executed.
+] [57]) [58]
+runsystem(latexminted cleantemp  --timestamp 20261217002202 FAD58DE7366495DB4650CFEFAC2FCD61)...executed.
 
  (./main.aux (./minor-pages/outer-cover.aux) (./minor-pages/inner-cover.aux) (./minor-pages/remark.aux) (./minor-pages/thanks.aux) (./minor-pages/tocs.aux) (./minor-pages/lstfigs.aux) (./minor-pages/lsttabs.aux) (./minor-pages/acronym.aux) (./minor-pages/abstract-en.aux) (./minor-pages/abstract-vi.aux) (./part-01/part-01.aux) (./part-02/part-02.aux) (./part-03/part-03.aux) (./minor-pages/refs.aux))
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2020/03/25>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: C924B6005DEF467E67E04D49BC0D1647;16195.
-
-Package biblatex Warning: Please (re)run Biber on the file:
-(biblatex)                main
-(biblatex)                and rerun LaTeX afterwards.
-
+(rerunfilecheck)             Checksum: B35BDAB808DA4CEDCC7694A51250FF68;16275.
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 41552 strings out of 468958
- 819210 string characters out of 5452119
- 1951131 words of memory out of 5000000
- 69699 multiletter control sequences out of 15000+600000
- 746687 words of font info for 192 fonts, out of 8000000 for 9000
+ 41608 strings out of 468958
+ 820426 string characters out of 5452119
+ 1968350 words of memory out of 5000000
+ 69745 multiletter control sequences out of 15000+600000
+ 745285 words of font info for 190 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  107i,14n,120p,1821b,2111s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/ProgramData/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/ProgramData/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/ProgramData/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/ProgramData/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/ProgramData/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/latxfont/lcircle1.pfb><c:/ProgramData/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtk10.pfb><c:/ProgramData/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><c:/ProgramData/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt12.pfb><c:/ProgramData/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt8.pfb><c:/ProgramData/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtti10.pfb><c:/ProgramData/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb><c:/ProgramData/TinyTeX/texmf-dist/fonts/type1/public/rsfs/rsfs10.pfb><c:/ProgramData/TinyTeX/texmf-dist/fonts/type1/urw/symbol/usyr.pfb><c:/ProgramData/TinyTeX/texmf-dist/fonts/type1/urw/symbol/usyr.pfb><c:/ProgramData/TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb><c:/ProgramData/TinyTeX/texmf-dist/fonts/type1/vntex/urwvn/utmb8v.pfb><c:/ProgramData/TinyTeX/texmf-dist/fonts/type1/vntex/urwvn/utmbi8v.pfb><c:/ProgramData/TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb><c:/ProgramData/TinyTeX/texmf-dist/fonts/type1/vntex/urwvn/utmr8v.pfb><c:/ProgramData/TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb><c:/ProgramData/TinyTeX/texmf-dist/fonts/type1/vntex/urwvn/utmri8v.pfb>
-Output written on main.pdf (68 pages, 7657133 bytes).
+Output written on main.pdf (70 pages, 7668360 bytes).
 PDF statistics:
- 1065 PDF objects out of 1200 (max. 8388607)
- 898 compressed objects within 9 object streams
- 259 named destinations out of 1000 (max. 500000)
+ 1097 PDF objects out of 1200 (max. 8388607)
+ 926 compressed objects within 10 object streams
+ 267 named destinations out of 1000 (max. 500000)
  555 words of extra memory for PDF output out of 10000 (max. 10000000)
 

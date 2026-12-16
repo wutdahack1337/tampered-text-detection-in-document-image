@@ -22,6 +22,21 @@ from web.model import (
 ROOT_DIR = Path(__file__).resolve().parent.parent
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 SAMPLES_DIR = ROOT_DIR / "datasets" / "Minh-TFR" / "test_datas" / "imgs"
+REAL_SAMPLE_PATH = (
+    ROOT_DIR
+    / "datasets"
+    / "TFR"
+    / "TFR_extracted"
+    / "data"
+    / "test_datas"
+    / "DOC_AUTH_3500"
+    / "imgs"
+    / "USJPEG_170056.jpg"
+)
+CURATED_TAMPERED_SAMPLES = ["1108.jpg", "10.jpg", "10010.jpg", "13721.jpg"]
+EXTRA_SAMPLES = {
+    "real_test.jpg": REAL_SAMPLE_PATH,
+}
 
 _detector: TamperDetector | None = None
 
@@ -70,22 +85,31 @@ def health() -> dict:
 @app.get("/api/samples")
 def list_samples() -> dict:
     """Return curated test images from TFR for one-click trying."""
-    if not SAMPLES_DIR.exists():
-        return {"samples": []}
+    samples: list[dict[str, str]] = []
+    if SAMPLES_DIR.exists():
+        for name in CURATED_TAMPERED_SAMPLES:
+            if (SAMPLES_DIR / name).is_file():
+                samples.append({"name": name, "url": f"/api/samples/{name}"})
 
-    curated_names = ["1.jpg", "10.jpg", "10010.jpg", "10024.jpg"]
-    files = [name for name in curated_names if (SAMPLES_DIR / name).is_file()]
-    return {
-        "samples": [
-            {"name": name, "url": f"/api/samples/{name}"}
-            for name in files
-        ]
-    }
+    for name, path in EXTRA_SAMPLES.items():
+        if path.is_file():
+            samples.append(
+                {
+                    "name": name,
+                    "label": f"{name} (ảnh thật)",
+                    "url": f"/api/samples/{name}",
+                }
+            )
+
+    return {"samples": samples}
 
 
 @app.get("/api/samples/{filename}")
 def get_sample(filename: str) -> FileResponse:
-    """Safely serve a sample image from the Minh-TFR test directory."""
+    """Safely serve a sample image from the TFR test directory."""
+    if filename in EXTRA_SAMPLES and EXTRA_SAMPLES[filename].is_file():
+        return FileResponse(EXTRA_SAMPLES[filename])
+
     if not SAMPLES_DIR.exists():
         raise HTTPException(status_code=404, detail="Thư mục ảnh mẫu không tồn tại.")
 

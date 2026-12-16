@@ -6,13 +6,13 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {\textbf {1}}{\ignorespaces Tổng hợp kích thước tensor qua các khối chức năng của LightweightDTD ($224 \times 224$)}}{29}{table.caption.38}%
-\contentsline {table}{\numberline {\textbf {2}}{\ignorespaces Phân bố 6 nhãn đặc trưng pháp y vi mô trên tập dữ liệu huấn luyện TFR}}{31}{table.caption.42}%
-\contentsline {table}{\numberline {\textbf {3}}{\ignorespaces Cấu hình môi trường thực nghiệm}}{36}{table.caption.49}%
+\contentsline {table}{\numberline {\textbf {1}}{\ignorespaces Tổng hợp kích thước tensor qua các khối chức năng của LightweightDTD ($588 \times 588$)}}{29}{table.caption.38}%
+\contentsline {table}{\numberline {\textbf {2}}{\ignorespaces Phân bố 6 nhãn đặc trưng pháp y vi mô trên tập dữ liệu TFR}}{31}{table.caption.42}%
+\contentsline {table}{\numberline {\textbf {3}}{\ignorespaces Cấu hình môi trường thực nghiệm cho mô hình chính (20 epochs)}}{36}{table.caption.49}%
 \contentsline {table}{\numberline {\textbf {4}}{\ignorespaces Kết quả phân đoạn mặt nạ pixel của LightweightDTD trên TFR TestSet}}{38}{table.caption.53}%
-\contentsline {table}{\numberline {\textbf {5}}{\ignorespaces Kết quả phân loại đa nhãn đặc trưng làm giả trên TFR TestSet}}{40}{table.caption.55}%
-\contentsline {table}{\numberline {\textbf {6}}{\ignorespaces Báo cáo chi tiết theo từng lớp đặc trưng làm giả trên tập kiểm thử}}{40}{table.caption.56}%
-\contentsline {table}{\numberline {\textbf {7}}{\ignorespaces Kết quả thí nghiệm cắt bỏ thành phần (Ablation Study) của LightweightDTD trên TFR TestSet (15 epochs, RTX 3090)}}{46}{table.caption.64}%
-\contentsline {table}{\numberline {\textbf {8}}{\ignorespaces So sánh hiệu năng và độ phức tạp giữa các kiến trúc Backbone trên TFR TestSet (15 epochs, RTX 3090)}}{48}{table.caption.67}%
+\contentsline {table}{\numberline {\textbf {5}}{\ignorespaces Kết quả phân loại đa nhãn đặc trưng làm giả trên TFR TestSet}}{39}{table.caption.55}%
+\contentsline {table}{\numberline {\textbf {6}}{\ignorespaces Báo cáo chi tiết theo từng lớp đặc trưng làm giả trên tập kiểm thử}}{39}{table.caption.56}%
+\contentsline {table}{\numberline {\textbf {7}}{\ignorespaces Kết quả thí nghiệm cắt bỏ thành phần (Ablation Study) của LightweightDTD trên TFR TestSet (15 epochs, Batch Size = 32, RTX 3090)}}{46}{table.caption.64}%
+\contentsline {table}{\numberline {\textbf {8}}{\ignorespaces So sánh hiệu năng và độ phức tạp giữa các kiến trúc Backbone trên TFR TestSet (15 epochs, Batch Size = 32, RTX 3090)}}{48}{table.caption.67}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }

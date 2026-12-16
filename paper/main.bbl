@@ -229,6 +229,7 @@
       \strng{authornamehash}{0b45ecc1a2f317d78df7c19f31fe4e4b}
       \strng{authorfullhash}{0b45ecc1a2f317d78df7c19f31fe4e4b}
       \strng{authorfullhashraw}{0b45ecc1a2f317d78df7c19f31fe4e4b}
+      \field{extraname}{1}
       \field{sortinit}{F}
       \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
       \field{labelnamesource}{author}
@@ -240,6 +241,37 @@
       \field{year}{2009}
       \field{pages}{16\bibrangedash 25}
       \range{pages}{10}
+    \endentry
+    \entry{farid2016photo}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=0b45ecc1a2f317d78df7c19f31fe4e4b}{%
+           family={Farid},
+           familyi={F\bibinitperiod},
+           given={Hany},
+           giveni={H\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Cambridge, MA}%
+      }
+      \list{publisher}{1}{%
+        {The MIT Press}%
+      }
+      \strng{namehash}{0b45ecc1a2f317d78df7c19f31fe4e4b}
+      \strng{fullhash}{0b45ecc1a2f317d78df7c19f31fe4e4b}
+      \strng{fullhashraw}{0b45ecc1a2f317d78df7c19f31fe4e4b}
+      \strng{bibnamehash}{0b45ecc1a2f317d78df7c19f31fe4e4b}
+      \strng{authorbibnamehash}{0b45ecc1a2f317d78df7c19f31fe4e4b}
+      \strng{authornamehash}{0b45ecc1a2f317d78df7c19f31fe4e4b}
+      \strng{authorfullhash}{0b45ecc1a2f317d78df7c19f31fe4e4b}
+      \strng{authorfullhashraw}{0b45ecc1a2f317d78df7c19f31fe4e4b}
+      \field{extraname}{2}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{9780262035347}
+      \field{title}{Photo Forensics}
+      \field{year}{2016}
     \endentry
     \entry{Goodfellow-et-al-2016}{book}{}{}
       \name{author}{3}{}{%
@@ -429,6 +461,42 @@
       \verb 1704.04861
       \endverb
     \endentry
+    \entry{kelly2006scientific}{book}{}{}
+      \name{editor}{2}{}{%
+        {{hash=eb15b270979cd7325ee0c88adc36426f}{%
+           family={Kelly},
+           familyi={K\bibinitperiod},
+           given={Jan\bibnamedelima Seaman},
+           giveni={J\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=afbc448e5d1c67623e3b4c3b6204b5ca}{%
+           family={Lindblom},
+           familyi={L\bibinitperiod},
+           given={Brian\bibnamedelima S.},
+           giveni={B\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Boca Raton, FL}%
+      }
+      \list{publisher}{1}{%
+        {CRC Press}%
+      }
+      \strng{namehash}{b61e732cdc90b264380de785ff3d386a}
+      \strng{fullhash}{b61e732cdc90b264380de785ff3d386a}
+      \strng{fullhashraw}{b61e732cdc90b264380de785ff3d386a}
+      \strng{bibnamehash}{b61e732cdc90b264380de785ff3d386a}
+      \strng{editorbibnamehash}{b61e732cdc90b264380de785ff3d386a}
+      \strng{editornamehash}{b61e732cdc90b264380de785ff3d386a}
+      \strng{editorfullhash}{b61e732cdc90b264380de785ff3d386a}
+      \strng{editorfullhashraw}{b61e732cdc90b264380de785ff3d386a}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{editor}
+      \field{labeltitlesource}{title}
+      \field{edition}{2nd}
+      \field{isbn}{978-0-8493-2044-6}
+      \field{title}{Scientific Examination of Questioned Documents}
+      \field{year}{2006}
+    \endentry
     \entry{krawetz2007picture}{article}{}{}
       \name{author}{1}{}{%
         {{hash=dd4731dd7bd1669b98f2dc34e2c430fe}{%
@@ -510,8 +578,8 @@
     \endentry
     \entry{lenet}{article}{}{}
       \name{author}{4}{}{%
-        {{hash=c7a5b066431b979612b716532b228554}{%
-           family={Lecun},
+        {{hash=9ae8dc3a930d73e11e1b22a9ef065055}{%
+           family={{LeCun}},
            familyi={L\bibinitperiod},
            given={Y.},
            giveni={Y\bibinitperiod}}}%
@@ -531,14 +599,14 @@
            given={P.},
            giveni={P\bibinitperiod}}}%
       }
-      \strng{namehash}{dd2ddc978fe083bcff1aa1379cd19643}
-      \strng{fullhash}{4dd3ca3cdc8023700c28169734d6ad61}
-      \strng{fullhashraw}{4dd3ca3cdc8023700c28169734d6ad61}
-      \strng{bibnamehash}{dd2ddc978fe083bcff1aa1379cd19643}
-      \strng{authorbibnamehash}{dd2ddc978fe083bcff1aa1379cd19643}
-      \strng{authornamehash}{dd2ddc978fe083bcff1aa1379cd19643}
-      \strng{authorfullhash}{4dd3ca3cdc8023700c28169734d6ad61}
-      \strng{authorfullhashraw}{4dd3ca3cdc8023700c28169734d6ad61}
+      \strng{namehash}{a8a87a12538dbdb246c3bc01b5a3dcc2}
+      \strng{fullhash}{46d2e204dc0bc08d019fcff6774ca34f}
+      \strng{fullhashraw}{46d2e204dc0bc08d019fcff6774ca34f}
+      \strng{bibnamehash}{a8a87a12538dbdb246c3bc01b5a3dcc2}
+      \strng{authorbibnamehash}{a8a87a12538dbdb246c3bc01b5a3dcc2}
+      \strng{authornamehash}{a8a87a12538dbdb246c3bc01b5a3dcc2}
+      \strng{authorfullhash}{46d2e204dc0bc08d019fcff6774ca34f}
+      \strng{authorfullhashraw}{46d2e204dc0bc08d019fcff6774ca34f}
       \field{sortinit}{L}
       \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
       \field{labelnamesource}{author}
@@ -751,7 +819,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Medical Image Computing and Computer Assisted Intervention (MICCAI)}
-      \field{title}{Concurrent Spatial and Channel ‘Squeeze \& Excitation’in Fully Convolutional Networks}
+      \field{title}{Concurrent Spatial and Channel ‘Squeeze \& Excitation’ in Fully Convolutional Networks}
       \field{year}{2018}
       \field{pages}{421\bibrangedash 429}
       \range{pages}{9}

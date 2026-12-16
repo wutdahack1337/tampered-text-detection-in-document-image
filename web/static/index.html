@@ -676,7 +676,7 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "sample-chip";
-          btn.innerHTML = `<img src="${s.url}" alt="${s.name}" /><span>${s.name}</span>`;
+          btn.innerHTML = `<img src="${s.url}" alt="${s.label || s.name}" /><span>${s.label || s.name}</span>`;
           btn.addEventListener("click", async () => {
             try {
               const imgRes = await fetch(s.url);
