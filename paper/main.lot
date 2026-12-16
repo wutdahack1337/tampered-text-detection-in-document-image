@@ -12,5 +12,7 @@
 \contentsline {table}{\numberline {\textbf {4}}{\ignorespaces Kết quả phân đoạn mặt nạ pixel của LightweightDTD trên TFR TestSet}}{38}{table.caption.53}%
 \contentsline {table}{\numberline {\textbf {5}}{\ignorespaces Kết quả phân loại đa nhãn đặc trưng làm giả trên TFR TestSet}}{40}{table.caption.55}%
 \contentsline {table}{\numberline {\textbf {6}}{\ignorespaces Báo cáo chi tiết theo từng lớp đặc trưng làm giả trên tập kiểm thử}}{40}{table.caption.56}%
+\contentsline {table}{\numberline {\textbf {7}}{\ignorespaces Kết quả thí nghiệm cắt bỏ thành phần (Ablation Study) của LightweightDTD trên TFR TestSet (15 epochs, RTX 3090)}}{46}{table.caption.64}%
+\contentsline {table}{\numberline {\textbf {8}}{\ignorespaces So sánh hiệu năng và độ phức tạp giữa các kiến trúc Backbone trên TFR TestSet (15 epochs, RTX 3090)}}{48}{table.caption.67}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }

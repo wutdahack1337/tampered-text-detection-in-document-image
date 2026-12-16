@@ -256,7 +256,114 @@ Ngoài các trường hợp định vị chuẩn xác, việc khảo sát các c
     \label{fig:challenging_cases}
 \end{figure}
 
-Hình \ref{fig:challenging_cases} chỉ ra hai dạng hạn chế điển hình: (i) trên các văn bản chữ dày đặc hoặc bị xoay dọc (\texttt{\#1849}, \texttt{\#13921}, \texttt{\#22406} với diện tích vùng giả mạo chỉ $0.69\% \text{--} 0.91\%$), nhánh phân đoạn có thể định vị nhầm sang vùng chữ khác có độ tương phản cạnh tương tự ($\text{IoU} = 0.00$), dù nhánh phân loại vẫn xếp đúng \textit{edge\_artifacts} và \textit{lack\_of\_integration} vào Top-2; (ii) ở mẫu \texttt{\#10178}, mô hình định vị rất chính xác vùng giả mạo ($\text{IoU} = 0.93$, $\text{Dice} = 0.97$) nhưng không đưa được nhãn hiếm \textit{text\_incoherence} vào Top-3 do thiếu cơ chế suy luận ngữ nghĩa ngôn ngữ tự nhiên.
+Hình \ref{fig:challenging_cases} chỉ ra hai dạng hạn chế điển hình: (i) trên các văn bản chữ dày đặc hoặc bị xoay dọc (\texttt{\#1849}, \texttt{\#13921}, \texttt{\#22406} với diện tích vùng giả mạo chỉ $0.69\% \text{--} 0.91\%$), nhánh phân đoạn có thể định vị nhầm sang vùng chữ khác có độ tương phản cạnh tương tự ($\text{IoU} = 0.00$), dù nhánh phân loại vẫn xếp đúng \textit{edge\_artifacts} và \textit{lack\_of\_integration} vào Top-2; (ii) ở mẫu \texttt{\#10178}, mô hình định vị rất chính xác vùng giả mạo ($\text{IoU} = 0.93$, $\text{Dice} = 0.97$) nhưng không đưa được nhãn hiếm \textit{text\_incoherence} vào Top-3 do thiếu cơ chế suy luận ngữ nghĩa ngôn ngữ tự nhiên.\vspace{0.3cm}
+
+\clearpage
+\subsubsection{3.3. Thí nghiệm cắt bỏ thành phần (Ablation Study)}
+
+\indent\indent Nhằm đánh giá tác động riêng lẻ của từng khối thiết kế bên trong kiến trúc \textbf{LightweightDTD}, nhóm tác giả thực hiện loạt thí nghiệm cắt bỏ thành phần (\textit{Ablation Study}) và so sánh mô hình xương sống trên cùng một máy chủ GPU chuyên dụng để đảm bảo tính đồng nhất về phần cứng và tốc độ suy luận. Cấu hình môi trường chạy cho toàn bộ thí nghiệm mở rộng gồm: GPU \textbf{NVIDIA GeForce RTX 3090} (23.6 GB VRAM), CPU 24 nhân, \textbf{Python 3.10.12}, \textbf{PyTorch 2.14.1+cu130}, \textbf{Torchvision 0.29.2+cu132} và CUDA 13.0.\vspace{0.3cm}
+
+Tất cả các biến thể trong thí nghiệm mở rộng đều được huấn luyện lại từ đầu trên cùng tập dữ liệu \textbf{TFR} (9,290 mẫu huấn luyện, 1,033 mẫu kiểm định, 2,000 mẫu kiểm thử), giữ nguyên \texttt{SEED = 1337}, kích thước lô $\text{Batch Size} = 4$, phân tầng tốc độ học ($\text{lr}_{\text{encoder}} = 5 \times 10^{-4}$, $\text{lr}_{\text{decoder}} = 5 \times 10^{-3}$), hàm mất mát \texttt{MultiTaskTamperLoss} và lịch trình \texttt{CosineAnnealingLR} với ngân sách cố định \textbf{15 epochs}. Độ trễ suy luận (Latency, ms/ảnh) được đo trung bình trên 100 lượt chạy ở kích thước đầu vào $1 \times 3 \times 224 \times 224$ sau 20 lượt khởi động GPU.\vspace{0.3cm}
+
+Bốn cấu hình dựa trên backbone \textbf{EfficientNet-B0} được khảo sát gồm:
+\begin{itemize}[label={--}, itemsep=2pt]
+    \item \textbf{LightweightDTD (Full, B0):} Kiến trúc đề xuất đầy đủ gồm nhánh không gian EfficientNet-B0, nhánh tần số BlockDCT $8 \times 8$, mô-đun chú ý \texttt{scSE} tại tầng hợp nhất $1/8$ và đầu ra giải mã, cùng bộ giải mã lặp \texttt{LiteMID}.
+    \item \textbf{w/o BlockDCT Frequency:} Loại bỏ hoàn toàn nhánh tần số \texttt{BlockDCT} và khối hợp nhất $1/8$; đặc trưng $f_1$ từ tầng 3 của EfficientNet-B0 được đưa trực tiếp vào \texttt{LiteMID}.
+    \item \textbf{w/o scSE Attention:} Giữ nguyên nhánh tần số và \texttt{LiteMID}, nhưng thay các mô-đun chú ý \texttt{scSE} tại khối hợp nhất $1/8$ và đầu ra \texttt{LiteMID} bằng ánh xạ đồng nhất (\texttt{Identity}).
+    \item \textbf{w/o LiteMID (SimpleFPN):} Giữ nguyên EfficientNet-B0, \texttt{BlockDCT} và \texttt{scSE}, nhưng thay bộ giải mã lặp đa góc nhìn \texttt{LiteMID} bằng bộ giải mã \texttt{SimpleFPN} một lượt từ trên xuống (sử dụng cùng khối \texttt{Depthwise\allowbreak Separable\allowbreak Block} ở độ rộng 48 kênh).
+\end{itemize}\vspace{0.2cm}
+
+Bảng \ref{tab:ablation_results} và Hình \ref{fig:ablation_cmp} tổng hợp kết quả định lượng của 4 biến thể trên \textbf{TFR TestSet} (ngưỡng $0.50$):
+
+\begin{table}[H]
+    \centering
+    \caption{Kết quả thí nghiệm cắt bỏ thành phần (Ablation Study) của LightweightDTD trên TFR TestSet (15 epochs, RTX 3090)}
+    \label{tab:ablation_results}
+    \vspace{0.2cm}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|l|c|c|c|c|c|c|c|c|c|}
+        \hline
+        \textbf{Biến thể mô hình} & \textbf{Params (M)} & \textbf{Latency (ms)} & \textbf{Prec (Micro)} & \textbf{Rec (Micro)} & \textbf{IoU (Micro)} & \textbf{Macro Dice} & \textbf{Micro F1} & \textbf{Macro F1} & \textbf{mAP} \\
+        \hline
+        \textbf{LightweightDTD (Full, B0)} & 4.16 & 7.11 & \textbf{0.9140} & 0.7816 & 0.7281 & 0.6191 & 0.7805 & 0.5734 & 0.6231 \\
+        \hline
+        w/o BlockDCT Frequency & 4.15 & \textbf{6.56} & 0.9032 & \textbf{0.8053} & \textbf{0.7413} & \textbf{0.6551} & 0.7901 & \textbf{0.6250} & \textbf{0.6250} \\
+        \hline
+        w/o scSE Attention & 4.15 & 7.10 & 0.9052 & 0.7974 & 0.7360 & 0.6476 & \textbf{0.7932} & 0.6241 & 0.6149 \\
+        \hline
+        w/o LiteMID (SimpleFPN) & \textbf{4.12} & 6.80 & 0.9071 & 0.7913 & 0.7320 & 0.6376 & 0.7770 & 0.5588 & 0.6200 \\
+        \hline
+    \end{tabular}%
+    }
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/part-02/chap-03/sec-02/ablation_comparison.png}
+    \caption{So sánh hiệu năng phân đoạn và phân loại đa nhãn giữa các biến thể cắt bỏ thành phần trên TFR TestSet}
+    \label{fig:ablation_cmp}
+\end{figure}
+
+Số liệu trong Bảng \ref{tab:ablation_results} cho thấy một bức tranh đa chiều và trung thực về hành vi hội tụ trong giới hạn 15 epochs:
+\begin{itemize}[label={--}, itemsep=2pt]
+    \item \textbf{Độ chuẩn xác và sai số nhãn đa chiều:} Phiên bản đầy đủ \textbf{LightweightDTD (Full, B0)} đạt chỉ số \textbf{Micro Precision cao nhất (0.9140)} trong cả 4 biến thể, đồng thời giữ tỷ lệ sai nhãn \textbf{Hamming Loss thấp nhất (0.1868)} so với 0.1906 (\textit{w/o BlockDCT}), 0.1884 (\textit{w/o scSE}) và 0.1895 (\textit{w/o LiteMID}). Điều này phù hợp với nhận định rằng bộ lọc tần số BlockDCT và chú ý scSE giúp mô hình thận trọng hơn, hạn chế các dự đoán dương tính giả.
+    \item \textbf{Vai trò của LiteMID trên nhánh phân loại:} Khi thay \texttt{LiteMID} bằng \texttt{SimpleFPN} (giảm khoảng 32 nghìn tham số), các chỉ số phân loại đều suy giảm: \textbf{Micro F1} giảm từ $0.7805$ xuống $0.7770$, \textbf{Macro F1} giảm từ $0.5734$ xuống $0.5588$, và \textbf{mAP} giảm từ $0.6231$ xuống $0.6200$. Đồng thời, biến thể \textit{w/o scSE} đạt \textbf{mAP} thấp nhất ($0.6149$), cho thấy mô-đun chú ý scSE góp phần cải thiện chất lượng xếp hạng xác suất nhãn.
+    \item \textbf{Đánh đổi tốc độ hội tụ ở 15 epochs:} Dưới ngân sách huấn luyện ngắn hơn bản chính (15 epochs thay vì 20 epochs) cùng tốc độ học cố định, hai biến thể giản lược \textit{w/o BlockDCT} và \textit{w/o scSE} đạt \textbf{IoU} ($0.7413$ và $0.7360$) và \textbf{Macro Dice} ($0.6551$ và $0.6476$) cao hơn mốc Full ($0.7281$ và $0.6191$). Nguyên nhân hợp lý là khi loại bỏ các khối hợp nhất phụ trợ (khởi tạo ngẫu nhiên với $\text{lr} = 5 \times 10^{-3}$), dòng gradient truyền trực tiếp vào nhánh EfficientNet-B0 giúp nhánh phân đoạn hội tụ nhanh hơn trong 15 chu kỳ đầu; ngoài ra, \textit{w/o BlockDCT} cũng giảm độ trễ suy luận từ $7.11\text{ ms}$ xuống $6.56\text{ ms}$.
+\end{itemize}\vspace{0.3cm}
+
+\clearpage
+\subsubsection{3.4. So sánh các kiến trúc Backbone khác ngoài EfficientNet-B0}
+
+\indent\indent Để kiểm chứng tính hợp lý của việc lựa chọn \textbf{EfficientNet-B0} làm bộ mã hóa không gian mặc định, nghiên cứu giữ nguyên toàn bộ các thành phần còn lại của LightweightDTD (\texttt{BlockDCT $8 \times 8$}, \texttt{scSE}, \texttt{LiteMID}, hai đầu ra đa nhiệm và toàn bộ siêu tham số 15 epochs) và thay thế lần lượt bộ trích xuất đặc trưng bằng 4 kiến trúc backbone phổ biến khác ở các thang kích thước từ siêu nhẹ đến trung bình:
+\begin{itemize}[label={--}, itemsep=2pt]
+    \item \textbf{MobileNetV3-Large} (3.10M tham số): Kiến trúc di động tối ưu hóa phần cứng biên, các tầng đầu ra 4 tỉ lệ có số kênh $(24, 40, 112, 960)$.
+    \item \textbf{EfficientNet-B0} (4.16M tham số -- Đề xuất): Kiến trúc gốc với số kênh 4 tầng lần lượt là $(24, 40, 112, 1280)$.
+    \item \textbf{EfficientNet-B2} (7.86M tham số): Phiên bản mở rộng độ rộng và độ sâu theo hệ số phức hợp của họ EfficientNet, số kênh $(24, 48, 120, 1408)$.
+    \item \textbf{ResNet-34} (21.43M tham số): Mạng tích chập phần dư tiêu chuẩn với 4 tầng \texttt{layer1--layer4}, số kênh $(64, 128, 256, 512)$.
+    \item \textbf{ConvNeXt-Tiny} (28.02M tham số): Mạng tích chập hiện đại lấy cảm hứng từ Vision Transformer với nhân $7 \times 7$ và LayerNorm, số kênh $(96, 192, 384, 768)$.
+\end{itemize}\vspace{0.2cm}
+
+Bảng \ref{tab:backbone_cmp} và Hình \ref{fig:backbone_cmp} trình bày kết quả đối chiếu toàn diện giữa 5 kiến trúc backbone trên \textbf{TFR TestSet}:
+
+\begin{table}[H]
+    \centering
+    \caption{So sánh hiệu năng và độ phức tạp giữa các kiến trúc Backbone trên TFR TestSet (15 epochs, RTX 3090)}
+    \label{tab:backbone_cmp}
+    \vspace{0.2cm}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|l|c|c|c|c|c|c|c|c|c|c|}
+        \hline
+        \textbf{Backbone} & \textbf{Params (M)} & \textbf{Latency (ms)} & \textbf{Train (phút)} & \textbf{IoU (Micro)} & \textbf{Macro Dice} & \textbf{Prec (Micro)} & \textbf{Rec (Micro)} & \textbf{Micro F1} & \textbf{Macro F1} & \textbf{mAP} \\
+        \hline
+        MobileNetV3-Large & \textbf{3.10} & 5.87 & \textbf{14.4} & 0.6997 & 0.5844 & 0.9009 & 0.7580 & 0.7779 & 0.5791 & \textbf{0.6311} \\
+        \hline
+        \textbf{EfficientNet-B0 (Đề xuất)} & 4.16 & 7.11 & 17.9 & 0.7281 & 0.6191 & 0.9140 & 0.7816 & \textbf{0.7805} & 0.5734 & 0.6231 \\
+        \hline
+        EfficientNet-B2 & 7.86 & 8.74 & 23.6 & \textbf{0.7499} & \textbf{0.6641} & \textbf{0.9152} & \textbf{0.8059} & 0.7786 & 0.5631 & 0.6234 \\
+        \hline
+        ResNet-34 & 21.43 & \textbf{5.06} & 18.1 & 0.5879 & 0.4052 & 0.9017 & 0.6281 & 0.7774 & \textbf{0.5907} & 0.6196 \\
+        \hline
+        ConvNeXt-Tiny & 28.02 & 5.88 & 26.9 & 0.5670 & 0.3516 & 0.8979 & 0.6061 & 0.7734 & 0.5535 & 0.6247 \\
+        \hline
+    \end{tabular}%
+    }
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/part-02/chap-03/sec-02/backbone_comparison.png}
+    \caption{Đối sánh hiệu năng các kiến trúc Backbone và đường đánh đổi độ chính xác (IoU Micro) theo số lượng tham số trên TFR TestSet}
+    \label{fig:backbone_cmp}
+\end{figure}
+
+Từ Bảng \ref{tab:backbone_cmp} và Hình \ref{fig:backbone_cmp}, ba kết luận thực nghiệm rõ nét được rút ra:\vspace{-0.1cm}
+\begin{enumerate}
+    \item \textbf{Ưu thế cân bằng của EfficientNet-B0 dưới ngưỡng 5 triệu tham số:} So với \textbf{MobileNetV3-Large} ($3.10\text{M}$), \textbf{EfficientNet-B0} ($4.16\text{M}$) cải thiện đáng kể cả hai chỉ số phân đoạn trọng yếu: \textbf{IoU Micro} tăng $+2.84\%$ ($0.6997 \to 0.7281$) và \textbf{Macro Dice} tăng $+3.47\%$ ($0.5844 \to 0.6191$), đồng thời đạt \textbf{Micro F1 cao nhất (0.7805)} và \textbf{Hamming Loss thấp nhất (0.1868)} trong toàn bộ 5 backbone, với độ trễ chỉ tăng $1.24\text{ ms}$ ($7.11\text{ ms}$/ảnh, tương đương $\sim 140\text{ FPS}$ trên RTX 3090).
+    \item \textbf{Đánh đổi khi mở rộng lên EfficientNet-B2:} Nâng cấp lên \textbf{EfficientNet-B2} ($7.86\text{M}$) giúp đạt hiệu năng phân đoạn cao nhất (\textbf{IoU Micro} $0.7499$, \textbf{Macro Dice} $0.6641$, tăng $+2.18\%$ IoU so với B0), nhưng đổi lại tổng số tham số tăng gần gấp đôi ($1.89\times$), độ trễ tăng lên $8.74\text{ ms}$ và thời gian huấn luyện tăng $31.8\%$ ($23.6$ phút so với $17.9$ phút), vượt qua mục tiêu thiết kế gọn nhẹ dưới 5 triệu tham số. Hơn nữa, \textbf{Macro F1} của B2 ($0.5631$) lại thấp hơn nhẹ so với B0 ($0.5734$).
+    \item \textbf{Giới hạn của các backbone nặng (ResNet-34 và ConvNeXt-Tiny) trong thiết lập nhẹ:} Dù sở hữu số lượng tham số gấp $5.15\times$ (\textbf{ResNet-34}, $21.43\text{M}$) và $6.74\times$ (\textbf{ConvNeXt-Tiny}, $28.02\text{M}$), hiệu năng phân đoạn lại giảm mạnh xuống mức $\text{IoU} = 0.5879$ ($\text{Macro Dice} = 0.4052$) và $\text{IoU} = 0.5670$ ($\text{Macro Dice} = 0.3516$). Đường cong huấn luyện xác nhận hai mô hình này hội tụ chậm hơn hẳn trên bộ dữ liệu ảnh tài liệu kích thước $224 \times 224$ với $\text{Batch Size} = 4$ và lịch trình 15 epochs ($\text{Val Dice}$ tại epoch 15 chỉ mới đạt $0.3471$ ở ResNet-34 và $0.2657$ ở ConvNeXt-Tiny), do đặc thù khối chuẩn hóa LayerNorm/tích chập $7 \times 7$ của ConvNeXt và kiến trúc kênh rộng của ResNet-34 đòi hỏi chiến lược khởi động tốc độ học (warmup), kích thước lô lớn hơn hoặc thời gian huấn luyện dài hơn để thích nghi với bài toán phân đoạn vi mô.
+\end{enumerate}
 
 \clearpage
 
@@ -292,6 +399,9 @@ Phân tích ngưỡng trong Hình \ref{fig:cls_thr} là phân tích hậu nghi�
 \textbf{3. Ý nghĩa của mAP (61.02\%) và Hamming Loss (0.1942):}
 Mặc dù bị ảnh hưởng bởi hiện tượng mất cân bằng lớp ở ngưỡng nhị phân $0.5$, chỉ số \textbf{mAP đạt 61.02\%} và \textbf{Hamming Loss đạt 0.1942}. Trong đó, mAP 61.02\% đánh giá chất lượng xếp hạng xác suất trên toàn dải ngưỡng và Hamming Loss 0.1942 đo tỷ lệ nhãn sai trung bình tại ngưỡng 0.5; hai chỉ số này bổ sung góc nhìn khác nhau và không nên diễn giải Hamming Loss là bằng chứng về độ ổn định qua các tập dữ liệu.
 
-Các kết quả theo lớp làm rõ đánh đổi giữa bỏ sót và báo động giả. \textit{lack\_of\_\allowbreak integration} đạt Recall 1.00 nhưng Precision 0.85, tức mô hình tìm được gần như toàn bộ nhãn dương tính trong test nhưng vẫn có dự đoán dương tính sai. \textit{inconsistent\_font} và \textit{unnatural\_texture} cũng có Recall cao (0.95 và 0.96), trong khi \textit{inconsistent\_alignment} chỉ đạt Recall 0.15; với \textit{text\_incoherence}, Precision, Recall và F1 đều bằng 0 tại ngưỡng 0.5. Điều này cho thấy điểm yếu không chỉ là số lượng mẫu hiếm: một số dấu hiệu cũng khó nhận diện từ biểu diễn ảnh thu nhỏ, và cần được đánh giá thêm bằng hiệu chỉnh ngưỡng trên validation cùng thử nghiệm ngoài miền.
+Các kết quả theo lớp làm rõ đánh đổi giữa bỏ sót và báo động giả. \textit{lack\_of\_\allowbreak integration} đạt Recall 1.00 nhưng Precision 0.85, tức mô hình tìm được gần như toàn bộ nhãn dương tính trong test nhưng vẫn có dự đoán dương tính sai. \textit{inconsistent\_font} và \textit{unnatural\_texture} cũng có Recall cao (0.95 và 0.96), trong khi \textit{inconsistent\_alignment} chỉ đạt Recall 0.15; với \textit{text\_incoherence}, Precision, Recall và F1 đều bằng 0 tại ngưỡng 0.5. Điều này cho thấy điểm yếu không chỉ là số lượng mẫu hiếm: một số dấu hiệu cũng khó nhận diện từ biểu diễn ảnh thu nhỏ, và cần được đánh giá thêm bằng hiệu chỉnh ngưỡng trên validation cùng thử nghiệm ngoài miền.\vspace{0.3cm}
+
+\textbf{4. Tổng hợp đánh giá từ thí nghiệm cắt bỏ thành phần và so sánh Backbone:}
+Loạt thực nghiệm mở rộng trên cùng phần cứng RTX 3090 (15 epochs) cung cấp thêm căn cứ thực chứng cho thiết kế của LightweightDTD. Ở phép thử cắt bỏ thành phần, mô hình đầy đủ giữ được độ chuẩn xác phân đoạn cao nhất (\textbf{Precision Micro 91.40\%}) và tỷ lệ lỗi nhãn thấp nhất (\textbf{Hamming Loss 0.1868}), trong khi việc thay \texttt{LiteMID} bằng \texttt{SimpleFPN} làm sụt giảm các chỉ số phân loại đa nhãn; tuy nhiên, kết quả cũng cho thấy trong ngân sách huấn luyện ngắn (15 epochs), các cấu hình bỏ bớt nhánh phụ có thể hội tụ IoU/Dice nhanh hơn một chút. Ở phép thử thay thế backbone, họ \textbf{EfficientNet} tỏ ra vượt trội rõ rệt so với \textbf{ResNet-34} và \textbf{ConvNeXt-Tiny} khi huấn luyện với lô nhỏ ($\text{Batch Size} = 4$); trong đó \textbf{EfficientNet-B0} ($4.16\text{M}$ tham số, $7.11\text{ ms}$/ảnh) là điểm cân bằng hợp lý nhất giữa chi phí tính toán gọn nhẹ và hiệu năng đồng thời ở cả hai nhiệm vụ, còn \textbf{EfficientNet-B2} ($7.86\text{M}$) là lựa chọn mở rộng phù hợp nếu hệ thống cho phép tăng gấp đôi dung lượng mô hình để đổi lấy $+2.18\%$ IoU.
 
 

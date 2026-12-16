@@ -24,6 +24,8 @@
 \contentsline {figure}{\numberline {\textbf {16}}{\ignorespaces Kết quả kiểm thử trên các mẫu tài liệu độc lập: (1) Ảnh gốc, (2) Ground Truth Mask \& Classes, (3) Predicted Mask, (4) Top-3 Classes kèm độ tin cậy}}{43}{figure.caption.60}%
 \contentsline {figure}{\numberline {\textbf {17}}{\ignorespaces Trực quan hóa đặc trưng nội tại của LightweightDTD: Ảnh gốc, Ground Truth Mask, Năng lượng tần số cao BlockDCT $8 \times 8$, Bản đồ chú ý không gian scSE ($1/8$) và Bản đồ xác suất dự đoán}}{44}{figure.caption.61}%
 \contentsline {figure}{\numberline {\textbf {18}}{\ignorespaces Phân tích lỗi trên 4 trường hợp thách thức của TFR TestSet: (1) Ảnh gốc phủ mặt nạ GT, (2) Mặt nạ và nhãn GT, (3) Bản đồ nhiệt xác suất dự đoán, (4) Top-3 nhãn dự đoán}}{45}{figure.caption.62}%
-\contentsline {figure}{\numberline {\textbf {19}}{\ignorespaces Phân tích biến thiên F1-Score theo ngưỡng phân loại và hiệu quả của tối ưu ngưỡng từng lớp trên TFR TestSet}}{47}{figure.caption.63}%
+\contentsline {figure}{\numberline {\textbf {19}}{\ignorespaces So sánh hiệu năng phân đoạn và phân loại đa nhãn giữa các biến thể cắt bỏ thành phần trên TFR TestSet}}{47}{figure.caption.65}%
+\contentsline {figure}{\numberline {\textbf {20}}{\ignorespaces Đối sánh hiệu năng các kiến trúc Backbone và đường đánh đổi độ chính xác (IoU Micro) theo số lượng tham số trên TFR TestSet}}{48}{figure.caption.68}%
+\contentsline {figure}{\numberline {\textbf {21}}{\ignorespaces Phân tích biến thiên F1-Score theo ngưỡng phân loại và hiệu quả của tối ưu ngưỡng từng lớp trên TFR TestSet}}{51}{figure.caption.69}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }

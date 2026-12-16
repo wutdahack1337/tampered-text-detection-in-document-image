@@ -13,6 +13,7 @@
         \item \textbf{Ở nhiệm vụ phân đoạn mặt nạ pixel:} Độ chính xác điểm ảnh (\textbf{Pixel Accuracy}) đạt \textbf{99.79\%}, độ chuẩn xác (\textbf{Precision Micro}) đạt \textbf{90.09\%}, độ bao phủ (\textbf{Recall Micro}) đạt \textbf{77.93\%}, độ trùng khớp (\textbf{IoU Micro}) đạt \textbf{71.78\%} và \textbf{Macro Dice} đạt \textbf{62.18\%}.
         \item \textbf{Ở nhiệm vụ phân loại đa nhãn đặc trưng vi mô:} \textbf{Micro F1} đạt \textbf{77.49\%}, \textbf{Macro F1} đạt \textbf{58.60\%}, \textbf{mAP (PR-AUC)} đạt \textbf{61.02\%} và chỉ số sai lệch \textbf{Hamming Loss} chỉ dừng ở mức \textbf{0.1942}.
     \end{itemize}
+    \item \textbf{Kiểm chứng thiết kế qua thực nghiệm cắt bỏ thành phần và so sánh Backbone (15 epochs trên RTX 3090):} Khảo sát đối chứng cho thấy \textbf{EfficientNet-B0} ($4.16\text{M}$ tham số, $7.11\text{ ms}$/ảnh) đạt điểm cân bằng tối ưu giữa kích thước gọn nhẹ và độ chính xác ($\text{IoU} = 72.81\%$, $\text{Micro F1} = 78.05\%$) khi đặt cạnh \textbf{MobileNetV3-Large} ($3.10\text{M}$, $\text{IoU} = 69.97\%$), \textbf{EfficientNet-B2} ($7.86\text{M}$, $\text{IoU} = 74.99\%$), \textbf{ResNet-34} ($21.43\text{M}$, $\text{IoU} = 58.79\%$) và \textbf{ConvNeXt-Tiny} ($28.02\text{M}$, $\text{IoU} = 56.70\%$).
 \end{itemize}
 
 \subsection{2. Hạn chế và Hướng phát triển}

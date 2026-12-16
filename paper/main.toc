@@ -57,10 +57,12 @@
 \contentsline {subsection}{\numberline {\hspace {-0.5cm}}3. Kết quả thực nghiệm và Đánh giá}{37}{subsection.7.3.3}%
 \contentsline {subsubsection}{3.1. Kết quả định lượng trên tập kiểm thử TFR TestSet}{37}{section*.52}%
 \contentsline {subsubsection}{3.2. Trực quan hóa kết quả dự đoán suy luận (Inference Visualization)}{42}{section*.58}%
-\contentsline {subsection}{\numberline {\hspace {-0.5cm}}4. Thảo luận và Đánh giá chuyên sâu}{46}{subsection.7.3.4}%
-\contentsline {chapter}{\numberline {}III. PHẦN KẾT LUẬN}{48}{chapter.8}%
-\contentsline {subsection}{\numberline {\hspace {-0.5cm}}1. Kết quả đạt được}{48}{subsection.8.0.1}%
-\contentsline {subsection}{\numberline {\hspace {-0.5cm}}2. Hạn chế và Hướng phát triển}{48}{subsection.8.0.2}%
-\contentsline {subsubsection}{2.1. Hạn chế của đề tài}{48}{section*.64}%
-\contentsline {subsubsection}{2.2. Hướng nghiên cứu và phát triển tiếp theo}{49}{section*.65}%
-\contentsline {chapter}{\numberline {}TÀI LIỆU THAM KHẢO}{50}{chapter.9}%
+\contentsline {subsubsection}{3.3. Thí nghiệm cắt bỏ thành phần (Ablation Study)}{46}{section*.63}%
+\contentsline {subsubsection}{3.4. So sánh các kiến trúc Backbone khác ngoài EfficientNet-B0}{48}{section*.66}%
+\contentsline {subsection}{\numberline {\hspace {-0.5cm}}4. Thảo luận và Đánh giá chuyên sâu}{50}{subsection.7.3.4}%
+\contentsline {chapter}{\numberline {}III. PHẦN KẾT LUẬN}{53}{chapter.8}%
+\contentsline {subsection}{\numberline {\hspace {-0.5cm}}1. Kết quả đạt được}{53}{subsection.8.0.1}%
+\contentsline {subsection}{\numberline {\hspace {-0.5cm}}2. Hạn chế và Hướng phát triển}{54}{subsection.8.0.2}%
+\contentsline {subsubsection}{2.1. Hạn chế của đề tài}{54}{section*.70}%
+\contentsline {subsubsection}{2.2. Hướng nghiên cứu và phát triển tiếp theo}{54}{section*.71}%
+\contentsline {chapter}{\numberline {}TÀI LIỆU THAM KHẢO}{55}{chapter.9}%
